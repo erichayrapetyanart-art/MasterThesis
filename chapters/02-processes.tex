@@ -169,14 +169,40 @@ left-continuous paths, then it is progressively measurable. In particular, every
 continuous adapted process is progressively measurable.
 \end{proposition}
 
-\begin{proof}[Idea of proof]
-Fix $t$ and cut $[0,t]$ into $2^n$ intervals of length $t2^{-n}$. Define
-$X^{(n)}_s = X_{(k+1)t2^{-n}}$ for $s \in (kt2^{-n}, (k+1)t2^{-n}]$, and
-$X^{(n)}_0 = X_0$. Each $X^{(n)}$ is a step function in $s$ whose values
-are $\F_t$-measurable, so $(s,\omega) \mapsto X^{(n)}_s(\omega)$ is
-$\B([0,t]) \otimes \F_t$-measurable. By right-continuity
-$X^{(n)}_s(\omega) \to X_s(\omega)$, and a pointwise limit of measurable
-maps is measurable.
+\begin{proof}
+Let $X$ be adapted with right-continuous paths. Fix $t > 0$ and cut
+$[0,t]$ into $2^n$ intervals of length $t2^{-n}$. On each interval,
+replace $X$ by its value at the right endpoint:
+\[
+  X^{(n)}_s(\omega)
+  = X_0(\omega)\,\mathbf{1}_{\{0\}}(s)
+  + \sum_{k=0}^{2^n - 1} X_{(k+1)t2^{-n}}(\omega)\,
+    \mathbf{1}_{(kt2^{-n},\,(k+1)t2^{-n}]}(s) ,
+  \qquad 0 \le s \le t .
+\]
+\emph{Each $X^{(n)}$ is measurable.} Every term is a product of a Borel
+function of $s$ alone and a function of $\omega$ alone, namely $X$ at a
+time $\le t$, which is $\F_t$-measurable because $X$ is adapted. Such a
+product is $\B([0,t]) \otimes \F_t$-measurable, and so is the finite sum.
+Here it matters that the right endpoints do not go beyond $t$: we look
+slightly into the future of $s$, but never beyond the information
+$\F_t$.
+
+\emph{$X^{(n)} \to X$.} For $s \in (0,t]$, let $s_n$ be the right endpoint
+of the interval of the $n$-th grid that contains $s$. Then
+$s \le s_n < s + t2^{-n}$, so $s_n \downarrow s$, and by right-continuity
+of the path,
+$X^{(n)}_s(\omega) = X_{s_n}(\omega) \to X_s(\omega)$. At $s = 0$ there
+is nothing to prove.
+
+So $(s,\omega) \mapsto X_s(\omega)$ on $[0,t] \times \Omega$ is a
+pointwise limit of $\B([0,t]) \otimes \F_t$-measurable maps, hence itself
+measurable. Since $t$ was arbitrary, $X$ is progressively measurable.
+
+For left-continuous paths, use left endpoints instead:
+$X^{(n)}_s = X_{kt2^{-n}}$ for $s \in [kt2^{-n}, (k+1)t2^{-n})$ and
+$X^{(n)}_t = X_t$. The left endpoints $s_n$ increase to $s$, and
+left-continuity gives the convergence.
 \end{proof}
 
 The proof already shows the idea behind the whole theory: approximate a
