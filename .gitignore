@@ -1,4 +1,6 @@
 # LaTeX build files (latexmk)
+# main.pdf is built by GitHub Actions and published on the `pdf` branch
+main.pdf
 *.aux
 *.fdb_latexmk
 *.fls
