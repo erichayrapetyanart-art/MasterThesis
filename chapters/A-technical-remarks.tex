@@ -1,0 +1,147 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  Appendix A. Technical remarks
+% ===============================================================
+\section{Technical remarks}
+\label{app:technical}
+
+% PLAN
+% Material for the careful reader, moved here from the old Part 2 so it
+% does not slow down a newcomer. Typos to fix: simle, unifomly, acutally,
+% Riemann-Stjiltess, intgrate, "if paths if F".
+
+\subsection{$p$-variation and Young integration}
+% PLAN
+% - Fix: for Brownian motion \sup_\Pi V_2(\Pi) = \infty; paths have finite
+%   p-variation only for p > 2. The value t is a limit as \|\Pi\| -> 0,
+%   not a supremum. Separate the two notions.
+% - Consequence: Young needs 1/p + 1/q > 1, so q < 2; this excludes even
+%   \int W dW.
+
+Write $\Delta X_i \triangleq X_{t_{i+1}} - X_{t_i}$, so that
+\[
+  S_\Pi = \sum_{i=0}^{n-1} F_{t_i}\, \Delta X_i .
+\]
+How large $S_\Pi$ can be depends on how large the increments $\Delta X_i$
+are, and this is measured by the \emph{$p$-th variation} of $X$,
+\[
+  V_p(\Pi) \triangleq \sum_{i=0}^{n-1} |\Delta X_i|^p .
+\]
+
+For process $X$ there can be at most one $p$ where $\sup_{\Pi} V_p(\Pi)$ is finite and non zero. If we found such $p$ for $X$, then for any $q>p$ the variation $V_q$ is zero and for $q<p$ variation $V_q$ is infinite for $\omega$-s where $V_p > 0$.
+
+If paths of $X$ are of finite $p$-variation, then we could take Young integrals of processes $F$ over $X$ if paths if $F$ have finite $q$-variation and $1/p + 1/q >1$. The Young integral is acutally the same as Riemann-Stjiltess integral for p and q variation functions. But the $q$-variation path having functions are narrow class and we want to define integral so we can intgrate continuous stochastic processes over $[0, T]$ properly.
+
+% The good-integrator / Bichteler--Dellacherie part was moved to
+% Section 4.5 (sec:good-integrators). Original appendix text:
+% drafts/A-technical-remarks-original.tex
+
+% ---------------------------------------------------------------
+\subsection{Proofs for Section~\ref{sec:sq-int-props}}
+\label{app:proofs-sec5}
+
+\paragraph{Theorem~\ref{thm:qv-limit} in the bounded case.}
+\label{app:qv-proof}
+We prove Theorem~\ref{thm:qv-limit} when $X$ and $\qv{X}$ are bounded;
+in this case the convergence even holds in $L^2$. The general case is
+reduced to this one by localization \cite[p.~34]{KS}. Throughout, fix a
+partition $\Pi = \{t_0, \ldots, t_m\}$ of $[0,t]$ and write
+\[
+  \Delta_k X = X_{t_k} - X_{t_{k-1}}, \qquad
+  \Delta_k \qv{X} = \qv{X}_{t_k} - \qv{X}_{t_{k-1}}, \qquad
+  V_t^{(4)}(\Pi) = \sum_{k=1}^m (\Delta_k X)^4 ,
+\]
+and, for a function $f$ on $[0,t]$ and $\delta > 0$, let
+$m_t(f; \delta) = \sup\{|f_r - f_s|;\ r, s \in [0,t],\ |r - s| \le
+\delta\}$ be its modulus of continuity. If $f$ is continuous, then
+$m_t(f; \delta) \to 0$ as $\delta \to 0$, by uniform continuity on
+$[0,t]$.
+
+\begin{lemma}[{\cite[Lemma~1.5.9]{KS}}]
+\label{lem:qv-fourth-moment}
+Let $X \in \mathcal{M}_2$ satisfy $|X_s| \le K < \infty$ for all
+$s \in [0,t]$, a.s. Then $\E\bigl[V_t^{(2)}(\Pi)\bigr]^2 \le 6K^4$.
+\end{lemma}
+
+\begin{proof}
+For $0 \le k \le m-1$, by Proposition~\ref{prop:mart-props}(iv) applied
+to each step,
+\[
+  \E\Bigl[\sum_{j=k+1}^m (\Delta_j X)^2 \Bigm| \F_{t_k}\Bigr]
+  = \E\Bigl[\sum_{j=k+1}^m \bigl(X_{t_j}^2 - X_{t_{j-1}}^2\bigr)
+    \Bigm| \F_{t_k}\Bigr]
+  = \E\bigl[X_{t_m}^2 - X_{t_k}^2 \bigm| \F_{t_k}\bigr] \le K^2 .
+\]
+Taking $k = 0$ and expectations gives $\E\, V_t^{(2)}(\Pi) \le K^2$.
+Hence, conditioning on $\F_{t_k}$ in each term,
+\[
+  \E\Bigl[\sum_{k=1}^{m-1} \sum_{j=k+1}^m (\Delta_k X)^2 (\Delta_j X)^2\Bigr]
+  = \E\Bigl[\sum_{k=1}^{m-1} (\Delta_k X)^2\,
+    \E\Bigl[\sum_{j=k+1}^m (\Delta_j X)^2 \Bigm| \F_{t_k}\Bigr]\Bigr]
+  \le K^2\,\E\, V_t^{(2)}(\Pi) \le K^4 .
+\]
+Since $|\Delta_k X| \le 2K$, also
+$\E\, V_t^{(4)}(\Pi) \le 4K^2\,\E\, V_t^{(2)}(\Pi) \le 4K^4$. Expanding
+the square,
+\[
+  \E\bigl[V_t^{(2)}(\Pi)\bigr]^2
+  = \E\, V_t^{(4)}(\Pi)
+    + 2\,\E\Bigl[\sum_{k=1}^{m-1} \sum_{j=k+1}^m
+      (\Delta_k X)^2 (\Delta_j X)^2\Bigr]
+  \le 4K^4 + 2K^4 = 6K^4 . \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~1.5.10]{KS}}]
+\label{lem:qv-fourth-var}
+Let $X \in \mathcal{M}_2^c$ satisfy $|X_s| \le K < \infty$ for all
+$s \in [0,t]$, a.s. Then $\E\, V_t^{(4)}(\Pi) \to 0$ as $\|\Pi\| \to 0$.
+\end{lemma}
+
+\begin{proof}
+Since $(\Delta_k X)^4 \le \max_j (\Delta_j X)^2 \cdot (\Delta_k X)^2$, we
+have $V_t^{(4)}(\Pi) \le V_t^{(2)}(\Pi)\, m_t^2(X; \|\Pi\|)$. By the
+Cauchy--Schwarz inequality and Lemma~\ref{lem:qv-fourth-moment},
+\[
+  \E\, V_t^{(4)}(\Pi)
+  \le \Bigl(\E\bigl[V_t^{(2)}(\Pi)\bigr]^2\Bigr)^{1/2}
+      \Bigl(\E\, m_t^4(X; \|\Pi\|)\Bigr)^{1/2}
+  \le \sqrt{6}\,K^2 \Bigl(\E\, m_t^4(X; \|\Pi\|)\Bigr)^{1/2} .
+\]
+As $\|\Pi\| \to 0$, $m_t(X; \|\Pi\|) \to 0$ by continuity of the paths,
+and $m_t(X; \|\Pi\|) \le 2K$, so the last expectation tends to zero by
+bounded convergence.
+\end{proof}
+
+\begin{proposition}
+\label{prop:qv-limit-bounded}
+Let $X \in \mathcal{M}_2^c$ satisfy $|X_s| \le K$ and $\qv{X}_s \le K$ for
+all $s \in [0,t]$, a.s., for some constant $K < \infty$. Then
+$V_t^{(2)}(\Pi) \to \qv{X}_t$ in $L^2$ as $\|\Pi\| \to 0$, and hence in
+probability.
+\end{proposition}
+
+\begin{proof}
+Put $Y_k = (\Delta_k X)^2 - \Delta_k\qv{X}$, so that
+$V_t^{(2)}(\Pi) - \qv{X}_t = \sum_{k=1}^m Y_k$. Each $Y_k$ is bounded,
+and by~\eqref{eq:qv-cond-var} it has conditional mean zero:
+$\E[Y_k \mid \F_{t_{k-1}}] = 0$. For $j < k$, $Y_j$ is
+$\F_{t_{k-1}}$-measurable, so
+$\E[Y_j Y_k] = \E\bigl[Y_j\,\E[Y_k \mid \F_{t_{k-1}}]\bigr] = 0$: the cross
+terms vanish, exactly as for martingale increments. Therefore, using
+$(a - b)^2 \le 2a^2 + 2b^2$,
+\[
+  \E\bigl(V_t^{(2)}(\Pi) - \qv{X}_t\bigr)^2
+  = \sum_{k=1}^m \E Y_k^2
+  \le 2\,\E\, V_t^{(4)}(\Pi)
+     + 2\,\E\Bigl[\sum_{k=1}^m (\Delta_k\qv{X})^2\Bigr].
+\]
+The first term tends to zero by Lemma~\ref{lem:qv-fourth-var}. For the
+second, $\qv{X}$ is increasing, so
+$\sum_k (\Delta_k\qv{X})^2 \le \max_k \Delta_k\qv{X} \cdot \sum_k
+\Delta_k\qv{X} \le m_t(\qv{X}; \|\Pi\|)\,\qv{X}_t$. This is bounded by
+$K^2$ and tends to zero because $\qv{X}$ is continuous
+(Definition~\ref{def:qv}), so its expectation tends to zero by bounded
+convergence. Finally, convergence in $L^2$ implies convergence in
+probability by Chebyshev's inequality.
+\end{proof}

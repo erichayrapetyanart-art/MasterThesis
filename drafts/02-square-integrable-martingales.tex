@@ -1,0 +1,182 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  DRAFT (not compiled): Section 2.5 Square-integrable martingales,
+%  removed from chapters/02-processes.tex on 2026-11-22.
+%  MOVED on 2026-11-23 into chapters/05-ito-integral.tex, Section 5.1
+%  (definition block dropped; it is now Definition 2.9, def:sq-int).
+%  This file is kept only as a backup.
+%  To restore: paste back into 02-processes.tex just before
+%  \paragraph{Summary.} and change "introduce later" back to
+%  "introduce in Section~\ref{sec:sq-int}".
+% ===============================================================
+% ---------------------------------------------------------------
+\subsection{Square-integrable martingales}
+\label{sec:sq-int}
+
+\begin{definition}[{\cite[Definition~1.5.1]{KS}}]
+Let $X = \{X_t, \F_t;\ 0 \le t < \infty\}$ be a right-continuous
+martingale. We say that $X$ is \emph{square-integrable} if
+$\E X_t^2 < \infty$ for every $t \ge 0$. If, in addition, $X_0 = 0$ a.s.,
+we write $X \in \mathcal{M}_2$, or $X \in \mathcal{M}_2^c$ if $X$ is also
+continuous.
+\end{definition}
+
+\paragraph{$X^2$ grows on average.}
+If $X$ is a square-integrable martingale, then by
+Proposition~\ref{prop:mart-props}(iv)
+\[
+  \E\bigl[X_t^2 - X_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(X_t - X_s)^2 \bigm| \F_s\bigr] \ge 0,
+  \qquad 0 \le s \le t,
+\]
+so $X^2$ is a \emph{submartingale}: it is not a fair game but tends to
+grow. The idea of this subsection is to split $X^2$ into a fair game and
+a systematic growth, and to call the growth the quadratic variation of
+$X$.
+
+In discrete time the split is elementary. If $\{Y_n, \F_n\}$ is a
+submartingale, put $A_0 = 0$ and
+\[
+  A_n = \sum_{k=0}^{n-1} \bigl(\E[Y_{k+1} \mid \F_k] - Y_k\bigr),
+  \qquad n \ge 1 .
+\]
+Each term is the expected increase of $Y$ over the next step: it is
+nonnegative and already known at time $k$. Hence $A$ is increasing and
+\emph{predictable} ($A_n$ is $\F_{n-1}$-measurable), and $Y - A$ is a
+martingale. This \emph{Doob decomposition} $Y = (Y - A) + A$ into a
+martingale and a predictable increasing sequence is unique
+\cite[p.~22]{KS}. In continuous time ``predictable'' is replaced by the
+following notion.
+
+\begin{definition}[{\cite[Definitions~1.4.4 and 1.4.5]{KS}}]
+An adapted process $A$ is \emph{increasing} if $A_0 = 0$ a.s., almost
+every path $t \mapsto A_t$ is nondecreasing and right-continuous, and
+$\E A_t < \infty$ for every $t \ge 0$. An increasing process $A$ is
+\emph{natural} if for every bounded, right-continuous martingale
+$\{M_t, \F_t\}$
+\[
+  \E\int_{(0,t]} M_s \dd A_s = \E\int_{(0,t]} M_{s-} \dd A_s ,
+  \qquad 0 < t < \infty .
+\]
+\end{definition}
+
+``Natural'' is the continuous-time counterpart of ``predictable''; in
+discrete time the two notions coincide \cite[Proposition~1.4.3]{KS}.
+For us the technical condition causes no trouble: every
+\emph{continuous} increasing process is natural
+\cite[Remark~1.4.6(ii)]{KS}.
+
+\begin{theorem}[Doob--Meyer decomposition]
+\label{thm:doob-meyer}
+Let $\{\F_t\}$ satisfy the usual conditions, and let
+$Y = \{Y_t, \F_t;\ 0 \le t < \infty\}$ be a right-continuous,
+nonnegative submartingale. Then
+\[
+  Y_t = M_t + A_t, \qquad 0 \le t < \infty,
+\]
+where $M = \{M_t, \F_t\}$ is a right-continuous martingale and
+$A = \{A_t, \F_t\}$ is a natural increasing process. This decomposition
+is unique up to indistinguishability. If $Y$ is continuous, then $M$ and
+$A$ are continuous.
+\end{theorem}
+
+This is the special case of \cite[Theorems~1.4.10 and 1.4.14]{KS} that we
+need: K\&S prove the decomposition for a larger class of submartingales,
+which contains all nonnegative ones \cite[Problems~1.4.9 and
+1.4.13]{KS}. The proof is long and we do not reproduce it; the discrete
+Doob decomposition above is the right picture to keep in mind.
+
+\paragraph{Quadratic variation.}
+For $X \in \mathcal{M}_2$, the process $X^2$ is a right-continuous,
+nonnegative submartingale, so Theorem~\ref{thm:doob-meyer} applies to it.
+
+\begin{definition}[{\cite[Definition~1.5.3]{KS}}]
+\label{def:qv}
+For $X \in \mathcal{M}_2$, the \emph{quadratic variation} of $X$ is the
+process $\qv{X}_t \triangleq A_t$, where $A$ is the natural increasing
+process in the Doob--Meyer decomposition of $X^2$. In other words,
+$\qv{X}$ is the unique (up to indistinguishability) adapted, natural
+increasing process with $\qv{X}_0 = 0$ a.s.\ such that $X^2 - \qv{X}$ is
+a martingale. If $X \in \mathcal{M}_2^c$, then $\qv{X}$ is continuous.
+\end{definition}
+
+So $\qv{X}$ is the systematic growth of $X^2$, and what is left,
+$X^2 - \qv{X}$, is a fair game. Taking conditional expectations of the
+martingale $X^2 - \qv{X}$ and using
+Proposition~\ref{prop:mart-props}(iv) gives
+\begin{equation}
+  \E\bigl[(X_t - X_s)^2 \bigm| \F_s\bigr]
+  = \E\bigl[\qv{X}_t - \qv{X}_s \bigm| \F_s\bigr],
+  \qquad 0 \le s \le t ,
+  \label{eq:qv-cond-var}
+\end{equation}
+and in particular $\E X_t^2 = \E\qv{X}_t$. The conditional variance of an
+increment of $X$ is the expected increase of $\qv{X}$: the quadratic
+variation measures how much randomness $X$ has accumulated, a kind of
+internal clock of $X$.
+
+The discrete stochastic integral fits this picture. For the martingale
+transform $M$ of Proposition~\ref{prop:mart-transform},
+$\E[M_n^2 - M_{n-1}^2 \mid \F_{n-1}] = H_n^2\,\E\xi_n^2 = H_n^2$, so the
+predictable growth of $M^2$ is $\sum_{k \le n} H_k^2$, and the identity
+$\E M_n^2 = \sum_k \E H_k^2$ is the discrete form of
+$\E X_t^2 = \E\qv{X}_t$.
+
+The name ``quadratic variation'' is justified by the following result.
+For a partition $\Pi = \{t_0, t_1, \ldots, t_m\}$ of $[0,t]$ with
+$0 = t_0 < t_1 < \dots < t_m = t$ and mesh
+$\|\Pi\| = \max_k (t_k - t_{k-1})$, let
+\[
+  V_t^{(2)}(\Pi) \triangleq \sum_{k=1}^m \bigl(X_{t_k} - X_{t_{k-1}}\bigr)^2 .
+\]
+
+\begin{theorem}[{\cite[Theorem~1.5.8]{KS}}]
+\label{thm:qv-limit}
+Let $X \in \mathcal{M}_2^c$. Then $V_t^{(2)}(\Pi) \to \qv{X}_t$ in
+probability as $\|\Pi\| \to 0$: for every $\varepsilon > 0$ and
+$\eta > 0$ there is $\delta > 0$ such that $\|\Pi\| < \delta$ implies
+$\Prob\bigl[\,|V_t^{(2)}(\Pi) - \qv{X}_t| > \varepsilon\bigr] < \eta$.
+\end{theorem}
+
+The sum of squared increments behaves like the sum of their conditional
+variances~\eqref{eq:qv-cond-var}, because, as in
+Proposition~\ref{prop:mart-props}(iii), cross terms of martingale
+increments vanish in expectation. Over a short interval we may therefore
+write $(\Delta X)^2 \approx \Delta\qv{X}$, or $(\dd X_t)^2 = \dd\qv{X}_t$;
+this rule is the heart of It\^o's formula.
+
+\paragraph{Cross-variation.}
+For $X, Y \in \mathcal{M}_2$, both $(X+Y)^2 - \qv{X+Y}$ and
+$(X-Y)^2 - \qv{X-Y}$ are martingales, hence so is their difference
+$4XY - \bigl[\qv{X+Y} - \qv{X-Y}\bigr]$. This suggests the following
+definition.
+
+\begin{definition}[{\cite[Definition~1.5.5]{KS}}]
+\label{def:cross-var}
+For $X, Y \in \mathcal{M}_2$, the \emph{cross-variation} of $X$ and $Y$
+is
+\[
+  \qv{X, Y}_t \triangleq \tfrac14\bigl[\qv{X+Y}_t - \qv{X-Y}_t\bigr],
+  \qquad 0 \le t < \infty .
+\]
+Then $XY - \qv{X,Y}$ is a martingale. $X$ and $Y$ are called
+\emph{orthogonal} if $\qv{X,Y}_t = 0$ a.s.\ for every $t \ge 0$.
+\end{definition}
+
+The construction is the polarization identity that recovers an inner
+product from a norm: $\qv{X}$ plays the role of a squared length and
+$\qv{X,Y}$ that of an inner product. Accordingly, $\qv{X,X} = \qv{X}$,
+the map $(X, Y) \mapsto \qv{X,Y}$ is symmetric and bilinear, and
+$|\qv{X,Y}|^2 \le \qv{X}\qv{Y}$ \cite[Problem~1.5.7]{KS}. Moreover,
+$\qv{X,Y}$ is the only process that is a difference of two natural
+increasing processes and makes $XY - \qv{X,Y}$ a martingale
+\cite[p.~31]{KS}. As in~\eqref{eq:qv-cond-var},
+\[
+  \E\bigl[(X_t - X_s)(Y_t - Y_s) \bigm| \F_s\bigr]
+  = \E\bigl[\qv{X,Y}_t - \qv{X,Y}_s \bigm| \F_s\bigr],
+  \qquad 0 \le s \le t ,
+\]
+so $\qv{X,Y}$ measures the conditional covariance of the increments of
+$X$ and $Y$. In particular, $X$ and $Y$ are orthogonal if and only if
+$XY$ is a martingale, if and only if their increments over $[s,t]$ are
+conditionally uncorrelated given $\F_s$ \cite[Remark~1.5.6]{KS}.

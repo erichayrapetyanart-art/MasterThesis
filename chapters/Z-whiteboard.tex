@@ -1,0 +1,138 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  Whiteboard (TEMPORARY)
+%  Explanations written for the author while working on the notes.
+%  Not part of the final text: remove the \input in main.tex before
+%  publishing. Newest entries go at the end.
+% ===============================================================
+\section{Whiteboard (temporary)}
+\label{app:whiteboard}
+
+% ---------------------------------------------------------------
+\subsection{The weighted version by approximation: constants, steps,
+continuous functions}
+\label{wb:weighted-approx}
+
+Your idea: $(\Delta_k X)^2$ and $\Delta_k\qv{X}$ have the same conditional
+mean and differ by noise; in a sum the noise cancels
+(Theorem~\ref{thm:qv-limit}). So the two sides agree when integrated
+against constants, hence against step functions, hence against everything
+that step functions approximate. This is correct, and it is in fact the
+standard way to prove the weighted version. Below is the consistent form,
+with two improvements: the step values may be \emph{random}, and the
+approximation must be \emph{uniform}.
+
+Throughout, $\Pi = \{s = t_0 < \dots < t_m = t\}$, $\|\Pi\| \to 0$, and
+for a process $g$ write
+\[
+  S_\Pi(g) = \sum_{k=1}^m g_{t_{k-1}}\,(\Delta_k X)^2 ,
+  \qquad
+  I(g) = \int_s^t g_r \dd\qv{X}_r .
+\]
+We want $S_\Pi(g) \to I(g)$ in probability. Both are linear in $g$.
+
+\paragraph{Step 1: constants and intervals.}
+For a constant $c$, $S_\Pi(c) = c\,V^{(2)}(\Pi) \to
+c\,(\qv{X}_t - \qv{X}_s) = I(c)$: this is Theorem~\ref{thm:qv-limit}. More
+generally, for a subinterval $[a,b) \subseteq [s,t]$,
+\[
+  S_\Pi\bigl(\mathbf{1}_{[a,b)}\bigr)
+  = \sum_{k:\ t_{k-1} \in [a,b)} (\Delta_k X)^2
+  \longrightarrow \qv{X}_b - \qv{X}_a
+  \qquad\text{in probability.}
+\]
+Indeed, if $a$ and $b$ are partition points, this is
+Theorem~\ref{thm:qv-limit} on $[0,a]$ and $[0,b]$. If not, add them to
+the partition: this changes the sum only in the (at most two) increments
+straddling $a$ or $b$, and each of these squared increments is at most
+$m(X;\|\Pi\|)^2 \to 0$ by continuity of the paths.
+
+\paragraph{Step 2: step functions, with random values.}
+Let $s = a_0 < a_1 < \dots < a_n = t$ be fixed and
+\[
+  g = \sum_{i=1}^n \xi_i\, \mathbf{1}_{[a_{i-1}, a_i)} ,
+\]
+where $\xi_1, \dots, \xi_n$ are \emph{any} random variables. By
+linearity,
+\[
+  S_\Pi(g) = \sum_{i=1}^n \xi_i\, S_\Pi\bigl(\mathbf{1}_{[a_{i-1},a_i)}\bigr)
+  \longrightarrow \sum_{i=1}^n \xi_i\,\bigl(\qv{X}_{a_i} - \qv{X}_{a_{i-1}}\bigr)
+  = I(g) ,
+\]
+because a finite sum of products (fixed random variable) $\times$
+(sequence converging in probability) converges in probability. No
+adaptedness is needed: $\xi_i$ does not change while $\Pi$ is refined,
+the noise is cancelled \emph{inside} each interval $[a_{i-1}, a_i)$ by
+Theorem~\ref{thm:qv-limit}, and $\xi_i$ only multiplies what is left.
+
+\paragraph{Step 3: continuous functions, by uniform approximation.}
+Let $g$ have continuous paths on $[s,t]$. Take $a_i = s + i(t-s)/n$ and
+the step function $g^{(n)}$ with values $\xi_i = g_{a_{i-1}}$. With
+$m(g;\cdot)$ the modulus of continuity of the path,
+\[
+  \delta_n := \sup_{r \in [s,t]} |g_r - g^{(n)}_r|
+  \le m\bigl(g; (t-s)/n\bigr) \longrightarrow 0
+  \qquad\text{a.s.}
+\]
+Split the error into three pieces:
+\[
+  |S_\Pi(g) - I(g)|
+  \le \underbrace{|S_\Pi(g - g^{(n)})|}_{\le\, \delta_n V^{(2)}(\Pi)}
+  + |S_\Pi(g^{(n)}) - I(g^{(n)})|
+  + \underbrace{|I(g^{(n)} - g)|}_{\le\, \delta_n (\qv{X}_t - \qv{X}_s)} .
+\]
+The first and last pieces are small \emph{uniformly in $\Pi$}, because
+$V^{(2)}(\Pi)$ and $\qv{X}_t - \qv{X}_s$ stay bounded (in probability).
+The middle piece tends to $0$ by Step~2, for each fixed $n$. So: first
+choose $n$ large, then $\|\Pi\|$ small. (Formally: for every $n$,
+$\limsup_{\|\Pi\|\to0}\Prob(|S_\Pi(g) - I(g)| > 2\varepsilon)
+\le \Prob\bigl(\delta_n(2\qv{X}_t - 2\qv{X}_s + 1) > \varepsilon\bigr)$,
+using $V^{(2)}(\Pi) \le \qv{X}_t - \qv{X}_s + 1$ with probability
+$\to 1$; now let $n \to \infty$.)
+
+\paragraph{Result.}
+For every process $g$ with continuous paths,
+\[
+  \sum_{k} g_{t_{k-1}}\,(\Delta_k X)^2
+  \longrightarrow \int_s^t g_r \dd\qv{X}_r
+  \qquad\text{in probability.}
+\]
+Neither adaptedness nor boundedness is needed, and the proof uses only
+Theorem~\ref{thm:qv-limit}, no new computation. In It\^o's formula the
+weights are $\tfrac12 f''(\eta_k)$ with Taylor points $\eta_k$ between
+$X_{t_{k-1}}$ and $X_{t_k}$; they are within
+$m(f''\circ X;\|\Pi\|)$ of $\tfrac12 f''(X_{t_{k-1}})$, so replacing them
+changes the sum by at most $m(f''\circ X;\|\Pi\|)\,V^{(2)}(\Pi) \to 0$.
+
+\paragraph{Why the approximation must be uniform.}
+One might try to continue as in measure theory, or as for the It\^o
+integral: approximate a general bounded measurable $g$ by step functions
+in some average sense. This fails. Take $g = \mathbf{1}_\Q$ (deterministic,
+bounded, adapted) and partitions with rational points only. Then
+$g_{t_{k-1}} = 1$ for every $k$, so
+\[
+  S_\Pi(\mathbf{1}_\Q) = V^{(2)}(\Pi) \to \qv{X}_t - \qv{X}_s ,
+  \qquad\text{but}\qquad
+  I(\mathbf{1}_\Q) = 0 ,
+\]
+because $\Q$ is countable and $\qv{X}$ is continuous (no atoms). The sums
+$S_\Pi(g)$ only \emph{sample} $g$ at the points $t_{k-1}$, exactly like
+Riemann sums, so they only see $g$ well when $g$ is continuous (or nearly
+so). The error bound $\delta_n V^{(2)}(\Pi)$ in Step~3 needs the
+\emph{supremum} of $|g - g^{(n)}|$, not an average.
+
+\paragraph{The consistent form of the idea.}
+In measure language: $\mu_\Pi = \sum_k (\Delta_k X)^2\,\delta_{t_{k-1}}$
+is a random discrete measure on $[s,t]$.
+\begin{itemize}
+  \item Step~1: $\mu_\Pi$ of every interval converges to $\dd\qv{X}$ of
+    that interval (Theorem~\ref{thm:qv-limit}; the noise cancels inside
+    the interval).
+  \item Steps~2--3: hence $\int g \dd\mu_\Pi \to \int g \dd\qv{X}$ for
+    every continuous $g$, that is, $\mu_\Pi \to \dd\qv{X}$ weakly.
+\end{itemize}
+This is exactly how one proves in probability theory that convergence of
+distribution functions implies weak convergence. ``$(\dd X)^2 = \dd\qv{X}$
+inside integrals'' means: the two agree on intervals, therefore against
+all continuous integrands, but not against arbitrary ones and not point
+by point.

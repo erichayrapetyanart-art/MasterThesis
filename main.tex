@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------
+%  Packages
+% ---------------------------------------------------------------
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+
+% ---------------------------------------------------------------
+%  Colours for the title page
+% ---------------------------------------------------------------
+\definecolor{titleblue}{RGB}{25, 55, 110}
+\definecolor{softgray}{RGB}{110, 110, 110}
+\definecolor{citegreen}{RGB}{0, 110, 40}     % citation links [1], [2], ...
+\hypersetup{citecolor=citegreen}
+
+% ---------------------------------------------------------------
+%  Environments
+% ---------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{intuition}{Intuition}
+
+% Problem environment with a number you choose yourself:
+%   \begin{problem}{2.10} ... \end{problem}
+\theoremstyle{definition}
+\newcommand{\problemnumber}{}
+\newtheorem*{problemstar}{Problem \problemnumber}
+\newenvironment{problem}[1]
+  {\renewcommand{\problemnumber}{#1}\begin{problemstar}}
+  {\end{problemstar}}
+
+\newenvironment{solution}
+  {\begin{proof}[Solution]}
+  {\end{proof}}
+
+% ---------------------------------------------------------------
+%  Notation (Karatzas & Shreve conventions)
+% ---------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Prob}{\mathbb{P}}              % probability measure
+\newcommand{\E}{\mathbb{E}}                 % expectation
+\newcommand{\FX}[1]{\mathcal{F}^{X}_{#1}}   % natural filtration of X
+\newcommand{\qv}[1]{\langle #1 \rangle}     % quadratic variation <M>
+\newcommand{\dd}{\,\mathrm{d}}              % differential d
+
+\begin{document}
+
+% ===============================================================
+%  Title page
+% ===============================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+
+  {\color{titleblue}\rule{\linewidth}{1.2pt}}\\[0.9cm]
+
+  {\Huge\bfseries\color{titleblue} The Stochastic Integral\\[0.3cm]
+   and the Chain Rule}\\[0.6cm]
+
+  {\Large\itshape An intuitive view of It\^o calculus}\\[0.9cm]
+
+  {\color{titleblue}\rule{\linewidth}{1.2pt}}\\[1.5cm]
+
+  % ---- Key ideas -------------------------------------------------
+  % Throughout, \Pi = \{0 = t_0 < t_1 < \dots < t_n = t\} is a partition
+  % of [0,t] with mesh \|\Pi\| = \max_i (t_{i+1} - t_i).
+  \begin{minipage}{0.88\linewidth}
+    \raggedright
+    {\small\color{softgray} Throughout, $\Pi = \{0 = t_0 < t_1 < \dots < t_n = t\}$
+    is a partition of $[0,t]$ with mesh
+    $\|\Pi\| = \max_i\, (t_{i+1} - t_i)$.}
+
+    \vspace{0.5cm}
+    {\large\bfseries\color{titleblue} 1.\ Quadratic variation: $(\dd W_t)^2 = \dd t$}
+    \[
+      \sum_{i=0}^{n-1} \bigl(W_{t_{i+1}} - W_{t_i}\bigr)^2
+      \xrightarrow[\;\|\Pi\| \to 0\;]{L^2} t
+    \]
+
+    \vspace{0.4cm}
+    {\large\bfseries\color{titleblue} 2.\ The stochastic integral as an
+     $L^2$-limit of Riemann sums}
+    \[
+      \sum_{i=0}^{n-1} X_{t_i}\bigl(W_{t_{i+1}} - W_{t_i}\bigr)
+      \xrightarrow[\;\|\Pi\| \to 0\;]{L^2} \int_0^t X_s \dd W_s
+    \]
+    \begin{center}
+      {\small\color{softgray} (left endpoints $t_i$: the integrand
+      does not look into the future)}
+    \end{center}
+
+    \vspace{0.2cm}
+    {\large\bfseries\color{titleblue} 3.\ The chain rule (It\^o's formula)}
+    \[
+      f(W_t) = f(W_0) + \int_0^t f'(W_s)\dd W_s
+               + \frac{1}{2}\int_0^t f''(W_s)\dd s
+    \]
+  \end{minipage}
+
+  \vfill
+
+  {\large Erik Hayrapetyan}\\[0.3cm]
+  {\color{softgray} Notes on Karatzas \& Shreve,
+   \emph{Brownian Motion and Stochastic Calculus}, Chapter 3}\\[0.3cm]
+  {\color{softgray}\today}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+% ===============================================================
+%  Chapters (one file each in chapters/)
+% ===============================================================
+\input{chapters/01-motivation}
+\input{chapters/02-processes}
+\input{chapters/03-brownian-motion}
+\input{chapters/04-why-new-integral}
+\input{chapters/05-square-integrable-martingales}
+\input{chapters/06-ito-integral}
+\input{chapters/07-ito-formula}
+\input{chapters/08-langevin}
+
+\appendix
+\input{chapters/A-technical-remarks}
+\input{chapters/Z-whiteboard}   % TEMPORARY: explanations for the author
+
+% ===============================================================
+%  References
+% ===============================================================
+\begin{thebibliography}{9}
+\bibitem{Bichteler}
+  K.~Bichteler,
+  Stochastic integration and $L^p$-theory of semimartingales,
+  \emph{Ann.\ Probab.} \textbf{9} (1981), 49--89.
+\bibitem{Billingsley}
+  P.~Billingsley,
+  \emph{Probability and Measure}, 3rd ed., Wiley, 1995.
+\bibitem{Dellacherie}
+  C.~Dellacherie,
+  Un survol de la th\'eorie de l'int\'egrale stochastique,
+  \emph{Stochastic Process.\ Appl.} \textbf{10} (1980), 115--144.
+\bibitem{Evans}
+  L.~C.~Evans,
+  \emph{An Introduction to Stochastic Differential Equations},
+  American Mathematical Society, Providence, RI, 2013.
+\bibitem{KS}
+  I.~Karatzas and S.~E.~Shreve,
+  \emph{Brownian Motion and Stochastic Calculus}, 2nd ed.,
+  Springer, 1991.
+\bibitem{Oksendal}
+  B.~{\O}ksendal,
+  \emph{Stochastic Differential Equations: An Introduction with
+  Applications}, 6th ed., Springer, 2003.
+\bibitem{Pavliotis}
+  G.~A.~Pavliotis,
+  \emph{Stochastic Processes and Applications: Diffusion Processes, the
+  Fokker--Planck and Langevin Equations}, Springer, 2014.
+\end{thebibliography}
+
+\end{document}

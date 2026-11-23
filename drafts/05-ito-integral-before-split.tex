@@ -1,0 +1,422 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  5. The Ito integral
+% ===============================================================
+\section{The It\^o integral}
+\label{sec:ito-integral}
+% Simple processes, the It\^o isometry, extension by approximation.
+
+\subsection{Square-integrable martingales}
+\label{sec:sq-int-props}
+
+Recall from Definition~\ref{def:sq-int} that $\mathcal{M}_2$ (resp.\
+$\mathcal{M}_2^c$) consists of the right-continuous (resp.\ continuous)
+square-integrable martingales starting at $0$. In
+Section~\ref{sec:good-integrators} we saw that the construction of
+Section~\ref{sec:ito-choice} carries over to such integrators once
+$\dd t$ is replaced by the increments of their quadratic variation. This
+subsection defines the quadratic variation and collects the properties
+used in the construction.
+
+\paragraph{$X^2$ grows on average.}
+If $X$ is a square-integrable martingale, then by
+Proposition~\ref{prop:mart-props}(iv)
+\[
+  \E\bigl[X_t^2 - X_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(X_t - X_s)^2 \bigm| \F_s\bigr] \ge 0,
+  \qquad 0 \le s \le t,
+\]
+so $X^2$ is a \emph{submartingale}: it is not a fair game but tends to
+grow. The idea is to split $X^2$ into a fair game and a systematic
+growth, and to call the growth the quadratic variation of $X$.
+
+\paragraph{The discrete case: Doob decomposition.}
+In discrete time the split is elementary, and it shows what to expect in
+continuous time. Let $\{Y_n, \F_n;\ n = 0, 1, \ldots\}$ be a
+submartingale. Each step of $Y$ can be written as
+\[
+  Y_{k+1} - Y_k
+  = \underbrace{\bigl(\E[Y_{k+1} \mid \F_k] - Y_k\bigr)}_{\text{predicted change}}
+  + \underbrace{\bigl(Y_{k+1} - \E[Y_{k+1} \mid \F_k]\bigr)}_{\text{surprise}} .
+\]
+The \emph{predicted change} is the best guess at time $k$ of the next
+step: it is known at time $k$, and it is nonnegative because $Y$ is a
+submartingale. The \emph{surprise} is what cannot be foreseen: by the
+tower property it has conditional mean zero given $\F_k$. Adding up the
+predicted changes and the surprises separately gives the decomposition.
+
+Following \cite[Section~1.4]{KS}, a sequence $\{A_n, \F_n\}$ is called
+\emph{increasing} if $0 = A_0 \le A_1 \le A_2 \le \cdots$ almost surely
+and $\E A_n < \infty$ for every $n$, and \emph{predictable} if $A_n$ is
+$\F_{n-1}$-measurable for every $n \ge 1$, i.e.\ known one step in
+advance.
+
+\begin{proposition}[Doob decomposition, {\cite[p.~22]{KS}}]
+\label{prop:doob-discrete}
+Let $\{Y_n, \F_n;\ n = 0, 1, \ldots\}$ be a submartingale. Then
+\[
+  Y_n = M_n + A_n, \qquad n = 0, 1, \ldots,
+\]
+where $\{M_n, \F_n\}$ is a martingale and $\{A_n, \F_n\}$ is a
+predictable increasing sequence, namely
+\[
+  A_0 = 0, \qquad
+  A_n = \sum_{k=0}^{n-1} \bigl(\E[Y_{k+1} \mid \F_k] - Y_k\bigr),
+  \quad n \ge 1 .
+\]
+Among decompositions into a martingale and a predictable sequence
+starting at $0$, this one is unique.
+\end{proposition}
+
+\begin{proof}
+\emph{$A$ is predictable and increasing.} The $k$-th term of the sum is
+$\F_k$-measurable, and only terms with $k \le n-1$ appear in $A_n$, so
+$A_n$ is $\F_{n-1}$-measurable. Each term is nonnegative by the
+submartingale property and integrable because $Y$ is, so
+$0 = A_0 \le A_1 \le \cdots$ and $\E A_n < \infty$.
+
+\emph{$M = Y - A$ is a martingale.} It is adapted and integrable, and
+its increments are exactly the surprises:
+\[
+  M_{n+1} - M_n = (Y_{n+1} - Y_n) - \bigl(\E[Y_{n+1} \mid \F_n] - Y_n\bigr)
+  = Y_{n+1} - \E[Y_{n+1} \mid \F_n],
+\]
+whose conditional expectation given $\F_n$ is zero.
+
+\emph{Uniqueness.} Suppose $Y = M + A = M' + A'$ with $M, M'$ martingales
+and $A, A'$ predictable, $A_0 = A'_0 = 0$. Then $D = A - A' = M' - M$ is
+both a martingale and predictable, with $D_0 = 0$. For $n \ge 1$,
+predictability gives $D_n = \E[D_n \mid \F_{n-1}]$ and the martingale
+property gives $\E[D_n \mid \F_{n-1}] = D_{n-1}$; hence
+$D_n = D_{n-1} = \dots = D_0 = 0$.
+\end{proof}
+
+The uniqueness argument contains the key idea: a martingale that is
+known one step in advance cannot move, since its next step is both known
+and of mean zero. This is why the condition ``predictable'' pins the
+decomposition down.
+
+For the case we care about, take $Y = X^2$ for a square-integrable
+martingale $X$. Then, as in Proposition~\ref{prop:mart-props}(iv), the
+predicted change is
+\[
+  \E[X_{k+1}^2 \mid \F_k] - X_k^2 = \E\bigl[(X_{k+1} - X_k)^2 \bigm| \F_k\bigr],
+\]
+the conditional variance of the next step, so
+\[
+  A_n = \sum_{k=0}^{n-1} \E\bigl[(X_{k+1} - X_k)^2 \bigm| \F_k\bigr] .
+\]
+The increasing part of $X^2$ is the accumulated conditional variance of
+$X$: this is the discrete quadratic variation.
+
+In continuous time there is no ``next step'', and ``predictable'' has to
+be replaced by the following notion.
+
+\begin{definition}[{\cite[Definitions~1.4.4 and 1.4.5]{KS}}]
+An adapted process $A$ is \emph{increasing} if $A_0 = 0$ a.s., almost
+every path $t \mapsto A_t$ is nondecreasing and right-continuous, and
+$\E A_t < \infty$ for every $t \ge 0$. An increasing process $A$ is
+\emph{natural} if for every bounded, right-continuous martingale
+$\{M_t, \F_t\}$
+\[
+  \E\int_{(0,t]} M_s \dd A_s = \E\int_{(0,t]} M_{s-} \dd A_s ,
+  \qquad 0 < t < \infty .
+\]
+\end{definition}
+
+``Natural'' is the continuous-time counterpart of ``predictable''; in
+discrete time the two notions coincide \cite[Proposition~1.4.3]{KS}.
+For us the technical condition causes no trouble: every
+\emph{continuous} increasing process is natural
+\cite[Remark~1.4.6(ii)]{KS}.
+
+\begin{theorem}[Doob--Meyer decomposition,
+  {\cite[Theorems~1.4.10 and 1.4.14]{KS}}]
+\label{thm:doob-meyer}
+Let $\{\F_t\}$ satisfy the usual conditions, and let
+$Y = \{Y_t, \F_t;\ 0 \le t < \infty\}$ be a right-continuous,
+nonnegative submartingale. Then
+\[
+  Y_t = M_t + A_t, \qquad 0 \le t < \infty,
+\]
+where $M = \{M_t, \F_t\}$ is a right-continuous martingale and
+$A = \{A_t, \F_t\}$ is a natural increasing process. This decomposition
+is unique up to indistinguishability. If $Y$ is continuous, then $M$ and
+$A$ are continuous.
+\end{theorem}
+
+This is the special case of these two theorems that we need: Karatzas
+and Shreve \cite{KS} prove
+the decomposition for a larger class of submartingales,
+which contains all nonnegative ones \cite[Problems~1.4.9 and
+1.4.13]{KS}. The proof is long and we do not reproduce it; the discrete
+Doob decomposition above is the right picture to keep in mind.
+
+\paragraph{Quadratic variation.}
+For $X \in \mathcal{M}_2$, the process $X^2$ is a right-continuous,
+nonnegative submartingale, so Theorem~\ref{thm:doob-meyer} applies to it.
+
+\begin{definition}[{\cite[Definition~1.5.3]{KS}}]
+\label{def:qv}
+For $X \in \mathcal{M}_2$, the \emph{quadratic variation} of $X$ is the
+process $\qv{X}_t \triangleq A_t$, where $A$ is the natural increasing
+process in the Doob--Meyer decomposition of $X^2$. In other words,
+$\qv{X}$ is the unique (up to indistinguishability) adapted, natural
+increasing process with $\qv{X}_0 = 0$ a.s.\ such that $X^2 - \qv{X}$ is
+a martingale. If $X \in \mathcal{M}_2^c$, then $\qv{X}$ is continuous.
+\end{definition}
+
+So $\qv{X}$ is the systematic growth of $X^2$, and what is left,
+$X^2 - \qv{X}$, is a fair game. Taking conditional expectations of the
+martingale $X^2 - \qv{X}$ and using
+Proposition~\ref{prop:mart-props}(iv) gives
+\begin{equation}
+  \E\bigl[(X_t - X_s)^2 \bigm| \F_s\bigr]
+  = \E\bigl[\qv{X}_t - \qv{X}_s \bigm| \F_s\bigr],
+  \qquad 0 \le s \le t ,
+  \label{eq:qv-cond-var}
+\end{equation}
+and in particular $\E X_t^2 = \E\qv{X}_t$. The conditional variance of an
+increment of $X$ is the expected increase of $\qv{X}$: the quadratic
+variation measures how much randomness $X$ has accumulated, a kind of
+internal clock of $X$.
+
+The discrete stochastic integral fits this picture. For the martingale
+transform $M$ of Proposition~\ref{prop:mart-transform},
+$\E[M_n^2 - M_{n-1}^2 \mid \F_{n-1}] = H_n^2\,\E\xi_n^2 = H_n^2$, so the
+predictable growth of $M^2$ is $\sum_{k \le n} H_k^2$, and the identity
+$\E M_n^2 = \sum_k \E H_k^2$ is the discrete form of
+$\E X_t^2 = \E\qv{X}_t$.
+
+The name ``quadratic variation'' is justified by the following result.
+For a partition $\Pi = \{t_0, t_1, \ldots, t_m\}$ of $[0,t]$ with
+$0 = t_0 < t_1 < \dots < t_m = t$ and mesh
+$\|\Pi\| = \max_k (t_k - t_{k-1})$, let
+\[
+  V_t^{(2)}(\Pi) \triangleq \sum_{k=1}^m \bigl(X_{t_k} - X_{t_{k-1}}\bigr)^2 .
+\]
+
+\begin{theorem}[{\cite[Theorem~1.5.8]{KS}}]
+\label{thm:qv-limit}
+Let $X \in \mathcal{M}_2^c$. Then $V_t^{(2)}(\Pi) \to \qv{X}_t$ in
+probability as $\|\Pi\| \to 0$: for every $\varepsilon > 0$ and
+$\eta > 0$ there is $\delta > 0$ such that $\|\Pi\| < \delta$ implies
+$\Prob\bigl[\,|V_t^{(2)}(\Pi) - \qv{X}_t| > \varepsilon\bigr] < \eta$.
+\end{theorem}
+
+The sum of squared increments behaves like the sum of their conditional
+variances~\eqref{eq:qv-cond-var}, because, as in
+Proposition~\ref{prop:mart-props}(iii), cross terms of martingale
+increments vanish in expectation. Over a short interval we may therefore
+write $(\Delta X)^2 \approx \Delta\qv{X}$, or $(\dd X_t)^2 = \dd\qv{X}_t$;
+this rule is the heart of It\^o's formula. A proof of
+Theorem~\ref{thm:qv-limit} in the case where $X$ and $\qv{X}$ are
+bounded, which makes this argument precise, is given in
+Appendix~\ref{app:qv-proof}.
+
+\paragraph{Brownian motion: $\qv{W}_t = t$.}
+We have in fact been using the quadratic variation of Brownian motion
+since Section~\ref{sec:why}, without the name. A Brownian motion $W$
+(with the properties recalled in Section~\ref{sec:bm-variation}) belongs
+to $\mathcal{M}_2^c$: it is continuous, $W_0 = 0$,
+$\E W_t^2 = t < \infty$, and it is a martingale because its increments
+are independent of the past and have mean zero. Moreover, for
+$0 \le s \le t$,
+\[
+  \E\bigl[W_t^2 - W_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(W_t - W_s)^2 \bigm| \F_s\bigr] = t - s ,
+\]
+by Proposition~\ref{prop:mart-props}(iv) and the independence of
+$W_t - W_s$ from $\F_s$. Hence $W_t^2 - t$ is a martingale. The
+deterministic function $t$ is continuous and increasing, hence natural,
+so by the uniqueness in Definition~\ref{def:qv}
+\[
+  \qv{W}_t = t , \qquad 0 \le t < \infty
+\]
+\cite[p.~48]{KS}. Looking back, the following facts are exactly this
+identity, or the general results of this subsection specialized to
+$X = W$:
+\begin{itemize}
+  \item Proposition~\ref{prop:bm-qv}, $\sum_i (\Delta W_i)^2 \to t$, is
+        Theorem~\ref{thm:qv-limit} for $X = W$, where for Brownian motion
+        the convergence even holds in $L^2$.
+  \item In point~\ref{it:ito-size} of Section~\ref{sec:ito-choice} we
+        used $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$; this
+        is~\eqref{eq:qv-cond-var} with $\qv{W}_t = t$.
+  \item The norm $\E\int_0^t X_s^2 \dd s$ that controls the It\^o
+        integral in~\eqref{eq:sum-second-moment}
+        and~\eqref{eq:isometry-step} is
+        $\E\int_0^t X_s^2 \dd\qv{W}_s$; this is why, for a general
+        integrator $M \in \mathcal{M}_2^c$, $\dd s$ is replaced by
+        $\dd\qv{M}_s$ (Section~\ref{sec:good-integrators}).
+  \item The rule $(\dd W_t)^2 = \dd t$ on the title page is the case
+        $X = W$ of $(\dd X_t)^2 = \dd\qv{X}_t$.
+\end{itemize}
+
+\paragraph{Cross-variation.}
+For $X, Y \in \mathcal{M}_2$, both $(X+Y)^2 - \qv{X+Y}$ and
+$(X-Y)^2 - \qv{X-Y}$ are martingales, hence so is their difference
+$4XY - \bigl[\qv{X+Y} - \qv{X-Y}\bigr]$. This suggests the following
+definition.
+
+\begin{definition}[{\cite[Definition~1.5.5]{KS}}]
+\label{def:cross-var}
+For $X, Y \in \mathcal{M}_2$, the \emph{cross-variation} of $X$ and $Y$
+is
+\[
+  \qv{X, Y}_t \triangleq \tfrac14\bigl[\qv{X+Y}_t - \qv{X-Y}_t\bigr],
+  \qquad 0 \le t < \infty .
+\]
+Then $XY - \qv{X,Y}$ is a martingale. $X$ and $Y$ are called
+\emph{orthogonal} if $\qv{X,Y}_t = 0$ a.s.\ for every $t \ge 0$.
+\end{definition}
+
+The construction is the polarization identity that recovers an inner
+product from a norm, $\langle x, y\rangle = \tfrac14(|x+y|^2 - |x-y|^2)$:
+$\qv{X}$ plays the role of a squared length and $\qv{X,Y}$ that of an
+inner product. The definition makes sense because $\mathcal{M}_2$ is a
+vector space: with $X$ and $Y$, also $X + Y$ and $X - Y$ belong to
+$\mathcal{M}_2$, so $\qv{X+Y}$ and $\qv{X-Y}$ exist. Moreover,
+$\qv{X,Y}$ is characterized without reference to $X \pm Y$: it is the
+only process (up to indistinguishability) that is a difference of two
+adapted, natural increasing processes and makes $XY - \qv{X,Y}$ a
+martingale \cite[p.~31]{KS}. This characterization shows that
+$\qv{\cdot,\cdot}$ behaves exactly like a scalar product.
+
+\begin{proposition}[{\cite[Problem~1.5.7]{KS}}]
+\label{prop:cross-var-props}
+For $X, Y, Z \in \mathcal{M}_2$ and $\alpha, \beta \in \R$, almost surely
+for all $t \ge 0$:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Symmetry:} $\qv{X,Y}_t = \qv{Y,X}_t$.
+  \item \emph{Bilinearity:}
+        $\qv{\alpha X + \beta Y, Z}_t
+        = \alpha\qv{X,Z}_t + \beta\qv{Y,Z}_t$.
+  \item \emph{Positivity:} $\qv{X,X}_t = \qv{X}_t \ge 0$.
+  \item \emph{Cauchy--Schwarz inequality:}
+        $|\qv{X,Y}_t|^2 \le \qv{X}_t\,\qv{Y}_t$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Idea of proof]
+(i) is immediate from the definition, since $\qv{Y - X} = \qv{X - Y}$.
+(ii) The process $\alpha\qv{X,Z} + \beta\qv{Y,Z}$ is a difference of two
+natural increasing processes, and
+$(\alpha X + \beta Y)Z - \bigl(\alpha\qv{X,Z} + \beta\qv{Y,Z}\bigr)
+= \alpha\bigl(XZ - \qv{X,Z}\bigr) + \beta\bigl(YZ - \qv{Y,Z}\bigr)$ is a
+martingale; by the characterization above it equals
+$\qv{\alpha X + \beta Y, Z}$. (iii) Both $X^2 - \qv{X,X}$ and
+$X^2 - \qv{X}$ are martingales, and $\qv{X}$ is itself a natural
+increasing process, so the characterization gives
+$\qv{X,X} = \qv{X} \ge 0$. (iv) By (i)--(iii),
+$0 \le \qv{X + cY}_t = \qv{X}_t + 2c\,\qv{X,Y}_t + c^2\qv{Y}_t$ almost
+surely, simultaneously for all rational $c$; a quadratic polynomial in
+$c$ that is nonnegative on the rationals has nonpositive discriminant,
+which is the claim, exactly as for an ordinary scalar product.
+\end{proof}
+
+So $\qv{\cdot,\cdot}$ is a symmetric, bilinear, positive form on
+$\mathcal{M}_2$, a scalar product whose values are processes rather
+than numbers. Taking expectations at a fixed time turns it into an
+ordinary inner product: since $XY - \qv{X,Y}$ is a martingale starting
+at $X_0 Y_0 = 0$,
+\[
+  \E\qv{X,Y}_t = \E[X_t Y_t] ,
+\]
+the inner product of $X_t$ and $Y_t$ in $L^2(\Omega)$. In particular
+$\E\qv{X}_t = \E X_t^2$, so $\qv{X}_t = 0$ a.s.\ forces $X_t = 0$ a.s.:
+the form is also definite.
+
+As in~\eqref{eq:qv-cond-var},
+\[
+  \E\bigl[(X_t - X_s)(Y_t - Y_s) \bigm| \F_s\bigr]
+  = \E\bigl[\qv{X,Y}_t - \qv{X,Y}_s \bigm| \F_s\bigr],
+  \qquad 0 \le s \le t ,
+\]
+so $\qv{X,Y}$ measures the conditional covariance of the increments of
+$X$ and $Y$. In particular, $X$ and $Y$ are orthogonal if and only if
+$XY$ is a martingale, if and only if their increments over $[s,t]$ are
+conditionally uncorrelated given $\F_s$ \cite[Remark~1.5.6]{KS}.
+
+\subsection{Simple integrands}
+% PLAN
+% - Step processes F_t = \sum_i \xi_i 1_{(t_i, t_{i+1}]}(t) with \xi_i
+%   known at time t_i (\F_{t_i}-measurable).
+% - Integral = left-endpoint Riemann sum \sum_i \xi_i (W_{t_{i+1}} - W_{t_i}).
+% - Properties: linear, mean zero, a martingale in t.
+
+\subsection{The It\^o isometry}
+% PLAN
+% - Statement for Brownian motion:
+%     E[ (\int_0^t F_s dW_s)^2 ] = E \int_0^t F_s^2 ds.
+% - Proof for simple F, using only Section \ref{sec:processes}: cross terms
+%   vanish (take out what is known, then zero conditional mean), diagonal
+%   terms give E[\xi_i^2] (t_{i+1} - t_i).
+% - Meaning: the size of the integral is measured by an ordinary integral.
+
+\subsection{Extension by approximation}
+% PLAN
+% - Approximate a general adapted F with E \int_0^t F_s^2 ds < \infty by
+%   simple F^n.
+% - The isometry turns this into a Cauchy sequence in L^2(P); define the
+%   integral as its limit.
+% - The properties (mean zero, isometry, martingale, continuous paths) pass
+%   to the limit.
+
+\subsection{Key example: $\int_0^t W_s \dd W_s$}
+% PLAN
+% - Compute from Riemann sums using a(b - a) = 1/2 (b^2 - a^2) - 1/2 (b - a)^2.
+% - Result: \int_0^t W_s dW_s = 1/2 W_t^2 - 1/2 t.
+% - The -1/2 t is the quadratic variation at work: the first visible
+%   difference from classical calculus.
+
+\subsection{Beyond Brownian motion: integrating against martingales}
+% PLAN (rewrite of the text below)
+% - NOTE: Doob--Meyer, <X> and E[(dX)^2 | F] = E[d<X> | F] are now in
+%   Section 5.1 (sec:sq-int-props). When rewriting, drop that part of the
+%   text below and keep only the isometry computation, citing 5.1.
+% - Present it as a remark: everything above works for a square
+%   integrable martingale M with dt replaced by d\qv{M}_t.
+% - Fixes: increments are UNCORRELATED, not independent (and state i < j);
+%   write \qv{X}_t = A_t (a process) instead of \qv{X} \triangleq A_T;
+%   A is an increasing PROCESS; V_2 -> \qv{X} is a limit in probability,
+%   not an equality.
+% - Show the key step for simple F:
+%     E[ (\Delta X_i)^2 | \F_{t_i} ] = E[ \Delta\qv{X}_i | \F_{t_i} ].
+% - Typos: martingal, dereasing, independece, Resulst; use \E and \dd.
+
+Let $X$ be a square integrable martingal i.e. $\mathbb{E}X_t^2 < \infty$ for every $t\in [0, T]$. Then $X_t^2$ has unique Doob-Meyer decomposition
+\[
+    X_t^2 = M_t + A_t \quad 0 \leq t < \infty
+\]
+
+Where $M$ is a martingal and $A$ is non dereasing function. We denote $ \langle X \rangle \triangleq A_T$ which is finite and mostly nonzero. Second Variation of $X$ equals to $ V_2 =
+\langle X \rangle$. Intuitively we can write
+
+\[
+(dX_t)^2 = d \langle X_t \rangle.
+\]
+
+For martingals first variations elements have 0 conditional expectation $\mathbb{E}[\Delta X_i | \F_{t_i}]=0$ and thus $\mathbb{E}\Delta X=0$. This also gives independece of increments i.e.
+\[
+    \mathbb{E}[\Delta X_i \Delta X_j] = \mathbb{E}[\mathbb{E}[\Delta X_i \Delta X_j \; | \; \F_{t_j}]] = \mathbb{E}[\Delta X_i \mathbb{E}[ \Delta X_j \; | \; \F_{t_j}]] = 0
+\]
+
+\[
+    \mathbb{E}[dX_tdX_s] = 0  \quad s \neq t
+\]
+
+Combining Resulst for $dX_t$ we get
+
+\[
+    \mathbb{E} \left[ \left( \int_0^TF_tdX_t \right)^2 \right] = \mathbb{E} \left[ \int_0^T \int_0^T F_t F_sdX_t dX_s \right] = \mathbb{E} \left[ \int_0^TF_t^2 (dX_t)^2  \right] =\mathbb{E} \left[ \int_0^TF_t^2d \langle X \rangle  \right]
+\]
+
+As we saw cross terms vanished and $L_2$ norm is meaningful for this case. Then we can extend integrands estimating them with square integrable ones.
+
+% WHAT TO REMEMBER (draft)
+% - The Ito integral is the L^2-limit of left-endpoint Riemann sums.
+% - It has mean zero, is a martingale, and satisfies
+%   E[ (\int F dW)^2 ] = E \int F^2 dt.
+% - \int_0^t W_s dW_s = 1/2 W_t^2 - 1/2 t: the extra term comes from
+%   (dW)^2 = dt.

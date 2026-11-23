@@ -1,0 +1,401 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  4. From Riemann sums to the Ito integral
+%  Original version of this section: drafts/04-why-new-integral-original.tex
+% ===============================================================
+\section{From Riemann sums to the It\^o integral}
+\label{sec:why}
+
+We want to give a meaning to
+\[
+  I_t = \int_0^t X_s \dd M_s ,
+\]
+where the integrand $X$ and the integrator $M$ are both stochastic
+processes. For each $t$ the integral should be a random variable, so
+$t \mapsto I_t$ is itself a stochastic process. The case we care about
+most is $M = W$, a Brownian motion. This section explains why the
+classical integral cannot do this job and which choices lead to the
+It\^o integral.
+
+% ---------------------------------------------------------------
+\subsection{Integrating path by path}
+\label{sec:pathwise}
+
+The simplest idea is to forget about probability: fix $\omega$, so that
+$s \mapsto X_s(\omega)$ and $s \mapsto M_s(\omega)$ are ordinary
+functions, and integrate one against the other. When does this work?
+
+For a function $x\colon [0,t] \to \R$ and a partition
+$\Pi = \{t_0, t_1, \ldots, t_n\}$ of $[0,t]$ with
+$0 = t_0 < t_1 < \dots < t_n = t$ and mesh
+$\|\Pi\| = \max_i (t_{i+1} - t_i)$, the \emph{total variation} of $x$ on
+$[0,t]$ is
+\[
+  V(x) \triangleq \sup_{\Pi} \sum_{i=0}^{n-1}
+  \bigl|x(t_{i+1}) - x(t_i)\bigr| ,
+\]
+the total distance travelled by $x$ up and down. If $V(x) < \infty$,
+then $x$ defines a signed measure $\dd x$ on $[0,t]$, and the
+Lebesgue--Stieltjes integral $\int_0^t f(s)\dd x(s)$ exists for every
+bounded measurable $f$; for continuous $f$ it is the limit of the
+Riemann--Stieltjes sums
+\[
+  \sum_{i=0}^{n-1} f(\tau_i)\bigl(x(t_{i+1}) - x(t_i)\bigr),
+  \qquad \tau_i \in [t_i, t_{i+1}],
+\]
+as $\|\Pi\| \to 0$, whatever points $\tau_i$ are chosen.
+
+So if almost every path of $M$ has finite variation on $[0,t]$, we can
+simply define $I_t(\omega)$ path by path, and no new theory is needed.
+This covers, for instance, $M_t = \int_0^t b_s \dd s$ with $b$ bounded,
+the drift part of an SDE.
+
+% ---------------------------------------------------------------
+\subsection{Brownian paths have infinite variation}
+\label{sec:bm-variation}
+
+Brownian motion is studied in Section~\ref{sec:bm}; here we only use
+that $W$ is continuous, $W_0 = 0$, and that for $s < u$ the increment
+$W_u - W_s$ is independent of $\F_s$ and normally distributed with mean
+$0$ and variance $u - s$. For a partition $\Pi$ of $[0,t]$ write
+$\Delta W_i = W_{t_{i+1}} - W_{t_i}$ and $\Delta t_i = t_{i+1} - t_i$.
+
+\begin{proposition}
+\label{prop:bm-qv}
+As $\|\Pi\| \to 0$,
+\[
+  \sum_{i=0}^{n-1} (\Delta W_i)^2 \;\longrightarrow\; t
+  \qquad \text{in } L^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+The $\Delta W_i$ are independent with $\Delta W_i \sim N(0, \Delta t_i)$,
+so $\E(\Delta W_i)^2 = \Delta t_i$ and, since $\E Z^4 = 3\sigma^4$ for
+$Z \sim N(0, \sigma^2)$, $\operatorname{Var}(\Delta W_i)^2
+= 2(\Delta t_i)^2$. Hence the sum has mean $\sum_i \Delta t_i = t$ and
+variance
+\[
+  \sum_{i=0}^{n-1} 2(\Delta t_i)^2 \le 2t\,\|\Pi\| \longrightarrow 0,
+\]
+which is exactly $\E\bigl[\bigl(\sum_i (\Delta W_i)^2 - t\bigr)^2\bigr]
+\to 0$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:bm-inf-var}
+Almost every path of $W$ has infinite total variation on $[0,t]$, for
+every $t > 0$.
+\end{corollary}
+
+\begin{proof}
+For every partition,
+\[
+  \sum_i (\Delta W_i)^2 \le \max_i |\Delta W_i| \cdot \sum_i |\Delta W_i|
+  \le \max_i |\Delta W_i| \cdot V\bigl(W(\omega)\bigr).
+\]
+Take partitions with $\|\Pi\| \to 0$. By
+Proposition~\ref{prop:bm-qv}, along a subsequence the left side tends to
+$t > 0$ almost surely, while $\max_i |\Delta W_i| \to 0$ because the
+paths are uniformly continuous on $[0,t]$. This is only possible if
+$V\bigl(W(\omega)\bigr) = \infty$.
+\end{proof}
+
+The intuition is a matter of scaling. Cut $[0,t]$ into $n$ pieces of
+length $\Delta t = t/n$. Each increment has size about
+$\sqrt{\Delta t}$, so
+\[
+  \sum_i |\Delta W_i| \approx n\sqrt{\Delta t} = \frac{t}{\sqrt{\Delta t}}
+  \to \infty,
+  \qquad
+  \sum_i (\Delta W_i)^2 \approx n\,\Delta t = t .
+\]
+
+Consequently, integrals $\int_0^t X_s \dd W_s$ cannot be defined path by
+path as ordinary Lebesgue--Stieltjes integrals. We need a different
+definition.
+
+% ---------------------------------------------------------------
+\subsection{The evaluation point matters}
+\label{sec:evaluation-point}
+
+The most natural candidate is still a limit of Riemann sums
+\[
+  S_\Pi = \sum_{i=0}^{n-1} X_{\tau_i}\,\bigl(W_{t_{i+1}} - W_{t_i}\bigr),
+  \qquad \tau_i \in [t_i, t_{i+1}],
+\]
+but the limit can no longer be taken path by path, and something else
+goes wrong as well: in classical calculus the choice of $\tau_i$ does not
+affect the limit, here it does.
+
+Take $X = W$ and $\tau_i = t_i + \lambda\,\Delta t_i$ for a fixed
+$\lambda \in [0,1]$. Since $\E[W_s W_u] = s \wedge u$ (write
+$W_u = W_s + (W_u - W_s)$ for $s \le u$ and use independence),
+\[
+  \E\bigl[W_{\tau_i}(W_{t_{i+1}} - W_{t_i})\bigr]
+  = \tau_i - t_i = \lambda\,\Delta t_i ,
+  \qquad\text{hence}\qquad
+  \E S_\Pi = \lambda\, t
+\]
+for every partition. Different choices of $\lambda$ therefore lead to
+different limits, already on average. In fact one can show
+\cite[Section~4.1.2, p.~63]{Evans} that
+\[
+  S_\Pi \longrightarrow \tfrac12 W_t^2 + \bigl(\lambda - \tfrac12\bigr)t
+  \qquad \text{in } L^2 ;
+\]
+the case $\lambda = 0$ is computed in Section~\ref{sec:ito-integral}.
+The choice $\lambda = 0$ gives the \emph{It\^o} integral, and
+$\lambda = \tfrac12$ the \emph{Stratonovich} integral.
+
+The reason is again the roughness of the path. Over $[t_i, t_{i+1}]$ the
+integrand $W_{\tau_i}$ moves away from $W_{t_i}$ by an amount of size
+$\sqrt{\Delta t_i}$, comparable to the increment $\Delta W_i$ it
+multiplies, and these products add up to something of order $t$, not to
+something negligible.
+
+% ---------------------------------------------------------------
+\subsection{The It\^o choice: left endpoints and $L^2$ limits}
+\label{sec:ito-choice}
+
+It\^o's choice is the left endpoint, $\tau_i = t_i$:
+\[
+  S_\Pi = \sum_{i=0}^{n-1} X_{t_i}\,\bigl(W_{t_{i+1}} - W_{t_i}\bigr).
+\]
+There are three reasons for it.
+
+\begin{enumerate}
+  \item \emph{It uses only available information.} To turn the integral
+        into a sum, we replace $X$ on each interval $(t_i, t_{i+1}]$ by a
+        single value. Of all the values $X_s$, $s \in [t_i, t_{i+1}]$, the
+        only one already known at time $t_i$ is $X_{t_i}$. Choosing the
+        left endpoint means taking this known value and extrapolating it
+        to the whole interval, while the increment of $W$, which is not
+        yet known, happens. This is exactly the stake $H_k$ chosen before
+        the $k$-th toss in the
+        discrete stochastic integral of
+        Proposition~\ref{prop:mart-transform}.
+  \item \label{it:ito-martingale}
+        \emph{It produces a martingale.} Since $W_{t_{i+1}} - W_{t_i}$ is
+        independent of $\F_{t_i}$ and has mean zero, every term of $S_\Pi$
+        has conditional mean zero given $\F_{t_i}$, as in
+        Proposition~\ref{prop:mart-transform}. In particular
+        $\E S_\Pi = 0$; with $\lambda > 0$ we saw that this fails.
+  \item \label{it:ito-size}
+        \emph{Its size is measured by an ordinary integral.} As in
+        Proposition~\ref{prop:mart-transform}, the cross terms in
+        $\E S_\Pi^2$ vanish, and the diagonal terms give
+        $\E\bigl[X_{t_i}^2\,\E[(\Delta W_i)^2 \mid \F_{t_i}]\bigr]
+        = \E X_{t_i}^2\,\Delta t_i$, so
+        \begin{equation}
+          \E S_\Pi^2 = \sum_{i=0}^{n-1} \E X_{t_i}^2\,\Delta t_i .
+          \label{eq:sum-second-moment}
+        \end{equation}
+        The right side is a Riemann sum for $\E\int_0^t X_s^2 \dd s$; we
+        now make this precise.
+\end{enumerate}
+
+\paragraph{The size of the sums is an $L^2$ norm.}
+The time integral and the expectation in $\E\int_0^t X_s^2 \dd s$ can be
+merged into one integral. Let $\mathrm{Leb}$ denote Lebesgue measure on
+$[0,t]$. Since $X$ is progressively measurable, the map
+$(s, \omega) \mapsto X_s(\omega)$ is $\B([0,t]) \otimes
+\F_t$-measurable (Section~\ref{sec:filtrations}), so Tonelli's theorem
+gives
+\[
+  \E\int_0^t X_s^2 \dd s
+  = \int_\Omega \int_0^t X_s(\omega)^2 \dd s \dd\Prob(\omega)
+  = \int_{[0,t] \times \Omega} X^2 \dd(\mathrm{Leb} \otimes \Prob)
+  = \|X\|^2_{L^2([0,t] \times \Omega)} .
+\]
+Here $X$ is regarded as a single function of the pair $(s, \omega)$,
+time and outcome together, on the product space
+$\bigl([0,t] \times \Omega,\ \B([0,t]) \otimes \F_t,\
+\mathrm{Leb} \otimes \Prob\bigr)$.
+
+The sum~\eqref{eq:sum-second-moment} is a norm of the same kind. Let
+$X^\Pi$ be the step process that extrapolates the left-endpoint values,
+\[
+  X^\Pi_s = X_{t_i} \quad \text{for } s \in (t_i, t_{i+1}],
+  \qquad X^\Pi_0 = X_0 .
+\]
+Then $\int_0^t (X^\Pi_s)^2 \dd s = \sum_i X_{t_i}^2\,\Delta t_i$, and
+\eqref{eq:sum-second-moment} becomes an exact identity between two
+$L^2$ norms:
+\begin{equation}
+  \|S_\Pi\|_{L^2(\Omega)} = \|X^\Pi\|_{L^2([0,t] \times \Omega)} .
+  \label{eq:isometry-step}
+\end{equation}
+The left-endpoint sum $S_\Pi$ is the integral of the step process
+$X^\Pi$, and passing from $X^\Pi$ to $S_\Pi$ preserves the $L^2$ norm.
+This is the It\^o isometry for step processes. It remains to see that
+$X^\Pi$ approximates $X$.
+
+\begin{lemma}
+\label{lem:step-approx}
+Let $X$ be continuous with $\E\sup_{0 \le s \le t} X_s^2 < \infty$. Then,
+as $\|\Pi\| \to 0$,
+\[
+  X^\Pi \longrightarrow X \quad \text{in } L^2([0,t] \times \Omega),
+  \qquad\text{and hence}\qquad
+  \sum_{i=0}^{n-1} \E X_{t_i}^2\,\Delta t_i
+  \longrightarrow \E\int_0^t X_s^2 \dd s .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\omega$. The path $s \mapsto X_s(\omega)$ is uniformly continuous on
+$[0,t]$, so $\sup_s |X^\Pi_s(\omega) - X_s(\omega)| \to 0$ and therefore
+$\int_0^t (X^\Pi_s - X_s)^2(\omega) \dd s \to 0$. To bound these
+integrals, put $M(\omega) = \sup_{r \le t} |X_r(\omega)|$. Both
+$|X_s| \le M$ and $|X^\Pi_s| = |X_{t_i}| \le M$, so
+$|X^\Pi_s - X_s| \le |X^\Pi_s| + |X_s| \le 2M$, hence
+$(X^\Pi_s - X_s)^2 \le 4M^2 = 4\sup_{r \le t} X_r^2$, and integrating
+over $[0,t]$ gives
+$\int_0^t (X^\Pi_s - X_s)^2 \dd s \le 4t \sup_{r \le t} X_r^2$. This
+bound does not depend on $\Pi$ and is integrable by assumption, so by
+dominated convergence
+$\|X^\Pi - X\|^2_{L^2([0,t]\times\Omega)}
+= \E\int_0^t (X^\Pi_s - X_s)^2 \dd s \to 0$. Convergence in norm implies
+convergence of the norms, and $\|X^\Pi\|^2 = \sum_i \E X_{t_i}^2\,\Delta t_i$.
+\end{proof}
+
+The condition $\E\sup_{s \le t} X_s^2 < \infty$ is only a convenient
+sufficient condition; Section~\ref{sec:ito-integral} works with much
+more general integrands.
+
+\paragraph{Why the limit exists in $L^2$.}
+The isometry~\eqref{eq:isometry-step} and Lemma~\ref{lem:step-approx}
+together already show that the left-endpoint sums converge. Take
+partitions $\Pi_n$ with $\|\Pi_n\| \to 0$. The difference
+$S_{\Pi_n} - S_{\Pi_m}$ is the left-endpoint sum of the step process
+$X^{\Pi_n} - X^{\Pi_m}$ over the common refinement of $\Pi_n$ and
+$\Pi_m$, whose values are again known at the left endpoint of each
+interval, so the same computation gives
+\[
+  \E\bigl(S_{\Pi_n} - S_{\Pi_m}\bigr)^2
+  = \|X^{\Pi_n} - X^{\Pi_m}\|^2_{L^2([0,t]\times\Omega)}
+  \longrightarrow 0 ,
+\]
+because $X^{\Pi_n} \to X$ in $L^2([0,t] \times \Omega)$. Thus
+$(S_{\Pi_n})$ is a Cauchy sequence in $L^2(\Omega)$, and since
+$L^2(\Omega)$ is complete it has a limit. Path by path the sums need not
+converge, but in $L^2$ they do. This limit is the It\^o integral
+$\int_0^t X_s \dd W_s$, and by~\eqref{eq:isometry-step} it satisfies
+\[
+  \E\Bigl[\Bigl(\int_0^t X_s \dd W_s\Bigr)^2\Bigr]
+  = \E\int_0^t X_s^2 \dd s .
+\]
+Section~\ref{sec:ito-integral} carries out this construction in general.
+
+% ---------------------------------------------------------------
+\subsection{Other integrators: good integrators and semimartingales}
+\label{sec:good-integrators}
+
+Which integrators other than $W$ allow the same construction?
+Points~\ref{it:ito-martingale} and~\ref{it:ito-size} of
+Section~\ref{sec:ito-choice} used only two properties of the increments
+of $W$: they have conditional mean zero, and their conditional variance
+is controlled, $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$. A
+continuous square-integrable martingale $M$
+(Definition~\ref{def:sq-int}) has the first property by
+definition, and the second with $\Delta t_i$ replaced by the increment
+of its quadratic variation $\qv{M}$. The same technique therefore works,
+with a slight modification, for every continuous square-integrable
+martingale: the norm $\E\int_0^t X_s^2 \dd s$ becomes
+$\E\int_0^t X_s^2 \dd\qv{M}_s$. This is shown in
+Section~\ref{sec:ito-integral}.
+
+On the other hand, if the paths of the integrator have finite variation,
+Section~\ref{sec:pathwise} already gives an integral, path by path. So
+both martingales and processes of finite variation can serve as
+integrators, for completely different reasons. How far can we go? To
+answer this we first have to say what we expect from an integral.
+
+\begin{definition}[{\cite[Definition~3.2.3]{KS}}]
+A process $H$ is called \emph{simple} if there exist a strictly
+increasing sequence of real numbers $\{t_n\}_{n=0}^\infty$ with $t_0 = 0$
+and $\lim_{n\to\infty} t_n = \infty$, a sequence of random variables
+$\{\xi_n\}_{n=0}^\infty$, and a nonrandom constant $C < \infty$ with
+$\sup_{n \ge 0} |\xi_n(\omega)| \le C$ for every $\omega \in \Omega$, such
+that $\xi_n$ is $\F_{t_n}$-measurable for every $n \ge 0$ and
+\[
+  H_s(\omega) = \xi_0(\omega)\mathbf{1}_{\{0\}}(s)
+  + \sum_{i=0}^{\infty} \xi_i(\omega)\mathbf{1}_{(t_i, t_{i+1}]}(s),
+  \qquad 0 \le s < \infty,\ \omega \in \Omega .
+\]
+The class of all simple processes is denoted by $\mathcal{L}_0$.
+\end{definition}
+
+The value on $(t_i, t_{i+1}]$ is fixed at the left endpoint, as in
+Section~\ref{sec:ito-choice}; since $t_n \to \infty$, only finitely many
+intervals meet any bounded time interval $[0,t]$. For an adapted
+integrator $Y$ whose paths are RCLL (right-continuous with left limits,
+see Section~\ref{sec:paths}) we ask for two properties.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Simple integrands give left-endpoint Riemann sums:} for
+        $H \in \mathcal{L}_0$,
+        \[
+          \int_0^t H_s \dd Y_s = \sum_{i=0}^{\infty}
+          \xi_i \bigl(Y_{t \wedge t_{i+1}} - Y_{t \wedge t_i}\bigr),
+          \qquad 0 \le t < \infty ,
+        \]
+        where all but finitely many terms vanish.
+  \item \emph{Stability:} if $H^n \in \mathcal{L}_0$ converge to
+        $H \in \mathcal{L}_0$ uniformly on $[0,\infty) \times \Omega$,
+        then for every $t \ge 0$
+        \[
+          \int_0^t H^n_s \dd Y_s \longrightarrow \int_0^t H_s \dd Y_s
+          \qquad \text{in probability.}
+        \]
+\end{enumerate}
+Property~(a) says that on simple integrands there is only one sensible
+definition. Property~(b) is what makes it possible to pass from simple
+integrands to general ones by approximation, as we did in
+Section~\ref{sec:ito-choice}: a small change of the integrand must cause
+only a small change of the integral. A process $Y$ with these properties
+is called a \emph{good integrator}.
+
+The answer to our question is the following theorem.
+
+\begin{theorem}[Bichteler--Dellacherie \cite{Bichteler, Dellacherie}]
+\label{thm:bichteler-dellacherie}
+An adapted RCLL process $Y$ is a good integrator if and only if it is a
+\emph{semimartingale}, that is, it can be written as
+\[
+  Y_t = Y_0 + M_t + A_t, \qquad M_0 = A_0 = 0,
+\]
+where $M$ is an RCLL local martingale and $A$ is an adapted RCLL process
+whose paths have finite variation on every bounded interval.
+\end{theorem}
+
+A local martingale is, roughly, a process that behaves like a martingale
+as long as it stays bounded; every martingale is one, and we will not
+need the precise definition. In general the decomposition is not
+unique, because some martingales have paths of finite variation and may
+be put into either part; the compensated Poisson process
+$N_t - \lambda t$ of \cite[Section~1.3]{KS} is an example. If $Y$ is
+continuous, however, $M$ and $A$ can be chosen continuous, and then the
+decomposition is unique.
+
+Note the type of convergence in property~(b): \emph{in probability},
+not in $L^2$. A general semimartingale need not be square-integrable:
+neither the local martingale $M$ nor the finite-variation part $A$ has to
+have finite second moments, so $L^2$ is not available. Accordingly, for
+general semimartingales the stochastic integral of a general integrand
+is obtained as a limit in probability. The construction of
+Section~\ref{sec:ito-choice} is the special case of a square-integrable
+martingale integrator, where the isometry gives the stronger
+convergence in $L^2$. This $L^2$ case is also the base of the general
+theory: the integral for general integrators and integrands is obtained
+from it by a limit procedure \cite[p.~131]{KS}.
+
+In these notes we consider only integrators that are \emph{continuous
+square-integrable martingales}, i.e.\ in $\mathcal{M}_2^c$
+(Definition~\ref{def:sq-int}), for which the $L^2$ method of
+Section~\ref{sec:ito-choice} is enough. This covers the Langevin
+diffusion: by~\eqref{eq:langevin-sde},
+$X_t = X_0 - \int_0^t \nabla U(X_s)\dd s + \sqrt{2}\,W_t$, where the only
+stochastic integrator is the Brownian motion $W$, and the drift is an
+ordinary integral of finite variation, defined path by path as in
+Section~\ref{sec:pathwise}.

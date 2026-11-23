@@ -1,0 +1,34 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  8. Back to Langevin diffusion
+% ===============================================================
+\section{Back to Langevin diffusion}
+\label{sec:langevin}
+
+\subsection{The SDE and its meaning}
+% PLAN
+% - dX_t = -\nabla U(X_t) dt + \sqrt2 dW_t means the integral equation from
+%   Section \ref{sec:motivation}; with state-dependent noise
+%   \sigma(X_t) dW_t the Ito integral of Section \ref{sec:ito-integral} is
+%   required.
+
+\subsection{The generator and the Fokker--Planck equation}
+% PLAN
+% - Ito's formula: df(X_t) = Lf(X_t) dt + \sqrt2 \nabla f(X_t) . dW_t with
+%   Lf = -\nabla U . \nabla f + \Delta f.
+% - Take expectations (the martingale term has mean zero):
+%   d/dt E f(X_t) = E Lf(X_t).
+% - Integrate by parts: the density p_t solves
+%   \partial_t p = \nabla . (p \nabla U) + \Delta p.
+
+\subsection{The stationary distribution}
+% PLAN
+% - Check that \pi \propto e^{-U} solves the stationary equation:
+%   p \nabla U + \nabla p = 0.
+% - Interpretation: Langevin samples from \pi; this is why it is used for
+%   sampling and in machine learning.
+
+\subsection{Discretization: Euler--Maruyama}
+% PLAN
+% - The step from Section \ref{sec:motivation} is the Euler--Maruyama
+%   scheme (ULA); the \sqrt{h} scaling is now explained.

@@ -1,0 +1,395 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  2. Random processes and information
+%  Follows Karatzas & Shreve, Chapter 1 (Sections 1.1, 1.2, 1.3, 1.5).
+% ===============================================================
+\section{Random processes and information}
+\label{sec:processes}
+
+This section sets up the language we need: processes, information that
+grows in time, conditional expectation and martingales. We follow
+\cite[Chapter~1]{KS} in notation and in the order of ideas, but keep
+only what the stochastic integral needs, and for every definition we
+try to say \emph{why} it is there.
+
+% ---------------------------------------------------------------
+\subsection{Stochastic processes and their paths}
+\label{sec:paths}
+
+All random objects below are defined on a fixed probability space
+$(\Omega, \F, \Prob)$, and $\E$ denotes expectation with respect to
+$\Prob$.
+
+\begin{definition}
+A \emph{stochastic process} is a collection
+$X = \{X_t;\ 0 \le t < \infty\}$ of random variables on $(\Omega, \F)$
+with values in $(\R^d, \B(\R^d))$. For a fixed $\omega \in \Omega$, the
+function $t \mapsto X_t(\omega)$ is the \emph{sample path} (or
+trajectory) of $X$ associated with $\omega$.
+\end{definition}
+
+A process can be looked at in two ways.
+\begin{itemize}
+  \item \emph{Fix $t$}: $X_t$ is a random variable, with a distribution,
+        a mean, a variance. This is a vertical slice through a picture of
+        many simulated paths.
+  \item \emph{Fix $\omega$}: $t \mapsto X_t(\omega)$ is an ordinary
+        function of time, one curve in that picture, i.e.\ one run of the
+        simulation.
+\end{itemize}
+Both views matter. Expectations and variances are taken in the first
+view, while the integral $\int_0^t F_s \dd W_s$ we want to build and
+properties such as continuity concern whole paths.
+
+Two processes $X$ and $Y$ can be ``equal'' in two senses
+\cite[Section~1.1]{KS}: $Y$ is a \emph{modification} of $X$ if
+$\Prob[X_t = Y_t] = 1$ for every $t$, and they are
+\emph{indistinguishable} if $\Prob[X_t = Y_t \text{ for all } t] = 1$,
+i.e.\ almost all of their paths coincide. The second is stronger in
+general, but for processes with continuous paths the two notions agree.
+We call $X$ \emph{continuous} if all its sample paths are continuous,
+and \emph{RCLL} (right-continuous with left limits) if every sample path
+is right-continuous on $[0,\infty)$ and has finite left limits at every
+$t > 0$; RCLL paths may jump, but only by jumps from a well-defined left
+limit $X_{t-}$ to the value $X_t$.
+
+% ---------------------------------------------------------------
+\subsection{Filtrations: information growing in time}
+\label{sec:filtrations}
+
+A sub-$\sigma$-field $\mathcal{G} \subseteq \F$ models a body of
+information: an event $A$ belongs to $\mathcal{G}$ if this information
+lets us decide whether $A$ has happened, and a random variable is
+$\mathcal{G}$-measurable if its value is determined by this information.
+
+\begin{definition}
+A \emph{filtration} on $(\Omega, \F)$ is a family
+$\{\F_t;\ t \ge 0\}$ of sub-$\sigma$-fields of $\F$ with
+$\F_s \subseteq \F_t$ for $0 \le s < t < \infty$. A process $X$ is
+\emph{adapted} to $\{\F_t\}$ if $X_t$ is $\F_t$-measurable for every
+$t \ge 0$; we then write $\{X_t, \F_t;\ 0 \le t < \infty\}$. The
+\emph{natural filtration} of $X$ is
+\[
+  \FX{t} \triangleq \sigma(X_s;\ 0 \le s \le t),
+\]
+the information obtained by observing the path of $X$ up to time $t$.
+\end{definition}
+
+$\F_t$ is what we know at time $t$. That the family increases means we
+never forget. Adapted means ``no peeking into the future'': the value
+$X_t$ can be read off from the information available at time $t$. Every
+process is adapted to its own natural filtration, but a filtration may
+carry more information than a single process; for an SDE driven by $W$
+with a random starting point $X_0$, for instance, $\F_t$ contains what is
+known about both $X_0$ and $W$ up to time $t$.
+
+A filtration can also contain more than the natural one in a less
+visible way, through events of probability zero. Let
+\[
+  \mathcal{N} \triangleq \{A \in \F;\ \Prob(A) = 0\}
+\]
+be the collection of $\Prob$-negligible events in $\F$. The natural filtration
+$\FX{t}$ usually does not contain them, but we may add them, replacing
+$\FX{t}$ by $\sigma(\FX{t} \cup \mathcal{N})$ (the \emph{augmented}
+filtration). This changes no probability of any event; it only allows us
+to ignore what happens on a set of probability zero, without worrying
+whether that set is known at time $t$.
+
+\paragraph{The usual conditions.}
+In continuous time two technical properties of the filtration make life
+much easier. For $t > 0$ write
+\[
+  \F_{t-} \triangleq \sigma\Bigl(\,\bigcup_{s < t} \F_s\Bigr)
+  \qquad\text{and}\qquad
+  \F_{t+} \triangleq \bigcap_{s > t} \F_s ,
+\]
+with $\F_{0-} \triangleq \F_0$. Thus $\F_{t-}$ is the information
+accumulated \emph{strictly before} $t$, and $\F_{t+}$ the information
+available \emph{immediately after} $t$; always
+$\F_{t-} \subseteq \F_t \subseteq \F_{t+}$. The filtration is called
+\emph{left-continuous} if $\F_t = \F_{t-}$ (nothing is learned exactly
+at time $t$ that was not known just before) and \emph{right-continuous}
+if $\F_t = \F_{t+}$ (nothing more is learned an instant after $t$). For
+a continuous process $X$ the natural filtration is automatically
+left-continuous, since $X_t = \lim_{s \uparrow t} X_s$ is already
+determined by the past; it is right-continuity that can fail and has to
+be assumed.
+
+\begin{definition}[{\cite[Definition~1.2.25]{KS}}]
+\label{def:usual}
+A filtration $\{\F_t\}$ satisfies the \emph{usual conditions} if
+\begin{enumerate}[label=(\roman*)]
+  \item \label{uc:right} it is \emph{right-continuous}: $\F_t = \F_{t+}$
+        for all $t \ge 0$;
+  \item \label{uc:null} $\F_0$ contains all $\Prob$-negligible events in
+        $\F$.
+\end{enumerate}
+\end{definition}
+
+\begin{itemize}
+  \item Condition~\ref{uc:right}, \emph{right-continuity}, says that everything we could learn
+        immediately after $t$ is already known by time $t$. Without it, an
+        event such as ``the path exceeds the level $a$ immediately after
+        time $t$'' belongs to $\F_{t+}$ but possibly not to $\F_t$.
+  \item Condition~\ref{uc:null} says that
+        every event of probability zero is known from the start
+        ($\mathcal{N} \subseteq \F_0$), so such events never matter. In
+        particular, if $X$ is adapted and $Y$ is a modification of $X$,
+        i.e.\ $Y_t = X_t$ almost surely for every $t$, then $Y$ is adapted
+        too. This is important because the stochastic integral will be
+        defined as an $L^2$-limit, hence only up to a null set.
+\end{itemize}
+
+\paragraph{Progressive measurability.}
+Adaptedness is a condition on each time $t$ separately. The stochastic
+integral, however, involves quantities such as
+$\int_0^t X_s^2 \dd s$, which depend on the whole piece of path
+$\{X_s;\ 0 \le s \le t\}$ at once, jointly in $(s, \omega)$. We want such
+quantities to be random variables that are known at time $t$. This needs
+a slightly stronger condition.
+
+\begin{definition}[{\cite[Definition~1.1.11]{KS}}]
+A process $X$ is \emph{progressively measurable} with respect to
+$\{\F_t\}$ if, for each $t \ge 0$ and $A \in \B(\R^d)$, the set
+$\{(s, \omega);\ 0 \le s \le t,\ X_s(\omega) \in A\}$ belongs to the
+product $\sigma$-field $\B([0,t]) \otimes \F_t$. In other words, the map
+$(s, \omega) \mapsto X_s(\omega)$ from $[0,t] \times \Omega$ to $\R^d$ is
+$\B([0,t]) \otimes \F_t$-measurable.
+\end{definition}
+
+Intuitively: the whole path up to time $t$, viewed as a single object, is
+determined by the information at time $t$. Consequently, if $X$ is
+progressively measurable and, say, bounded, then
+$\int_0^t X_s \dd s$ is $\F_t$-measurable.
+
+\begin{proposition}[{\cite[Proposition~1.1.13]{KS}}]
+\label{prop:cont-prog}
+If an adapted process has right-continuous paths, or
+left-continuous paths, then it is progressively measurable. In particular, every
+continuous adapted process is progressively measurable.
+\end{proposition}
+
+\begin{proof}[Idea of proof]
+Fix $t$ and cut $[0,t]$ into $2^n$ intervals of length $t2^{-n}$. Define
+$X^{(n)}_s = X_{(k+1)t2^{-n}}$ for $s \in (kt2^{-n}, (k+1)t2^{-n}]$, and
+$X^{(n)}_0 = X_0$. Each $X^{(n)}$ is a step function in $s$ whose values
+are $\F_t$-measurable, so $(s,\omega) \mapsto X^{(n)}_s(\omega)$ is
+$\B([0,t]) \otimes \F_t$-measurable. By right-continuity
+$X^{(n)}_s(\omega) \to X_s(\omega)$, and a pointwise limit of measurable
+maps is measurable.
+\end{proof}
+
+The proof already shows the idea behind the whole theory: approximate a
+process by processes that are constant on small time intervals, then pass
+to the limit.
+
+\paragraph{Standing assumptions.}
+From now on we fix a probability space $(\Omega, \F, \Prob)$ and a
+filtration $\{\F_t\}$ that satisfies the usual conditions. Unless stated
+otherwise, every process is progressively measurable with respect to
+$\{\F_t\}$. For a continuous process this is the same as being adapted,
+by Proposition~\ref{prop:cont-prog}.
+
+% ---------------------------------------------------------------
+\subsection{Conditional expectation: the best guess}
+\label{sec:cond-exp}
+
+Given an event $A$ with $\Prob(A) > 0$, the elementary conditional
+expectation
+\[
+  \E[Y \mid A] = \frac{\E[Y \mathbf{1}_A]}{\Prob(A)}
+\]
+is the average of $Y$ over the outcomes in $A$. Conditioning on a $\sigma$-field
+$\mathcal{G}$ means conditioning on everything that information can tell
+us. The answer depends on what we observed, so it is a random variable.
+
+\begin{definition}
+Let $Y$ be an integrable random variable and $\mathcal{G} \subseteq \F$ a
+sub-$\sigma$-field. The \emph{conditional expectation}
+$\E[Y \mid \mathcal{G}]$ is the (almost surely unique) integrable,
+$\mathcal{G}$-measurable random variable $Z$ such that
+\[
+  \E[Z\,\mathbf{1}_A] = \E[Y\,\mathbf{1}_A]
+  \qquad \text{for every } A \in \mathcal{G}.
+\]
+\end{definition}
+
+So $Z$ uses only the information in $\mathcal{G}$, and it agrees with $Y$
+on average over every event that this information can distinguish. When
+$\E Y^2 < \infty$ there is a cleaner description: $Z$ minimizes
+$\E(Y - Z')^2$ over all $\mathcal{G}$-measurable $Z'$. It is the best
+guess of $Y$ in the mean-square sense, the orthogonal projection of $Y$
+onto the space of square-integrable $\mathcal{G}$-measurable random
+variables. We write $\E[Y \mid \F_t]$ for the best guess at time $t$.
+
+The following rules will be used again and again.
+
+\begin{proposition}
+\label{prop:cond-exp}
+Let $Y, Z$ be integrable and $\mathcal{G} \subseteq \mathcal{H}
+\subseteq \F$ sub-$\sigma$-fields. Almost surely:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Linearity:}
+        $\E[aY + bZ \mid \mathcal{G}]
+        = a\,\E[Y \mid \mathcal{G}] + b\,\E[Z \mid \mathcal{G}]$.
+  \item \emph{Taking out what is known:} if $Z$ is
+        $\mathcal{G}$-measurable and $ZY$ is integrable, then
+        $\E[ZY \mid \mathcal{G}] = Z\,\E[Y \mid \mathcal{G}]$. In
+        particular $\E[Z \mid \mathcal{G}] = Z$.
+  \item \emph{Tower property:}
+        $\E\bigl[\E[Y \mid \mathcal{H}] \bigm| \mathcal{G}\bigr]
+        = \E[Y \mid \mathcal{G}]$. In particular
+        $\E\bigl[\E[Y \mid \mathcal{G}]\bigr] = \E Y$.
+  \item \emph{Independence:} if $Y$ is independent of $\mathcal{G}$, then
+        $\E[Y \mid \mathcal{G}] = \E Y$.
+\end{enumerate}
+\end{proposition}
+
+For proofs see \cite[Section~34]{Billingsley}. In words: (ii) once a
+quantity is known it behaves like a constant; (iii) guessing now what you
+will guess later, with more information, is the same as guessing now;
+(iv) information unrelated to $Y$ does not change the guess.
+
+% ---------------------------------------------------------------
+\subsection{Martingales: fair games}
+\label{sec:martingales}
+
+\begin{definition}[{\cite[Definition~1.3.1]{KS}}]
+An adapted process $\{X_t, \F_t;\ 0 \le t < \infty\}$ with
+$\E|X_t| < \infty$ for all $t$ is a \emph{martingale} if
+\[
+  \E[X_t \mid \F_s] = X_s \quad \text{a.s.}, \qquad 0 \le s < t < \infty .
+\]
+It is a \emph{submartingale} (resp.\ \emph{supermartingale}) if
+``$=$'' is replaced by ``$\ge$'' (resp.\ ``$\le$'').
+\end{definition}
+
+Think of $X_t$ as the fortune at time $t$ of a player in a fair game:
+whatever has happened so far, the expected future fortune equals the
+present one. The same definition with $n \in \{0, 1, 2, \ldots\}$ in
+place of $t$ gives discrete-time martingales.
+
+A fair game can still be very wild; the integrators we use are those
+whose fluctuations have finite variance.
+
+\begin{definition}[{\cite[Definition~1.5.1]{KS}}]
+\label{def:sq-int}
+Let $X = \{X_t, \F_t;\ 0 \le t < \infty\}$ be a right-continuous
+martingale. We say that $X$ is \emph{square-integrable} if
+$\E X_t^2 < \infty$ for every $t \ge 0$. If, in addition, $X_0 = 0$ a.s.,
+we write $X \in \mathcal{M}_2$, or $X \in \mathcal{M}_2^c$ if $X$ is also
+continuous.
+\end{definition}
+
+The properties below are what make martingales, and square-integrable
+ones in particular, the right integrators.
+
+\begin{proposition}
+\label{prop:mart-props}
+Let $X$ be a martingale and $0 \le s \le t$.
+\begin{enumerate}[label=(\roman*)]
+  \item The mean is constant: $\E X_t = \E X_0$.
+  \item Increments have zero conditional mean:
+        $\E[X_t - X_s \mid \F_s] = 0$.
+  \item If $X$ is square-integrable, increments over
+        non-overlapping intervals are \emph{orthogonal}: for
+        $0 \le s \le t \le u \le v$,
+        $\E\bigl[(X_v - X_u)(X_t - X_s)\bigr] = 0$.
+  \item In that case also
+        $\E\bigl[(X_t - X_s)^2 \mid \F_s\bigr]
+        = \E\bigl[X_t^2 - X_s^2 \mid \F_s\bigr]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Take expectations in $\E[X_t \mid \F_0] = X_0$ and use the tower
+property. (ii) is the definition. (iii) Condition on $\F_u$; since
+$X_t - X_s$ is $\F_u$-measurable, it can be taken out:
+\[
+  \E\bigl[(X_v - X_u)(X_t - X_s)\bigr]
+  = \E\bigl[(X_t - X_s)\,\E[X_v - X_u \mid \F_u]\bigr] = 0 .
+\]
+(iv) Expand $(X_t - X_s)^2 = X_t^2 - 2X_tX_s + X_s^2$ and note that
+$\E[X_t X_s \mid \F_s] = X_s\,\E[X_t \mid \F_s] = X_s^2$.
+\end{proof}
+
+Property (iii) says increments are \emph{uncorrelated}, which is weaker
+than independent: the size of the next increment may depend on the past.
+Brownian motion has the stronger property of independent increments
+(Section~\ref{sec:bm}), but the stochastic integral only uses
+orthogonality. Property (iv) says that the conditional variance of an
+increment is the expected growth of $X^2$; this is the seed of the
+quadratic variation $\qv{X}$, which we introduce in
+Section~\ref{sec:sq-int-props}.
+
+\paragraph{A discrete stochastic integral.}
+The following construction contains, in miniature, the whole
+construction of Section~\ref{sec:ito-integral}. Let
+$\xi_1, \xi_2, \ldots$ be independent fair coin tosses,
+$\Prob[\xi_k = 1] = \Prob[\xi_k = -1] = \tfrac12$, let
+$S_0 = 0$, $S_n = \xi_1 + \dots + \xi_n$ be the random walk they
+generate, and let $\F_n = \sigma(\xi_1, \ldots, \xi_n)$. Suppose we
+stake $H_k$ on the $k$-th toss, winning $H_k$ if $\xi_k = 1$ and losing
+it if $\xi_k = -1$. The stake must be chosen \emph{before} the toss, so
+$H_k$ is $\F_{k-1}$-measurable; assume also that it is bounded. Our total
+winnings after $n$ tosses are
+\[
+  M_n = \sum_{k=1}^{n} H_k\,(S_k - S_{k-1}) = \sum_{k=1}^n H_k\,\xi_k ,
+\]
+the \emph{martingale transform} of $S$ by $H$: a left-endpoint Riemann
+sum of $H$ against the random walk.
+
+\begin{proposition}
+\label{prop:mart-transform}
+$M$ is a martingale, and
+\[
+  \E M_n^2 = \sum_{k=1}^n \E H_k^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Since $H_n$ is $\F_{n-1}$-measurable and $\xi_n$ is independent of
+$\F_{n-1}$,
+\[
+  \E[M_n - M_{n-1} \mid \F_{n-1}] = H_n\,\E[\xi_n \mid \F_{n-1}]
+  = H_n\,\E\xi_n = 0 .
+\]
+For the second moment, expand
+$M_n^2 = \sum_k H_k^2\xi_k^2 + 2\sum_{j<k} H_j\xi_j H_k\xi_k$. The
+diagonal terms give $\E H_k^2$, because $\xi_k^2 = 1$. In a cross term
+with $j < k$, everything except $\xi_k$ is $\F_{k-1}$-measurable, so
+\[
+  \E[H_j\xi_j H_k\xi_k]
+  = \E\bigl[H_j\xi_j H_k\,\E[\xi_k \mid \F_{k-1}]\bigr] = 0 . \qedhere
+\]
+\end{proof}
+
+Both statements have a meaning that carries over to continuous time.
+\begin{itemize}
+  \item \emph{You cannot beat a fair game} with a strategy that uses only
+        the past: the winnings remain a martingale with mean zero. If the
+        stake were allowed to depend on the toss itself, e.g.\
+        $H_k = \xi_k$, then $M_n = n$ and we would win for sure. This is
+        why integrands must be adapted and evaluated at the \emph{left}
+        endpoint of each interval.
+  \item \emph{The size of the winnings} is measured by an ordinary sum:
+        cross terms vanish, and only $\sum \E H_k^2$ remains. This is the
+        discrete form of the It\^o isometry, which in continuous time
+        reads $\E\bigl[(\int_0^t F_s \dd W_s)^2\bigr]
+        = \E\int_0^t F_s^2 \dd s$.
+\end{itemize}
+
+\paragraph{Summary.}
+\begin{itemize}[nosep]
+  \item A process is a random function of time: a random variable for each
+        $t$, and a path for each $\omega$.
+  \item A filtration models information growing in time; adapted means
+        ``no peeking into the future''. We assume the usual conditions and
+        work with progressively measurable processes.
+  \item $\E[Y \mid \F_t]$ is the best guess of $Y$ at time $t$; known
+        factors come out, and guesses of guesses collapse (tower
+        property).
+  \item A martingale is a fair game. Its increments have zero conditional
+        mean and are orthogonal, so betting on it with an adapted strategy
+        produces another martingale whose second moment is a plain sum.
+\end{itemize}

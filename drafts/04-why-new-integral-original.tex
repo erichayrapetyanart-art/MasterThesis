@@ -1,0 +1,44 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  4. Why a new integral?
+% ===============================================================
+\section{Why a new integral?}
+\label{sec:why}
+% Why the Riemann--Stieltjes integral fails for Brownian paths
+% (unbounded variation), and what we gain by working in L^2.
+
+% FIXES FROM REVIEW
+% - The constant-integrand claim is false; replace it with: if
+%   Riemann--Stieltjes sums converge for EVERY continuous f, then x has
+%   bounded variation (Banach--Steinhaus).
+% - Point back to the infinite-variation proof in Section \ref{sec:bm}.
+% - Add the lambda-calculation: evaluating at
+%   \tau_i = t_i + \lambda (t_{i+1} - t_i) gives
+%   E[ \sum W_{\tau_i} \Delta W_i ] = \lambda t; the limit is
+%   \frac12 W_t^2 + (\lambda - \frac12) t
+%   (\lambda = 0 Ito, \lambda = 1/2 Stratonovich).
+% - Left endpoint as a trading strategy; makes the integral a martingale.
+% - Convergence mode: say L^2 (matches the title page), later in
+%   probability.
+% - Typos: (t_i, t_i+1], "almost sure", "Brownian Motion", F_tdX_t ->
+%   F_t \dd X_t; use [0,t] consistently.
+
+Suppose we want to define an integral over the process $X=\{X_t; 0\leq t < \infty\}$.
+
+\[
+    I(T) = \int_0^T{F_tdX_t}
+\]
+
+For each $t$ both $F_t$ and $X_t$ are random variables and the integral $I(T)$ as their combination limit is also a random variable and thus $I$ is a stochastic process.
+
+If the paths of $X$ ($X_t(\omega)$ as a function of $t$ for fixed $\omega$) have finite variation on the interval $[0, T]$, then we could set the integral of process $F$ over $X$ simply as the Riemann–Stieltjes integral for almost every $\omega$ and that would give us a proper integral for wide class of processes $F$.
+
+The problem is that even for such a simple and important process as the Brownian Motion $W$, the paths are not of finite variation. The paths of Brownian Motion are of infinite variation on every interval $[a, b]$ almost sure. If path $X_t(\omega)$ has infinite variation, then even constant process $C$ does not have integral over $X_t(\omega)$ and such integral is useless. And for such processes we need to extend the definition of integral.
+
+The most intuitive definition of integral is via Riemann sums. Consider partition $\Pi$ of interval $[0, T]$ $0=t_0 < t_1 < ... < t_n=T$. We want to define the integral as limit of Riemann sums $S_{\Pi}$
+
+\[
+    S_{\Pi} \triangleq \sum_{i=0}^{n-1} F_{t_i}\bigl(X_{t_{i+1}} - X_{t_i}\bigr)
+\]
+
+In classic calculus we take value of integrand function in any point from partition interval $[t_i, t_{i+1}]$. In stochastic case the limit can strongly depend on choice of the point as is in case of Brownian Motion. That's why we fix the left point of the interval $t_i$. This has the meaning that by time $t_i$ we extrapolate the known value $F_{t_i}$ to unknown time $(t_i, t_i+1]$. As sequence $S_{\Pi}$ consists of random variables we can change convergence type and instead of convergence almost sure (in $\omega$) take limit in probability.

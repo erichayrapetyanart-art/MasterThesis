@@ -1,0 +1,59 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  Appendix A. Technical remarks
+% ===============================================================
+\section{Technical remarks}
+\label{app:technical}
+
+% PLAN
+% Material for the careful reader, moved here from the old Part 2 so it
+% does not slow down a newcomer. Typos to fix: simle, unifomly, acutally,
+% Riemann-Stjiltess, intgrate, "if paths if F".
+
+\subsection{$p$-variation and Young integration}
+% PLAN
+% - Fix: for Brownian motion \sup_\Pi V_2(\Pi) = \infty; paths have finite
+%   p-variation only for p > 2. The value t is a limit as \|\Pi\| -> 0,
+%   not a supremum. Separate the two notions.
+% - Consequence: Young needs 1/p + 1/q > 1, so q < 2; this excludes even
+%   \int W dW.
+
+Write $\Delta X_i \triangleq X_{t_{i+1}} - X_{t_i}$, so that
+\[
+  S_\Pi = \sum_{i=0}^{n-1} F_{t_i}\, \Delta X_i .
+\]
+How large $S_\Pi$ can be depends on how large the increments $\Delta X_i$
+are, and this is measured by the \emph{$p$-th variation} of $X$,
+\[
+  V_p(\Pi) \triangleq \sum_{i=0}^{n-1} |\Delta X_i|^p .
+\]
+
+For process $X$ there can be at most one $p$ where $\sup_{\Pi} V_p(\Pi)$ is finite and non zero. If we found such $p$ for $X$, then for any $q>p$ the variation $V_q$ is zero and for $q<p$ variation $V_q$ is infinite for $\omega$-s where $V_p > 0$.
+
+If paths of $X$ are of finite $p$-variation, then we could take Young integrals of processes $F$ over $X$ if paths if $F$ have finite $q$-variation and $1/p + 1/q >1$. The Young integral is acutally the same as Riemann-Stjiltess integral for p and q variation functions. But the $q$-variation path having functions are narrow class and we want to define integral so we can intgrate continuous stochastic processes over $[0, T]$ properly.
+
+\subsection{Good integrators and semimartingales}
+% PLAN
+% - Property 2: uniform convergence of simple predictable integrands
+%   implies convergence of the integrals IN PROBABILITY.
+% - Bichteler--Dellacherie covers cadlag processes; the decomposition with
+%   continuous M and A is the continuous case.
+% - "Local martingale" appears only in this theorem and is NOT defined in
+%   the notes (no stopping times); give intuition instead, e.g. "a process
+%   that behaves like a martingale locally in time".
+
+In this case we have two properties for the integral
+\begin{enumerate}
+    \item for simle processes integral is the left point Riemann sum
+    \item  if $F^n_t \rightarrow F_t$ unifomly, then \[
+        \int_0^T F^n_tdX_t \rightarrow \int_0^T F_tdX_t
+    \]
+\end{enumerate}
+
+The Bichteler–Dellacherie theorem says that the processes with these properties, called “good integrators”, are exactly the semimartingales:
+
+\[
+  X_t = X_0 + M_t + A_t, \qquad M_0 = A_0 = 0,
+\]
+where $M$ is a continuous local martingale and $A$ is a continuous adapted
+process of finite variation; this decomposition is unique.

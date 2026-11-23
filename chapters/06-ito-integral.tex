@@ -1,0 +1,90 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  6. The Ito integral
+% ===============================================================
+\section{The It\^o integral}
+\label{sec:ito-integral}
+% Simple processes, the It\^o isometry, extension by approximation.
+
+\subsection{Simple integrands}
+% PLAN
+% - Step processes F_t = \sum_i \xi_i 1_{(t_i, t_{i+1}]}(t) with \xi_i
+%   known at time t_i (\F_{t_i}-measurable).
+% - Integral = left-endpoint Riemann sum \sum_i \xi_i (W_{t_{i+1}} - W_{t_i}).
+% - Properties: linear, mean zero, a martingale in t.
+
+\subsection{The It\^o isometry}
+% PLAN
+% - Statement for Brownian motion:
+%     E[ (\int_0^t F_s dW_s)^2 ] = E \int_0^t F_s^2 ds.
+% - Proof for simple F, using only Section \ref{sec:processes}: cross terms
+%   vanish (take out what is known, then zero conditional mean), diagonal
+%   terms give E[\xi_i^2] (t_{i+1} - t_i).
+% - Meaning: the size of the integral is measured by an ordinary integral.
+
+\subsection{Extension by approximation}
+% PLAN
+% - Approximate a general adapted F with E \int_0^t F_s^2 ds < \infty by
+%   simple F^n.
+% - The isometry turns this into a Cauchy sequence in L^2(P); define the
+%   integral as its limit.
+% - The properties (mean zero, isometry, martingale, continuous paths) pass
+%   to the limit.
+
+\subsection{Key example: $\int_0^t W_s \dd W_s$}
+% PLAN
+% - Compute from Riemann sums using a(b - a) = 1/2 (b^2 - a^2) - 1/2 (b - a)^2.
+% - Result: \int_0^t W_s dW_s = 1/2 W_t^2 - 1/2 t.
+% - The -1/2 t is the quadratic variation at work: the first visible
+%   difference from classical calculus.
+
+\subsection{Beyond Brownian motion: integrating against martingales}
+% PLAN (rewrite of the text below)
+% - NOTE: Doob--Meyer, <X> and E[(dX)^2 | F] = E[d<X> | F] are now in
+%   Section 5 (sec:sq-int-props). When rewriting, drop that part of the
+%   text below and keep only the isometry computation, citing Section 5.
+% - Present it as a remark: everything above works for a square
+%   integrable martingale M with dt replaced by d\qv{M}_t.
+% - Fixes: increments are UNCORRELATED, not independent (and state i < j);
+%   write \qv{X}_t = A_t (a process) instead of \qv{X} \triangleq A_T;
+%   A is an increasing PROCESS; V_2 -> \qv{X} is a limit in probability,
+%   not an equality.
+% - Show the key step for simple F:
+%     E[ (\Delta X_i)^2 | \F_{t_i} ] = E[ \Delta\qv{X}_i | \F_{t_i} ].
+% - Typos: martingal, dereasing, independece, Resulst; use \E and \dd.
+
+Let $X$ be a square integrable martingal i.e. $\mathbb{E}X_t^2 < \infty$ for every $t\in [0, T]$. Then $X_t^2$ has unique Doob-Meyer decomposition
+\[
+    X_t^2 = M_t + A_t \quad 0 \leq t < \infty
+\]
+
+Where $M$ is a martingal and $A$ is non dereasing function. We denote $ \langle X \rangle \triangleq A_T$ which is finite and mostly nonzero. Second Variation of $X$ equals to $ V_2 =
+\langle X \rangle$. Intuitively we can write
+
+\[
+(dX_t)^2 = d \langle X_t \rangle.
+\]
+
+For martingals first variations elements have 0 conditional expectation $\mathbb{E}[\Delta X_i | \F_{t_i}]=0$ and thus $\mathbb{E}\Delta X=0$. This also gives independece of increments i.e.
+\[
+    \mathbb{E}[\Delta X_i \Delta X_j] = \mathbb{E}[\mathbb{E}[\Delta X_i \Delta X_j \; | \; \F_{t_j}]] = \mathbb{E}[\Delta X_i \mathbb{E}[ \Delta X_j \; | \; \F_{t_j}]] = 0
+\]
+
+\[
+    \mathbb{E}[dX_tdX_s] = 0  \quad s \neq t
+\]
+
+Combining Resulst for $dX_t$ we get
+
+\[
+    \mathbb{E} \left[ \left( \int_0^TF_tdX_t \right)^2 \right] = \mathbb{E} \left[ \int_0^T \int_0^T F_t F_sdX_t dX_s \right] = \mathbb{E} \left[ \int_0^TF_t^2 (dX_t)^2  \right] =\mathbb{E} \left[ \int_0^TF_t^2d \langle X \rangle  \right]
+\]
+
+As we saw cross terms vanished and $L_2$ norm is meaningful for this case. Then we can extend integrands estimating them with square integrable ones.
+
+% WHAT TO REMEMBER (draft)
+% - The Ito integral is the L^2-limit of left-endpoint Riemann sums.
+% - It has mean zero, is a martingale, and satisfies
+%   E[ (\int F dW)^2 ] = E \int F^2 dt.
+% - \int_0^t W_s dW_s = 1/2 W_t^2 - 1/2 t: the extra term comes from
+%   (dW)^2 = dt.

@@ -1,0 +1,49 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  3. Brownian motion
+% ===============================================================
+\section{Brownian motion}
+\label{sec:bm}
+
+\subsection{From a random walk to Brownian motion}
+% PLAN
+% - Random walk with time step h and space step +-\sqrt{h}; let h -> 0
+%   (Donsker).
+% - Why \sqrt{h}: it is the only scaling that keeps the variance at time t
+%   equal to t. Same \sqrt{2h} as in the Euler--Maruyama step of
+%   Section \ref{sec:motivation}.
+% - Figure: random walks for several h converging to a Brownian path.
+
+\subsection{Definition}
+% PLAN
+% - K&S Definition 2.1.1: continuous adapted W = {W_t, F_t}, W_0 = 0 a.s.,
+%   W_t - W_s independent of F_s and N(0, t-s).
+% - Intuition: increment after s is fresh randomness; typical size
+%   \sqrt{\Delta t}; filtration may be larger than F^W (random X_0 in an
+%   SDE). Existence: K&S Sections 2.2--2.4.
+% - In R^d: d independent copies.
+
+\subsection{Brownian motion as a martingale}
+% PLAN
+% - W_t is a martingale.
+% - W_t^2 - t is a martingale, so \qv{W}_t = t (Section 2 defines \qv{X}).
+
+\subsection{How rough are the paths?}
+% PLAN
+% - Increments over \Delta t have size \sqrt{\Delta t}, much bigger than
+%   \Delta t: paths are nowhere differentiable (heuristic).
+% - Table of variations as \|\Pi\| -> 0:
+%     \sum |\Delta W_i|   -> \infty
+%     \sum (\Delta W_i)^2 -> t
+%     \sum |\Delta W_i|^3 -> 0
+% - Short proof of \sum (\Delta W_i)^2 -> t in L^2: mean t,
+%   variance 2 \sum (\Delta t_i)^2 <= 2 t \|\Pi\| -> 0.
+% - One-line proof of infinite variation:
+%     \sum (\Delta W_i)^2 <= \max_i |\Delta W_i| \cdot \sum |\Delta W_i|.
+% - Conclusion: (dW_t)^2 = dt.
+
+% WHAT TO REMEMBER (draft)
+% - Brownian increments over a time step \Delta t have size \sqrt{\Delta t}.
+% - Squared increments add up to elapsed time: (dW_t)^2 = dt.
+% - Paths have infinite length (variation) on every interval, so classical
+%   integration fails.

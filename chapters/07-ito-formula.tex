@@ -1,0 +1,87 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  7. The chain rule (Ito's formula)
+% ===============================================================
+\section{The chain rule (It\^o's formula)}
+\label{sec:ito-formula}
+
+\subsection{Taylor expansion with $(\dd M)^2 = \dd\qv{M}$}
+% PLAN
+% - Lead with Brownian motion (\qv{W}_t = t), then the martingale version
+%   below.
+% - State the assumption f \in C^2.
+
+\begin{intuition}
+Let $M$ be a continuous martingale. Its quadratic variation converges to
+$\qv{M}$, which is the increasing part of $M^2$: what remains once the
+martingale part of $M^2$ is removed. Hence, over a small time interval,
+\[
+  (\Delta M)^2 \approx \Delta \qv{M},
+  \qquad\text{that is,}\qquad
+  (\dd M_t)^2 = \dd\qv{M}_t .
+\]
+For Brownian motion $\qv{W}_t = t$, and this is the familiar rule
+$(\dd W_t)^2 = \dd t$.
+
+So $(\dd M)^2$ is a first-order quantity, of the same size as $\dd\qv{M}$,
+and cannot be neglected, unlike $(\dd t)^2$ in classical calculus. The
+higher powers, however, are negligible:
+\[
+  (\dd M)^3,\ (\dd M)^4,\ \ldots \;=\; o\bigl((\dd M)^2\bigr)
+  = o\bigl(\dd\qv{M}\bigr),
+\]
+and we may treat them as $0$, since all variations of $M$ of order higher
+than $2$ vanish.
+
+Expanding $f$ by Taylor's formula to second order therefore gives
+\[
+  \dd f(M_t)
+  = f'(M_t)\dd M_t + \frac12 f''(M_t)(\dd M_t)^2 + o\bigl((\dd M_t)^2\bigr)
+  = f'(M_t)\dd M_t + \frac12 f''(M_t)\dd\qv{M}_t .
+\]
+In classical calculus the second-order term disappears because
+$(\dd x)^2 = 0$. Here it survives, and this is the extra
+$\tfrac12 f''$ term in It\^o's formula. In integral form,
+\[
+  f(M_t) = f(M_0) + \int_0^t f'(M_s)\dd M_s
+           + \frac12\int_0^t f''(M_s)\dd\qv{M}_s .
+\]
+
+
+For Brownian motion $\qv{W}_t = t$, so $\dd\qv{W}_t = \dd t$, and we get
+the classical form of It\^o's formula:
+\[
+  \dd f(W_t) = f'(W_t)\dd W_t + \frac12 f''(W_t)\dd t,
+\]
+or, in integral form,
+\[
+  f(W_t) = f(W_0) + \int_0^t f'(W_s)\dd W_s
+           + \frac12\int_0^t f''(W_s)\dd s .
+\]
+
+
+\end{intuition}
+
+\subsection{It\^o processes and the multiplication table}
+% PLAN
+% - Ito process: dX_t = b_t dt + \sigma_t dW_t.
+% - Multiplication table: dt.dt = 0, dt.dW = 0, dW.dW = dt, so
+%   (dX_t)^2 = \sigma_t^2 dt.
+% - Ito's formula: df(X_t) = f'(X_t) dX_t + 1/2 f''(X_t) \sigma_t^2 dt.
+
+\subsection{Several dimensions}
+% PLAN
+% - dW^i dW^j = \delta_{ij} dt for independent components.
+% - df(X_t) = \nabla f(X_t) . dX_t
+%             + 1/2 \sum_{i,j} \partial_{ij} f(X_t) (\sigma\sigma^T)_{ij} dt.
+
+\subsection{Sanity check}
+% PLAN
+% - f(x) = x^2 gives W_t^2 = 2 \int_0^t W_s dW_s + t, the same result as
+%   the Riemann-sum computation in Section \ref{sec:ito-integral}.
+
+% WHAT TO REMEMBER (draft)
+% - Ito's formula is Taylor's formula to second order, with (dW)^2 = dt and
+%   all higher terms dropped.
+% - The extra term 1/2 f'' \sigma^2 dt is the whole difference from the
+%   classical chain rule.

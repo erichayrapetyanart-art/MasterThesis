@@ -1,0 +1,21 @@
+# LaTeX build files (latexmk)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.dvi
+
+# Editor / OS
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini

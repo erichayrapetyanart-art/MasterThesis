@@ -1,0 +1,183 @@
+% !TEX root = ../main.tex
+% ===============================================================
+%  1. Motivation: Langevin diffusion
+% ===============================================================
+\section{Motivation: Langevin diffusion}
+\label{sec:motivation}
+
+Many problems in statistics and machine learning come down to one of two
+tasks for a function $U\colon \R^d \to \R$:
+\begin{itemize}[nosep]
+  \item \emph{optimization}: find a point where $U$ is smallest;
+  \item \emph{sampling}: draw random points from the probability density
+        $\pi(x) \propto e^{-U(x)}$, which puts most of its mass where $U$
+        is small.
+\end{itemize}
+Langevin diffusion links the two. It is gradient descent with a carefully
+scaled amount of noise added, and it is the reason this document exists:
+to understand it we need to integrate with respect to Brownian motion and
+to have a chain rule for such integrals.
+
+% ---------------------------------------------------------------
+\subsection{From gradient descent to Langevin dynamics}
+\label{sec:gd-to-langevin}
+
+Gradient descent with step size $h > 0$ moves downhill:
+\begin{equation}
+  x_{k+1} = x_k - h\,\nabla U(x_k).
+  \label{eq:gd}
+\end{equation}
+Think of $x_k$ as the position at time $t = kh$. Rearranging,
+$(x_{k+1} - x_k)/h = -\nabla U(x_k)$, and letting $h \to 0$ gives the
+ordinary differential equation
+\[
+  \frac{\dd x_t}{\dd t} = -\nabla U(x_t),
+\]
+the \emph{gradient flow}. Along it $U$ can only decrease, since
+$\frac{\dd}{\dd t} U(x_t) = \nabla U(x_t)\cdot\dot x_t = -|\nabla U(x_t)|^2 \le 0$.
+That is good for optimization, but the path is deterministic: it slides
+into the nearest valley and stays there. It never explores the rest of the
+landscape, so it cannot tell us how the mass of $\pi$ is spread out.
+
+To explore we add a random kick at every step:
+\begin{equation}
+  X_{k+1} = X_k - h\,\nabla U(X_k) + \sqrt{2h}\;\xi_k,
+  \qquad \xi_0, \xi_1, \ldots \ \text{i.i.d.}\ N(0, \mathrm{I}_d).
+  \label{eq:ula}
+\end{equation}
+We now write $X_k$ with a capital letter because it is random. The drift
+$-h\nabla U$ still pulls the point downhill, while the noise pushes it
+around, sometimes over a ridge into another valley. This algorithm is
+called the \emph{unadjusted Langevin algorithm} (ULA), and one can show
+that for small $h$, after many steps, the distribution of $X_k$ is close
+to $\pi$. We will see why in Section~\ref{sec:langevin}.
+
+\paragraph{Why $\sqrt{h}$?}
+The size of the kick is not arbitrary. Over a time interval of length
+$t$ we take $t/h$ steps, and the kicks are independent, so their variances
+add up. With kicks of size $c\,h^{a}\,\xi_k$, the total noise added up to
+time $t$ has variance (in each coordinate)
+\[
+  \frac{t}{h}\cdot c^2 h^{2a} = c^2\, t\, h^{2a - 1}.
+\]
+As $h \to 0$ this tends to $0$ if $a > \tfrac12$ (the noise disappears and
+we are back to gradient flow), and to $\infty$ if $a < \tfrac12$ (the noise
+swamps everything). Only $a = \tfrac12$ gives a limit that is random but
+finite. With $c = \sqrt{2}$ the variance is exactly $2t$.
+
+% ---------------------------------------------------------------
+\subsection{The puzzle: what does $\dd W_t$ mean?}
+\label{sec:puzzle}
+
+Let us try to take $h \to 0$ in \eqref{eq:ula} as we did for gradient
+descent. Dividing by $h$,
+\[
+  \frac{X_{k+1} - X_k}{h} = -\nabla U(X_k) + \sqrt{\frac{2}{h}}\;\xi_k,
+\]
+and the last term blows up. There is no limiting ODE: the limit path, if
+it exists, cannot have a derivative.
+
+Instead of dividing, we add up. Summing \eqref{eq:ula} over the first $n$
+steps, with $t = nh$,
+\begin{equation}
+  X_n = X_0
+    - \underbrace{\sum_{k=0}^{n-1} \nabla U(X_k)\, h}_{\text{a Riemann sum}}
+    + \sqrt{2}\, \underbrace{\sum_{k=0}^{n-1} \sqrt{h}\;\xi_k}_{\text{a random walk}} .
+  \label{eq:ula-sum}
+\end{equation}
+The first sum is a Riemann sum and tends to $\int_0^t \nabla U(X_s)\dd s$.
+The second sum is a random walk with Gaussian steps of variance $h$. At
+time $t$ it has mean $0$ and variance $t$, whatever $h$ is. As
+$h \to 0$ it becomes \emph{Brownian motion} $W_t$, the central object of
+Section~\ref{sec:bm}. In fact, $\sqrt{h}\,\xi_k$ has exactly the
+distribution of the increment $W_{(k+1)h} - W_{kh}$ of a Brownian motion,
+so \eqref{eq:ula} is what you get by replacing each Brownian increment
+with a Gaussian sample of the same distribution.
+
+In the limit we therefore expect
+\begin{equation}
+  X_t = X_0 - \int_0^t \nabla U(X_s)\dd s + \sqrt{2}\, W_t ,
+  \label{eq:langevin-int}
+\end{equation}
+which is usually written in the shorthand
+\begin{equation}
+  \dd X_t = -\nabla U(X_t)\dd t + \sqrt{2}\dd W_t .
+  \label{eq:langevin-sde}
+\end{equation}
+This is the \emph{(overdamped) Langevin diffusion}, named after Paul
+Langevin, who in 1908 wrote down a similar equation for a particle moving
+in a fluid. Equation~\eqref{eq:langevin-sde} is a \emph{stochastic
+differential equation} (SDE). It is important to read it correctly: it is
+only shorthand for the integral equation~\eqref{eq:langevin-int}. The
+symbol $\dd W_t$ is not $W'(t)\dd t$, because Brownian paths have no
+derivative anywhere.
+
+% ---------------------------------------------------------------
+\subsection{Why we need a new calculus}
+\label{sec:why-calculus}
+
+Look again at \eqref{eq:langevin-int}. The noise enters in the simplest
+possible way: the only ``integral against Brownian motion'' in it is
+$\int_0^t \sqrt{2}\dd W_s = \sqrt{2}\,W_t$. So, given one path of $W$, the
+equation can be solved like an ordinary integral equation, path by path.
+Why, then, do we need a theory of stochastic integration? For two
+reasons.
+
+\paragraph{1. Noise that depends on the state.}
+In many models the size or shape of the kick depends on where we are:
+\[
+  X_{k+1} = X_k + b(X_k)\,h + \sigma(X_k)\,\sqrt{h}\;\xi_k .
+\]
+Examples are preconditioned and Riemannian versions of Langevin, where the
+noise is adapted to the local geometry of $U$. Summing up as in
+\eqref{eq:ula-sum}, the noise part becomes
+\[
+  \sum_{k=0}^{n-1} \sigma(X_k)\,\bigl(W_{(k+1)h} - W_{kh}\bigr),
+\]
+a Riemann sum of $\sigma(X)$ against Brownian motion. Its limit should be
+an integral $\int_0^t \sigma(X_s)\dd W_s$. As we will see in
+Section~\ref{sec:why}, Brownian paths are too rough for classical
+integration, so this integral has to be built from scratch. Note that
+$\sigma$ is evaluated at $X_k$, the state at the \emph{left} endpoint
+$kh$ of the time step: the algorithm
+uses the current state, not a future one. This choice will be built into
+the definition of the It\^o integral (Section~\ref{sec:ito-integral}).
+
+\paragraph{2. Analysing the process.}
+Even for \eqref{eq:langevin-sde}, the real questions are about behaviour:
+how does $f(X_t)$ change in time for a function $f$, how does the
+distribution of $X_t$ evolve, and why does it approach
+$\pi \propto e^{-U}$? In classical calculus the chain rule answers the
+first question:
+$\dd f(x_t) = \nabla f(x_t)\cdot\dd x_t$. For Brownian motion this rule is
+\emph{wrong}. Over a short time $\Delta t$ a Brownian increment has size
+about $\sqrt{\Delta t}$, so its square has size $\Delta t$, which is not
+negligible. The second-order term of the Taylor expansion therefore
+survives, and the correct chain rule, It\^o's formula
+(Section~\ref{sec:ito-formula}), contains an extra term. It is exactly
+this extra term that spreads the distribution out and makes
+$e^{-U}$ the equilibrium (Section~\ref{sec:langevin}).
+
+% ---------------------------------------------------------------
+\subsection{Roadmap}
+\label{sec:roadmap}
+
+\begin{itemize}
+  \item Section~\ref{sec:processes} introduces the language: random
+        processes, information that grows in time (filtrations),
+        conditional expectation, and martingales.
+  \item Section~\ref{sec:bm} studies Brownian motion and its key property,
+        $(\dd W_t)^2 = \dd t$.
+  \item Section~\ref{sec:why} explains why classical integration fails
+        for Brownian paths, and Section~\ref{sec:ito-integral} builds the
+        It\^o integral $\int_0^t F_s\dd W_s$.
+  \item Section~\ref{sec:ito-formula} derives the chain rule, It\^o's
+        formula.
+  \item Section~\ref{sec:langevin} returns to Langevin diffusion and uses
+        these tools to show why it samples from $\pi \propto e^{-U}$.
+\end{itemize}
+Technical points that a first reading can skip are collected in
+Appendix~\ref{app:technical}.
+
+% TODO figure: on a double-well U, gradient descent paths stuck in one
+% valley vs. ULA paths hopping between valleys.
