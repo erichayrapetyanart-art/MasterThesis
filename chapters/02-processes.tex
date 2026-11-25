@@ -38,7 +38,7 @@ A process can be looked at in two ways.
         simulation.
 \end{itemize}
 Both views matter. Expectations and variances are taken in the first
-view, while the integral $\int_0^t F_s \dd W_s$ we want to build and
+view, while the integral $\int_0^t X_s \dd M_s$ we want to build and
 properties such as continuity concern whole paths.
 
 Two processes $X$ and $Y$ can be ``equal'' in two senses
@@ -53,6 +53,34 @@ is right-continuous on $[0,\infty)$ and has finite left limits at every
 $t > 0$; RCLL paths may jump, but only by jumps from a well-defined left
 limit $X_{t-}$ to the value $X_t$.
 
+\paragraph{Measurable processes.}
+The two views above look at $X$ either as a function of $\omega$ for
+fixed $t$ or as a function of $t$ for fixed $\omega$. But $X$ is really
+a function of the pair $(t, \omega)$, and we will often need it to be
+measurable as such. Time integrals such as $\int_0^t X_s^2 \dd s$ appear
+throughout; for instance, the size of the stochastic integral will be
+measured by $\E\int_0^t X_s^2 \dd s$. For such an integral to be a random
+variable, and to exchange it with the expectation, we use Fubini's
+theorem, which needs measurability in $(t, \omega)$ jointly.
+Measurability of each $X_t$ separately is not enough.
+
+\begin{definition}[{\cite[Definition~1.1.6]{KS}}]
+\label{def:measurable}
+A process $X$ is \emph{measurable} if, for every $A \in \B(\R^d)$, the
+set $\{(t, \omega);\ X_t(\omega) \in A\}$ belongs to the product
+$\sigma$-field $\B([0,\infty)) \otimes \F$. In other words, the map
+$(t, \omega) \mapsto X_t(\omega)$ from $[0,\infty) \times \Omega$ to
+$\R^d$ is $\B([0,\infty)) \otimes \F$-measurable.
+\end{definition}
+
+By Fubini's theorem, every sample path of a measurable process is a
+Borel function of $t$. Moreover, if $X$ is real-valued and
+$\int_I \E|X_t| \dd t < \infty$ for an interval $I \subseteq [0,\infty)$,
+then $\int_I |X_t| \dd t < \infty$ almost surely and
+\[
+  \E \int_I X_t \dd t = \int_I \E X_t \dd t .
+\]
+
 % ---------------------------------------------------------------
 \subsection{Filtrations: information growing in time}
 \label{sec:filtrations}
@@ -65,7 +93,7 @@ $\mathcal{G}$-measurable if its value is determined by this information.
 \begin{definition}
 A \emph{filtration} on $(\Omega, \F)$ is a family
 $\{\F_t;\ t \ge 0\}$ of sub-$\sigma$-fields of $\F$ with
-$\F_s \subseteq \F_t$ for $0 \le s < t < \infty$. A process $X$ is
+$\F_s \subseteq \F_t \subseteq \F$ for $0 \le s < t < \infty$. A process $X$ is
 \emph{adapted} to $\{\F_t\}$ if $X_t$ is $\F_t$-measurable for every
 $t \ge 0$; we then write $\{X_t, \F_t;\ 0 \le t < \infty\}$. The
 \emph{natural filtration} of $X$ is
@@ -79,9 +107,17 @@ $\F_t$ is what we know at time $t$. That the family increases means we
 never forget. Adapted means ``no peeking into the future'': the value
 $X_t$ can be read off from the information available at time $t$. Every
 process is adapted to its own natural filtration, but a filtration may
-carry more information than a single process; for an SDE driven by $W$
-with a random starting point $X_0$, for instance, $\F_t$ contains what is
-known about both $X_0$ and $W$ up to time $t$.
+carry more information than a single process. For instance, consider an
+SDE driven by a Brownian motion $W$, such as the Langevin
+equation~\eqref{eq:langevin-sde}, and suppose we want its solution $X$
+to start at a random point $X_0$. To follow the
+solution up to time $t$ we need both the starting point $X_0$ and the
+path of $W$ up to time $t$, so the natural choice is
+\[
+  \F_t = \sigma(X_0,\ W_s;\ 0 \le s \le t).
+\]
+$W$ is adapted to $\{\F_t\}$, but $\F_t$ is larger than the natural
+filtration of $W$: it also contains $X_0$.
 
 A filtration can also contain more than the natural one in a less
 visible way, through events of probability zero. Let
@@ -91,9 +127,16 @@ visible way, through events of probability zero. Let
 be the collection of $\Prob$-negligible events in $\F$. The natural filtration
 $\FX{t}$ usually does not contain them, but we may add them, replacing
 $\FX{t}$ by $\sigma(\FX{t} \cup \mathcal{N})$ (the \emph{augmented}
-filtration). This changes no probability of any event; it only allows us
-to ignore what happens on a set of probability zero, without worrying
-whether that set is known at time $t$.
+filtration). This changes no probability: every event of the augmented
+$\sigma$-field differs from an event of $\FX{t}$ only by a null set, and
+so has the same probability. What changes is what counts as known at
+time $t$: if $Y = Z$ almost surely and $Z$ is measurable with respect to
+the augmented $\sigma$-field, then so is $Y$. This matters because many
+objects we use are defined only up to a null set. The conditional
+expectation $\E[Y \mid \F_t]$ of Section~\ref{sec:cond-exp} is unique
+only almost surely, and the stochastic integral will be an $L^2$-limit.
+With the augmented filtration every version of such an object is
+$\F_t$-measurable, so we never have to ask which version we picked.
 
 \paragraph{The usual conditions.}
 In continuous time two technical properties of the filtration make life
@@ -112,8 +155,11 @@ at time $t$ that was not known just before) and \emph{right-continuous}
 if $\F_t = \F_{t+}$ (nothing more is learned an instant after $t$). For
 a continuous process $X$ the natural filtration is automatically
 left-continuous, since $X_t = \lim_{s \uparrow t} X_s$ is already
-determined by the past; it is right-continuity that can fail and has to
-be assumed.
+determined by the past. It is right-continuity that can fail, even for
+Brownian motion. In practice it is not simply assumed but obtained by
+enlarging the filtration: for Brownian motion, and more generally for
+strong Markov processes, the augmented natural filtration is
+right-continuous \cite[Proposition~2.7.7]{KS}.
 
 \begin{definition}[{\cite[Definition~1.2.25]{KS}}]
 \label{def:usual}
@@ -127,26 +173,37 @@ A filtration $\{\F_t\}$ satisfies the \emph{usual conditions} if
 \end{definition}
 
 \begin{itemize}
-  \item Condition~\ref{uc:right}, \emph{right-continuity}, says that everything we could learn
-        immediately after $t$ is already known by time $t$. Without it, an
-        event such as ``the path exceeds the level $a$ immediately after
-        time $t$'' belongs to $\F_{t+}$ but possibly not to $\F_t$.
+  \item Condition~\ref{uc:right}, \emph{right-continuity}, says that
+        everything we could learn immediately after $t$ is already known
+        by time $t$. For example, suppose we want to know whether the
+        path exceeds a level $a$ immediately after $t$, i.e.\ whether the
+        event
+        $\bigcap_{\varepsilon > 0}
+        \{\sup_{t < s < t + \varepsilon} X_s > a\}$
+        occurs. This event belongs to $\F_{t+}$. For a continuous $X$ the
+        answer is already known at time $t$ if $X_t > a$ (yes) or
+        $X_t < a$ (no), but if $X_t = a$ it is in general decided only
+        an instant after $t$. Right-continuity requires such events to
+        belong to $\F_t$, so that whatever can be decided on every
+        interval $(t, t + \varepsilon)$ is already known at time $t$.
   \item Condition~\ref{uc:null} says that
         every event of probability zero is known from the start
         ($\mathcal{N} \subseteq \F_0$), so such events never matter. In
         particular, if $X$ is adapted and $Y$ is a modification of $X$,
         i.e.\ $Y_t = X_t$ almost surely for every $t$, then $Y$ is adapted
-        too. This is important because the stochastic integral will be
-        defined as an $L^2$-limit, hence only up to a null set.
+        too.
 \end{itemize}
 
 \paragraph{Progressive measurability.}
-Adaptedness is a condition on each time $t$ separately. The stochastic
-integral, however, involves quantities such as
-$\int_0^t X_s^2 \dd s$, which depend on the whole piece of path
-$\{X_s;\ 0 \le s \le t\}$ at once, jointly in $(s, \omega)$. We want such
-quantities to be random variables that are known at time $t$. This needs
-a slightly stronger condition.
+Measurability (Definition~\ref{def:measurable}) makes a quantity such as
+$\int_0^t X_s^2 \dd s$ a random variable, and adaptedness makes each
+$X_s$ known at time $s$. Taken separately, however, the two conditions
+do not guarantee that $\int_0^t X_s^2 \dd s$ is known at time $t$, i.e.\
+$\F_t$-measurable: measurability refers to the large $\sigma$-field
+$\F$, while adaptedness looks at one time at a time. Progressive
+measurability combines them: it asks for joint measurability in
+$(s, \omega)$ on $[0,t] \times \Omega$ with respect to the information
+$\F_t$ available at time $t$.
 
 \begin{definition}[{\cite[Definition~1.1.11]{KS}}]
 A process $X$ is \emph{progressively measurable} with respect to
@@ -157,10 +214,17 @@ $(s, \omega) \mapsto X_s(\omega)$ from $[0,t] \times \Omega$ to $\R^d$ is
 $\B([0,t]) \otimes \F_t$-measurable.
 \end{definition}
 
-Intuitively: the whole path up to time $t$, viewed as a single object, is
-determined by the information at time $t$. Consequently, if $X$ is
-progressively measurable and, say, bounded, then
-$\int_0^t X_s \dd s$ is $\F_t$-measurable.
+Thus on $[0,t] \times \Omega$ the process is a single function of
+$(s, \omega)$, measurable with respect to time and the information at
+time $t$ together. Every progressively measurable process is measurable
+and adapted, and by Fubini's theorem, if $X$ is progressively
+measurable and, say, bounded, then $\int_0^t X_s \dd s$ is
+$\F_t$-measurable. Under the usual conditions the gain over
+``measurable and adapted'' is only technical: such a process has a
+progressively measurable modification \cite[Proposition~1.1.12]{KS}.
+Progressive measurability is simply the clean condition to work with,
+and it is the view used in Section~\ref{sec:ito-choice}, where $X$ is
+treated as an element of $L^2([0,t] \times \Omega)$.
 
 \begin{proposition}[{\cite[Proposition~1.1.13]{KS}}]
 \label{prop:cont-prog}
@@ -180,7 +244,8 @@ replace $X$ by its value at the right endpoint:
     \mathbf{1}_{(kt2^{-n},\,(k+1)t2^{-n}]}(s) ,
   \qquad 0 \le s \le t .
 \]
-\emph{Each $X^{(n)}$ is measurable.} Every term is a product of a Borel
+\emph{Each $X^{(n)}$ is $\B([0,t]) \otimes \F_t$-measurable} as a map
+on $[0,t] \times \Omega$. Every term is a product of a Borel
 function of $s$ alone and a function of $\omega$ alone, namely $X$ at a
 time $\le t$, which is $\F_t$-measurable because $X$ is adapted. Such a
 product is $\B([0,t]) \otimes \F_t$-measurable, and so is the finite sum.
@@ -197,7 +262,8 @@ is nothing to prove.
 
 So $(s,\omega) \mapsto X_s(\omega)$ on $[0,t] \times \Omega$ is a
 pointwise limit of $\B([0,t]) \otimes \F_t$-measurable maps, hence itself
-measurable. Since $t$ was arbitrary, $X$ is progressively measurable.
+$\B([0,t]) \otimes \F_t$-measurable. Since $t$ was arbitrary, $X$ is
+progressively measurable.
 
 For left-continuous paths, use left endpoints instead:
 $X^{(n)}_s = X_{kt2^{-n}}$ for $s \in [kt2^{-n}, (k+1)t2^{-n})$ and
@@ -210,8 +276,8 @@ process by processes that are constant on small time intervals, then pass
 to the limit.
 
 \paragraph{Standing assumptions.}
-From now on we fix a probability space $(\Omega, \F, \Prob)$ and a
-filtration $\{\F_t\}$ that satisfies the usual conditions. Unless stated
+From now on we fix a filtration $\{\F_t\}$ that satisfies the usual
+conditions. Unless stated
 otherwise, every process is progressively measurable with respect to
 $\{\F_t\}$. For a continuous process this is the same as being adapted,
 by Proposition~\ref{prop:cont-prog}.
@@ -248,12 +314,14 @@ guess of $Y$ in the mean-square sense, the orthogonal projection of $Y$
 onto the space of square-integrable $\mathcal{G}$-measurable random
 variables. We write $\E[Y \mid \F_t]$ for the best guess at time $t$.
 
-The following rules will be used again and again.
+We introduce the basic properties of conditional expectation that we will
+use.
 
 \begin{proposition}
 \label{prop:cond-exp}
-Let $Y, Z$ be integrable and $\mathcal{G} \subseteq \mathcal{H}
-\subseteq \F$ sub-$\sigma$-fields. Almost surely:
+Let $Y, Z$ be integrable, $a, b \in \R$, and $\mathcal{G} \subseteq
+\mathcal{H} \subseteq \F$ sub-$\sigma$-fields. Then, with equalities
+holding almost surely:
 \begin{enumerate}[label=(\roman*)]
   \item \emph{Linearity:}
         $\E[aY + bZ \mid \mathcal{G}]
@@ -268,10 +336,16 @@ Let $Y, Z$ be integrable and $\mathcal{G} \subseteq \mathcal{H}
         $\E\bigl[\E[Y \mid \mathcal{G}]\bigr] = \E Y$.
   \item \emph{Independence:} if $Y$ is independent of $\mathcal{G}$, then
         $\E[Y \mid \mathcal{G}] = \E Y$.
+  \item \emph{Contraction in $L^2$:} if $\E Y^2 < \infty$, then
+        $\E\bigl[(\E[Y \mid \mathcal{G}])^2\bigr] \le \E Y^2$. In
+        particular, if $Y_n \to Y$ in $L^2$, then
+        $\E[Y_n \mid \mathcal{G}] \to \E[Y \mid \mathcal{G}]$ in $L^2$.
 \end{enumerate}
 \end{proposition}
 
-For proofs see \cite[Section~34]{Billingsley}. In words: (ii) once a
+For proofs of (i)--(iv) see \cite[Section~34]{Billingsley}; (v) follows
+from the projection description above, since a projection does not
+increase the norm. In words: (ii) once a
 quantity is known it behaves like a constant; (iii) guessing now what you
 will guess later, with more information, is the same as guessing now;
 (iv) information unrelated to $Y$ does not change the guess.
@@ -281,14 +355,18 @@ will guess later, with more information, is the same as guessing now;
 \label{sec:martingales}
 
 \begin{definition}[{\cite[Definition~1.3.1]{KS}}]
-An adapted process $\{X_t, \F_t;\ 0 \le t < \infty\}$ with
-$\E|X_t| < \infty$ for all $t$ is a \emph{martingale} if
+An adapted real-valued process $\{X_t, \F_t;\ 0 \le t < \infty\}$
+with $\E|X_t| < \infty$ for all $t$ is a \emph{martingale} if
 \[
   \E[X_t \mid \F_s] = X_s \quad \text{a.s.}, \qquad 0 \le s < t < \infty .
 \]
 It is a \emph{submartingale} (resp.\ \emph{supermartingale}) if
 ``$=$'' is replaced by ``$\ge$'' (resp.\ ``$\le$'').
 \end{definition}
+
+An $\R^d$-valued process $X = (X^1, \ldots, X^d)$ is called a martingale
+if each component $X^i$ is a martingale. In the rest of this section we
+consider only real-valued martingales.
 
 Think of $X_t$ as the fortune at time $t$ of a player in a fair game:
 whatever has happened so far, the expected future fortune equals the
@@ -329,8 +407,11 @@ Let $X$ be a martingale and $0 \le s \le t$.
 
 \begin{proof}
 (i) Take expectations in $\E[X_t \mid \F_0] = X_0$ and use the tower
-property. (ii) is the definition. (iii) Condition on $\F_u$; since
-$X_t - X_s$ is $\F_u$-measurable, it can be taken out:
+property. (ii) is the definition. In (iii) and (iv) all products are
+integrable by the Cauchy--Schwarz inequality, since $X$ is
+square-integrable. (iii) By the tower property we may condition on
+$\F_u$ inside the expectation; since $X_t - X_s$ is $\F_u$-measurable,
+it can be taken out:
 \[
   \E\bigl[(X_v - X_u)(X_t - X_s)\bigr]
   = \E\bigl[(X_t - X_s)\,\E[X_v - X_u \mid \F_u]\bigr] = 0 .
@@ -401,8 +482,8 @@ Both statements have a meaning that carries over to continuous time.
   \item \emph{The size of the winnings} is measured by an ordinary sum:
         cross terms vanish, and only $\sum \E H_k^2$ remains. This is the
         discrete form of the It\^o isometry, which in continuous time
-        reads $\E\bigl[(\int_0^t F_s \dd W_s)^2\bigr]
-        = \E\int_0^t F_s^2 \dd s$.
+        reads $\E\bigl[(\int_0^t X_s \dd W_s)^2\bigr]
+        = \E\int_0^t X_s^2 \dd s$ for a Brownian motion $W$.
 \end{itemize}
 
 \paragraph{Summary.}

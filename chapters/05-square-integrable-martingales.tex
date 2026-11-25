@@ -287,8 +287,12 @@ squared increments in $[a,b]$ add up to $\qv{X}_b - \qv{X}_a$. From
 intervals we pass to weighted sums, in the same way as an integral is
 built from its values on intervals.
 \begin{itemize}
-  \item \emph{Constants.} For a constant $c$,
-    $\sum_k c\,(\Delta_k X)^2 \to c\,\qv{X}_t$.
+  \item \emph{Constants.} For a random variable $\xi$, constant in time,
+    $\sum_k \xi\,(\Delta_k X)^2 = \xi \sum_k (\Delta_k X)^2 \to
+    \xi\,\qv{X}_t$, since multiplying by a fixed finite random variable
+    preserves convergence in probability. No measurability of $\xi$ with
+    respect to the filtration is needed: $\xi$ does not change with the
+    partition, so it only multiplies the limit.
   \item \emph{Step functions.} Let $0 = a_0 < \dots < a_n = t$ be fixed
     and let $g = \xi_i$ on $[a_{i-1}, a_i)$, with $\xi_i$ random
     variables. On each piece $[a_{i-1}, a_i)$ the errors cancel, and
