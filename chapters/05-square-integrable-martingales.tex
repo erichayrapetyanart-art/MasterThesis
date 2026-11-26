@@ -191,9 +191,9 @@ internal clock of $X$.
 
 The discrete stochastic integral fits this picture. For the martingale
 transform $M$ of Proposition~\ref{prop:mart-transform},
-$\E[M_n^2 - M_{n-1}^2 \mid \F_{n-1}] = H_n^2\,\E\xi_n^2 = H_n^2$, so the
-predictable growth of $M^2$ is $\sum_{k \le n} H_k^2$, and the identity
-$\E M_n^2 = \sum_k \E H_k^2$ is the discrete form of
+$\E[M_n^2 - M_{n-1}^2 \mid \F_{n-1}] = H_{n-1}^2\,\E\xi_n^2 = H_{n-1}^2$,
+so the predictable growth of $M^2$ is $\sum_{k < n} H_k^2$, and the
+identity $\E M_n^2 = \sum_{k < n} \E H_k^2$ is the discrete form of
 $\E X_t^2 = \E\qv{X}_t$.
 
 The name ``quadratic variation'' is justified by the following result.

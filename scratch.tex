@@ -1,0 +1,379 @@
+% ===============================================================
+%  Scratch: explanations for the author (NOT part of the notes)
+%
+%  Build:  latexmk -pdf main.tex      (first, so main.aux is current)
+%          latexmk -pdf scratch.tex   -> scratch.pdf
+%
+%  K&S = Karatzas & Shreve, cited in plain text.
+%  References such as Theorem~\ref{thm:qv-limit} are taken from
+%  main.aux (package xr-hyper), so the numbers match main.pdf.
+%  New entries: one \section each, appended at the end.
+% ===============================================================
+\documentclass[11pt]{article}
+
+\usepackage{xr-hyper}          % must come before hyperref (in preamble)
+\input{preamble}               % same packages, environments, notation
+\externaldocument{main}[main.pdf]
+
+\usepackage{parskip}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing}
+\usepackage{pgfplots, pgfplotstable}
+\pgfplotsset{compat=1.17}
+
+\definecolor{accent}{RGB}{190, 60, 40}
+
+% ---------------------------------------------------------------
+%  \makebmtable{N}{\name}: a simulated Brownian path on [0,1] with
+%  N Gaussian steps; columns t, dW, W and qv = running sum of dW^2.
+% ---------------------------------------------------------------
+\newcommand{\makebmtable}[2]{%
+  \pgfplotstablenew[
+    create on use/t/.style={create col/expr={\pgfplotstablerow/#1}},
+    create on use/dW/.style={create col/expr={(\pgfplotstablerow==0) ? 0 :
+        sqrt(-2*ln(rnd+0.0001))*cos(360*rnd)/sqrt(#1)}},
+    create on use/W/.style={create col/expr accum={\pgfmathaccuma+\thisrow{dW}}{0}},
+    create on use/qv/.style={create col/expr accum={%
+        \pgfmathaccuma+\thisrow{dW}*\thisrow{dW}}{0}},
+    columns={t,dW,W,qv}]{\the\numexpr#1+1\relax}#2}
+
+% ---------------------------------------------------------------
+%  Citations: main's bibliography is not imported, so \cite prints
+%  the key, e.g. \cite[Theorem~1.3.13]{KS} -> [K&S, Theorem 1.3.13].
+% ---------------------------------------------------------------
+\makeatletter
+\def\scratch@KS{KS}
+\renewcommand{\cite}[2][]{\def\scratch@key{#2}[\ifx\scratch@key\scratch@KS
+  K\&S\else #2\fi\if\relax\detokenize{#1}\relax\else, #1\fi]}
+\makeatother
+
+% ---------------------------------------------------------------
+%  Comparing drafts: \begin{draft}{Version A} ... \end{draft} shows the
+%  text with a grey bar on the left; \new{...} marks inserted words;
+%  \why{...} is the one-line reason under a version.
+% ---------------------------------------------------------------
+\usepackage{framed}
+\newenvironment{draft}[1]
+  {\par\smallskip\noindent\textbf{#1}\par\nopagebreak
+   \def\FrameCommand{{\color{softgray!60}\vrule width 2pt}\hspace{8pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+\newcommand{\new}[1]{{\color{titleblue}#1}}
+\newcommand{\why}[1]{\par\noindent{\small\emph{Change:} #1}\par}
+
+% Short header of every entry
+\newcommand{\question}[1]{\par\noindent\textbf{Question.} #1\par}
+\newcommand{\answer}[1]{\par\noindent\textbf{Short answer.} #1\par}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{titleblue} Scratch}\\[0.2cm]
+  {\color{softgray} Explanations for the author while writing the notes.
+   Not part of the notes.\\
+   Numbers such as Theorem~\ref{thm:qv-limit} refer to \texttt{main.pdf}.}
+\end{center}
+
+\tableofcontents
+
+% ===============================================================
+\section{Planned changes to Section 2 (Checker review, 2026-11-26)}
+\label{wb:planned-ch2-2026-11-26}
+
+Drafts from the Planner, for you to choose from; nothing has been changed
+in the notes yet. For each item: the \textbf{current} text of
+\texttt{chapters/02-processes.tex} (line numbers as of 2026-11-26), then
+the proposed versions as they would appear in the notes. Inserted words
+are \new{in blue}. Citations print as [K\&S, \dots] here; in the notes
+they are numbered. Tell the Planner your choice per item (e.g.\ ``1A,
+2B, 6C''); the table in Section~\ref{wb:planned-ch2-choices} lists them.
+
+% ---------------------------------------------------------------
+\subsection{Item 1: why we augment by null sets}
+
+The current text says the stochastic integral is an \emph{almost sure}
+limit. It is not: Proposition~\ref{prop:m2-complete} takes $L^2$ limits at
+each fixed $t$ and then passes to an RCLL modification
+(K\&S, Theorem~1.3.13). That second step is where the null sets are needed.
+
+\begin{draft}{Current (lines 140--145)}
+We need this because some processes, the stochastic integral among them
+(Proposition~\ref{prop:m2-complete}), are obtained as almost sure limits
+of adapted processes. The exceptional null set depends on whole paths,
+so it is not known at time $t$; once the null sets are in $\F_t$, the
+limit is still adapted.
+\end{draft}
+
+\begin{draft}{Version A}
+We need this because some processes, the stochastic integral among them,
+are first determined only up to a null set and then replaced by a
+continuous (or RCLL) modification (\cite[Theorem~1.3.13]{KS},
+Proposition~\ref{prop:m2-complete}). The modification may differ from the
+original on a null set that is not known at time $t$; once all null sets
+are in $\F_t$, the modification is again adapted.
+\end{draft}
+\why{describes the actual construction (limit at fixed times, then a
+modification) instead of an almost sure limit.}
+
+% ---------------------------------------------------------------
+\subsection{Item 2: ``measurable and adapted'' versus progressive}
+
+The sentence at line 150 (``For a general filtration'') points to an
+argument that is no longer in the text, and the paragraph at lines
+177--182 says the condition is ``not much of a restriction'' without saying
+why under our assumptions.
+
+\begin{draft}{Current (lines 150--153 and 177--182)}
+\ldots{} For a general filtration, however, the two conditions taken
+separately do not guarantee that $\int_0^t X_s^2 \dd s$ is known at time
+$t$, i.e.\ $\F_t$-measurable: measurability refers to the large
+$\sigma$-field $\F$, while adaptedness looks at one time at a time.
+\ldots
+
+\medskip
+The condition is not much of a restriction: every measurable and adapted
+process has a progressively measurable modification
+\cite[Proposition~1.1.12]{KS}. So we may think of progressive
+measurability as choosing a convenient version of the process, one that
+agrees with the original at each fixed time almost surely, and for which
+the properties above hold automatically.
+\end{draft}
+
+\begin{draft}{Version A (move and expand)}
+\emph{Line 150:} \ldots{} For a general filtration, however, the two
+conditions taken separately do not guarantee that $\int_0^t X_s^2 \dd s$
+is known at time $t$, i.e.\ $\F_t$-measurable \new{(we return to this
+after the usual conditions)}: measurability refers to the large
+$\sigma$-field $\F$, while adaptedness looks at one time at a time.
+
+\medskip
+\emph{Lines 177--182:} deleted.
+
+\medskip
+\emph{New paragraph after the usual-conditions bullets (after line 291,
+before ``Standing assumptions''):}
+
+\paragraph{Measurable and adapted is enough.}
+By \cite[Proposition~1.1.12]{KS}, every measurable and adapted process $X$
+has a progressively measurable modification $Y$. For each $s$ we have
+$X_s = Y_s$ almost surely, so by Fubini's theorem, for almost every
+$\omega$ the paths $X_\cdot(\omega)$ and $Y_\cdot(\omega)$ agree for
+almost every $s$, and hence $\int_0^t X_s^2 \dd s = \int_0^t Y_s^2 \dd s$
+almost surely. The right-hand side is $\F_t$-measurable, and the left-hand
+side differs from it only on a null set, which belongs to $\F_t$ by
+condition~\ref{uc:null}. So under the usual conditions, measurable and
+adapted already suffices for such time integrals. We nevertheless assume
+progressive measurability from now on: it is the cleaner condition, and it
+holds for every continuous adapted process
+(Proposition~\ref{prop:cont-prog}).
+\end{draft}
+\why{the forward pointer at line 150 gets its argument, placed where the
+null sets are available; the vague ``not much of a restriction'' goes.}
+
+\begin{draft}{Version B (minimal, keep in place)}
+\emph{Line 150:} unchanged.
+
+\medskip
+\emph{Lines 177--182:}
+The condition is not much of a restriction: every measurable and adapted
+process has a progressively measurable modification
+\cite[Proposition~1.1.12]{KS}. So we may think of progressive
+measurability as choosing a convenient version of the process, one that
+agrees with the original at each fixed time almost surely, and for which
+the properties above hold automatically. \new{Under the usual conditions
+introduced below, the null sets are in $\F_t$, so replacing $X$ by this
+modification changes $\int_0^t X_s^2 \dd s$ only on a null set; measurable
+and adapted then already suffices for such integrals.}
+\end{draft}
+\why{one added sentence closes the gap; the full argument stays out of the
+text.}
+
+% ---------------------------------------------------------------
+\subsection{Item 3: summary, last bullet}
+
+The current bullet credits the isometry to orthogonality, while the remark
+after Proposition~\ref{prop:mart-props} (lines 450--461) says orthogonality
+alone is not enough: it is the zero conditional mean that does the work.
+
+\begin{draft}{Current (lines 563--566)}
+\begin{itemize}[nosep]
+  \item Betting on fair coin tosses with stakes fixed in advance gives
+        again a martingale, with $\E M_n^2 = \sum_k \E H_k^2$. This is
+        the It\^o integral in miniature: left endpoints keep the mean
+        zero, and orthogonality gives the isometry.
+\end{itemize}
+\end{draft}
+
+\begin{draft}{Version A}
+\begin{itemize}[nosep]
+  \item Betting on fair coin tosses with stakes fixed in advance gives
+        again a martingale, with $\E M_n^2 = \sum_k \E H_k^2$. This is
+        the It\^o integral in miniature: left endpoints keep the mean
+        zero, and zero conditional mean makes the stake-weighted
+        increments orthogonal, which gives the isometry.
+\end{itemize}
+\end{draft}
+\why{agrees with the remark at lines 450--461.}
+
+% ---------------------------------------------------------------
+\subsection{Item 4: reading of rule (v)}
+
+``Averaging does not increase the size'' is false at a single $\omega$:
+$|\E[Y \mid \mathcal{G}]|$ can exceed $|Y|$ there. It holds in mean square.
+
+\begin{draft}{Current (lines 374--375)}
+(v) Averaging does not increase the size of a random variable.
+\end{draft}
+
+\begin{draft}{Version A}
+(v) Averaging does not increase the mean-square size:
+$\E\bigl[(\E[Y \mid \mathcal{G}])^2\bigr] \le \E Y^2$.
+\end{draft}
+\why{says in which sense the size does not increase.}
+
+% ---------------------------------------------------------------
+\subsection{Item 5: bullet for condition (ii)}
+
+``In particular'' follows the sentence about augmentation, so it reads as
+a consequence of augmentation rather than of $\mathcal{N} \subseteq \F_0$.
+
+\begin{draft}{Current (lines 283--290)}
+\begin{itemize}
+  \item Condition~\ref{uc:null} says that
+        every event of probability zero is known from the start
+        ($\mathcal{N} \subseteq \F_0$), so such events never matter. For
+        a natural filtration this is achieved by the augmentation
+        described above. In particular, if $X$ is adapted and $Y$ is a
+        modification of $X$, i.e.\ $Y_t = X_t$ almost surely for every
+        $t$, then $Y$ is adapted too.
+\end{itemize}
+\end{draft}
+
+\begin{draft}{Version A (reorder)}
+\begin{itemize}
+  \item Condition~\ref{uc:null} says that every event of probability zero
+        is known from the start ($\mathcal{N} \subseteq \F_0$), so such
+        events never matter. In particular, if $X$ is adapted and $Y$ is a
+        modification of $X$, i.e.\ $Y_t = X_t$ almost surely for every
+        $t$, then $Y$ is adapted too. For a natural filtration this is
+        achieved by the augmentation described above.
+\end{itemize}
+\end{draft}
+\why{same sentences, reordered so ``in particular'' follows the statement
+it comes from.}
+
+% ---------------------------------------------------------------
+\subsection{Item 6: RCLL convention for martingales}
+
+Lines 400--404 fix a convention (``from now on we always consider'' the
+RCLL version), but the Standing assumptions (lines 293--298) do not
+mention it.
+
+\begin{draft}{Current (lines 293--298 and 400--404)}
+\paragraph{Standing assumptions.}
+From now on we fix a filtration $\{\F_t\}$ that satisfies the usual
+conditions. Unless stated otherwise, every process is progressively
+measurable with respect to $\{\F_t\}$. For a continuous process this is
+the same as being adapted, by Proposition~\ref{prop:cont-prog}.
+
+\medskip
+\ldots{} Under the usual conditions every martingale has a modification
+that is RCLL, and this modification is again a martingale
+\cite[Theorem~1.3.13]{KS}. By the remark in Section~\ref{sec:paths}, two
+RCLL modifications are indistinguishable, so this version is essentially
+unique, and from now on we always consider it.
+\end{draft}
+
+\begin{draft}{Version A (add to the standing assumptions)}
+\paragraph{Standing assumptions.}
+From now on we fix a filtration $\{\F_t\}$ that satisfies the usual
+conditions. Unless stated otherwise, every process is progressively
+measurable with respect to $\{\F_t\}$. For a continuous process this is
+the same as being adapted, by Proposition~\ref{prop:cont-prog}.
+\new{Martingales are always taken in their RCLL version
+(Section~\ref{sec:martingales}).}
+\end{draft}
+\why{all standing conventions in one place, with a forward pointer.}
+
+\begin{draft}{Version B (close the convention where it is made)}
+\ldots{} Under the usual conditions every martingale has a modification
+that is RCLL, and this modification is again a martingale
+\cite[Theorem~1.3.13]{KS}. By the remark in Section~\ref{sec:paths}, two
+RCLL modifications are indistinguishable, so this version is essentially
+unique. \new{From now on every martingale is taken in this version; this
+completes our standing assumptions.}
+\end{draft}
+\why{the convention stays where it is explained and is marked as part of
+the standing assumptions.}
+
+\begin{draft}{Version C}
+No change.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Item 7: coin-toss setup}
+
+The point ``the stake is chosen from what is known at time $k$; the next
+toss is not known'' is made three times in a row.
+
+\begin{draft}{Current (lines 476--483)}
+\ldots{} The stake must be chosen \emph{before} the toss, using only what
+is known at time $k$, so $H_k$ is $\F_k$-measurable; assume also that it is
+bounded. Here $\F_k$ is what we know at time $k$, namely the outcomes of
+the first $k$ tosses. The stake $H_k$ is determined by this information,
+while the outcome $\xi_{k+1}$ of the next toss is not: it is independent of
+$\F_k$. The result of the bet, $H_k\,\xi_{k+1}$, becomes known only at
+time $k+1$.
+\end{draft}
+
+\begin{draft}{Version A}
+\ldots{} The stake is chosen before the toss, from the outcomes of the
+first $k$ tosses, so $H_k$ is $\F_k$-measurable; assume also that it is
+bounded. The next toss $\xi_{k+1}$ is independent of $\F_k$, and the result
+of the bet, $H_k\,\xi_{k+1}$, becomes known only at time $k+1$.
+\end{draft}
+\why{says the same once; four sentences become two.}
+
+% ---------------------------------------------------------------
+\subsection{Item 8 (optional): right-continuity of
+$\sigma(X_0, W_s;\ s \le t)$}
+
+No text change now. Right-continuity is cited only for the augmented
+Brownian filtration (K\&S, Proposition~2.7.7), not for the filtration
+$\sigma(X_0, W_s;\ s \le t)$ of lines 118--125; this is logged as open in
+the revision list, and the Planner checks K\&S Section~5.2 before citing
+anything.
+
+% ---------------------------------------------------------------
+\subsection{Item 9: label of the scratch entry on the augmented
+filtration}
+
+No longer applies: that entry was removed from this file on 2026-11-26 (a
+copy is in \texttt{drafts/scratch-removed-entries-2026-11-26.tex}).
+
+% ---------------------------------------------------------------
+\subsection{Your choices}
+\label{wb:planned-ch2-choices}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+  Item & Topic & Lines & Options \\
+  \hline
+  1 & why augmentation & 140--145 & A / keep \\
+  2 & measurable + adapted & 150, 177--182 & A (move, expand) / B (minimal) \\
+  3 & summary, last bullet & 563--566 & A / keep \\
+  4 & reading of rule (v) & 374--375 & A / keep \\
+  5 & bullet for condition (ii) & 283--290 & A / keep \\
+  6 & RCLL convention & 293--298, 400--404 & A / B / C (no change) \\
+  7 & coin-toss setup & 476--483 & A / keep \\
+  8 & right-continuity of $\sigma(X_0, W)$ & 118--125 & logged as open \\
+  9 & label of removed scratch entry & --- & no longer applies
+\end{tabular}
+\end{center}
+
+% ===============================================================
+%  New entries go here, one \section each.
+% ===============================================================
+
+
+\end{document}

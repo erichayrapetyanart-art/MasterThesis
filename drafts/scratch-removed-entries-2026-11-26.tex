@@ -1,0 +1,501 @@
+% Entries 1-4 removed from scratch.tex on 2026-11-26 at the user's request (kept here, not compiled).
+% ===============================================================
+\section{The weighted version by approximation: constants, steps,
+continuous functions}
+\label{wb:weighted-approx}
+
+\question{Can $\sum_k g_{t_{k-1}}(\Delta_k X)^2 \to \int g \dd\qv{X}$ be
+proved from Theorem~\ref{thm:qv-limit} alone, by going from constants to
+step functions to everything step functions approximate?}
+
+\answer{Yes, this is the standard proof. Two refinements: the step values
+may be \emph{random}, and the approximation must be \emph{uniform} (so it
+works for continuous $g$, not for every bounded $g$).}
+
+Throughout, $\Pi = \{s = t_0 < \dots < t_m = t\}$, $\|\Pi\| \to 0$, and
+for a process $g$ write
+\[
+  S_\Pi(g) = \sum_{k=1}^m g_{t_{k-1}}\,(\Delta_k X)^2 ,
+  \qquad
+  I(g) = \int_s^t g_r \dd\qv{X}_r .
+\]
+We want $S_\Pi(g) \to I(g)$ in probability. Both are linear in $g$.
+
+\subsection*{Step 1: constants and intervals}
+For a constant $c$, $S_\Pi(c) = c\,V^{(2)}(\Pi) \to
+c\,(\qv{X}_t - \qv{X}_s) = I(c)$: this is Theorem~\ref{thm:qv-limit}. More
+generally, for a subinterval $[a,b) \subseteq [s,t]$,
+\[
+  S_\Pi\bigl(\mathbf{1}_{[a,b)}\bigr)
+  = \sum_{k:\ t_{k-1} \in [a,b)} (\Delta_k X)^2
+  \longrightarrow \qv{X}_b - \qv{X}_a
+  \qquad\text{in probability.}
+\]
+If $a$ and $b$ are partition points, this is Theorem~\ref{thm:qv-limit} on
+$[0,a]$ and $[0,b]$. If not, add them to the partition: this changes the
+sum only in the (at most two) increments straddling $a$ or $b$, and each of
+these squared increments is at most $m(X;\|\Pi\|)^2 \to 0$ by continuity of
+the paths.
+
+Figure~\ref{fig:qv-staircase} shows this for Brownian motion
+($\qv{W}_r = r$): the running sum of squared increments is a random
+staircase, and on every interval its rise approaches the length of the
+interval as the mesh shrinks.
+
+\begin{figure}[ht]
+  \centering
+  \pgfmathsetseed{11}\makebmtable{500}\tabFine
+  \pgfmathsetseed{12}\makebmtable{50}\tabMid
+  \pgfmathsetseed{13}\makebmtable{8}\tabCoarse
+  \begin{tikzpicture}
+    \begin{axis}[width=0.48\linewidth, height=5.2cm,
+        xmin=0, xmax=1, xlabel={$r$}, title={A path $W_r$ ($500$ steps)},
+        axis lines=left, tick label style={font=\small}]
+      \addplot[titleblue, thin] table[x=t, y=W] {\tabFine};
+    \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}
+    \begin{axis}[width=0.48\linewidth, height=5.2cm,
+        xmin=0, xmax=1, ymin=0, xlabel={$r$},
+        title={$\sum_{t_k \le r} (\Delta_k W)^2$ against $\qv{W}_r = r$},
+        axis lines=left, tick label style={font=\small},
+        legend pos=north west, legend style={font=\scriptsize, draw=none,
+          fill=none}]
+      \addplot[softgray, dashed, domain=0:1] {x};
+      \addlegendentry{$r$}
+      \addplot[accent, const plot, thick] table[x=t, y=qv] {\tabCoarse};
+      \addlegendentry{$8$ steps}
+      \addplot[orange!80!black, const plot] table[x=t, y=qv] {\tabMid};
+      \addlegendentry{$50$ steps}
+      \addplot[titleblue, const plot] table[x=t, y=qv] {\tabFine};
+      \addlegendentry{$500$ steps}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Step~1 for Brownian motion. Each squared increment is random,
+    but on any interval their sum is close to the interval's length once the
+    mesh is fine: the noise cancels inside the interval.}
+  \label{fig:qv-staircase}
+\end{figure}
+
+\subsection*{Step 2: step functions, with random values}
+Let $s = a_0 < a_1 < \dots < a_n = t$ be fixed and
+\[
+  g = \sum_{i=1}^n \xi_i\, \mathbf{1}_{[a_{i-1}, a_i)} ,
+\]
+where $\xi_1, \dots, \xi_n$ are \emph{any} random variables. By linearity,
+\[
+  S_\Pi(g) = \sum_{i=1}^n \xi_i\, S_\Pi\bigl(\mathbf{1}_{[a_{i-1},a_i)}\bigr)
+  \longrightarrow \sum_{i=1}^n \xi_i\,\bigl(\qv{X}_{a_i} - \qv{X}_{a_{i-1}}\bigr)
+  = I(g) ,
+\]
+because a finite sum of products (fixed random variable) $\times$
+(sequence converging in probability) converges in probability. No
+adaptedness is needed: $\xi_i$ does not change while $\Pi$ is refined, the
+noise is cancelled \emph{inside} each interval $[a_{i-1}, a_i)$ by
+Theorem~\ref{thm:qv-limit}, and $\xi_i$ only multiplies what is left.
+
+\subsection*{Step 3: continuous functions, by uniform approximation}
+Let $g$ have continuous paths on $[s,t]$. Take $a_i = s + i(t-s)/n$ and the
+step function $g^{(n)}$ with values $\xi_i = g_{a_{i-1}}$. With $m(g;\cdot)$
+the modulus of continuity of the path,
+\[
+  \delta_n := \sup_{r \in [s,t]} |g_r - g^{(n)}_r|
+  \le m\bigl(g; (t-s)/n\bigr) \longrightarrow 0
+  \qquad\text{a.s.}
+\]
+(Figure~\ref{fig:uniform-step}). Split the error into three pieces:
+\[
+  |S_\Pi(g) - I(g)|
+  \le \underbrace{|S_\Pi(g - g^{(n)})|}_{\le\, \delta_n V^{(2)}(\Pi)}
+  + |S_\Pi(g^{(n)}) - I(g^{(n)})|
+  + \underbrace{|I(g^{(n)} - g)|}_{\le\, \delta_n (\qv{X}_t - \qv{X}_s)} .
+\]
+The first and last pieces are small \emph{uniformly in $\Pi$}, because
+$V^{(2)}(\Pi)$ and $\qv{X}_t - \qv{X}_s$ stay bounded (in probability). The
+middle piece tends to $0$ by Step~2, for each fixed $n$. So: first choose
+$n$ large, then $\|\Pi\|$ small. (Formally: for every $n$,
+$\limsup_{\|\Pi\|\to0}\Prob(|S_\Pi(g) - I(g)| > 2\varepsilon)
+\le \Prob\bigl(\delta_n(2\qv{X}_t - 2\qv{X}_s + 1) > \varepsilon\bigr)$,
+using $V^{(2)}(\Pi) \le \qv{X}_t - \qv{X}_s + 1$ with probability
+$\to 1$; now let $n \to \infty$.)
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.62\linewidth, height=5cm, xmin=0, xmax=1,
+        ymin=0.1, ymax=1.35, axis lines=left, xlabel={$r$},
+        xtick={0,0.125,...,1}, xticklabels={$s$,,,,,,,,$t$},
+        ytick=\empty, tick label style={font=\small},
+        declare function={g(\x)=0.7+0.35*sin(deg(5*\x))+0.2*\x;},
+        legend pos=south west, legend style={font=\scriptsize, draw=none,
+          fill=none}]
+      \addplot[softgray!70, dashed, domain=0:1, samples=120] {g(x)+0.25};
+      \addlegendentry{$g \pm \delta_n$}
+      \addplot[softgray!70, dashed, domain=0:1, samples=120, forget plot]
+        {g(x)-0.25};
+      \addplot[titleblue, thick, domain=0:1, samples=120] {g(x)};
+      \addlegendentry{$g$}
+      \addplot[accent, thick, const plot, mark=*, mark size=1.2pt,
+        samples at={0,0.125,...,0.875}] {g(x)};
+      \addlegendentry{$g^{(n)}$, $n = 8$}
+      \addplot[accent, thick, domain=0.875:1, samples=2, forget plot]
+        {g(0.875)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Step~3: the step function $g^{(n)}$ takes the value of $g$ at
+    the left end of each piece and stays within the band $g \pm \delta_n$
+    \emph{everywhere}. Uniform closeness is what makes the error
+    $\le \delta_n V^{(2)}(\Pi)$ for every partition at once.}
+  \label{fig:uniform-step}
+\end{figure}
+
+\subsection*{Result}
+For every process $g$ with continuous paths,
+\[
+  \sum_{k} g_{t_{k-1}}\,(\Delta_k X)^2
+  \longrightarrow \int_s^t g_r \dd\qv{X}_r
+  \qquad\text{in probability.}
+\]
+Neither adaptedness nor boundedness is needed, and the proof uses only
+Theorem~\ref{thm:qv-limit}, no new computation. In It\^o's formula the
+weights are $\tfrac12 f''(\eta_k)$ with Taylor points $\eta_k$ between
+$X_{t_{k-1}}$ and $X_{t_k}$; they are within $m(f''\circ X;\|\Pi\|)$ of
+$\tfrac12 f''(X_{t_{k-1}})$, so replacing them changes the sum by at most
+$m(f''\circ X;\|\Pi\|)\,V^{(2)}(\Pi) \to 0$.
+
+\subsection*{Why the approximation must be uniform}
+One might try to continue as in measure theory, or as for the It\^o
+integral: approximate a general bounded measurable $g$ by step functions in
+some average sense. This fails. Take $g = \mathbf{1}_\Q$ (deterministic,
+bounded, adapted) and partitions with rational points only. Then
+$g_{t_{k-1}} = 1$ for every $k$, so
+\[
+  S_\Pi(\mathbf{1}_\Q) = V^{(2)}(\Pi) \to \qv{X}_t - \qv{X}_s ,
+  \qquad\text{but}\qquad
+  I(\mathbf{1}_\Q) = 0 ,
+\]
+because $\Q$ is countable and $\qv{X}$ is continuous (no atoms). The sums
+$S_\Pi(g)$ only \emph{sample} $g$ at the points $t_{k-1}$, exactly like
+Riemann sums, so they only see $g$ well when $g$ is continuous (or nearly
+so). The error bound $\delta_n V^{(2)}(\Pi)$ in Step~3 needs the
+\emph{supremum} of $|g - g^{(n)}|$, not an average.
+
+\subsection*{The idea in measure language}
+$\mu_\Pi = \sum_k (\Delta_k X)^2\,\delta_{t_{k-1}}$ is a random discrete
+measure on $[s,t]$ (the jumps of the staircases in
+Figure~\ref{fig:qv-staircase}).
+\begin{itemize}
+  \item Step~1: $\mu_\Pi$ of every interval converges to $\dd\qv{X}$ of that
+    interval (Theorem~\ref{thm:qv-limit}; the noise cancels inside the
+    interval).
+  \item Steps~2--3: hence $\int g \dd\mu_\Pi \to \int g \dd\qv{X}$ for every
+    continuous $g$, that is, $\mu_\Pi \to \dd\qv{X}$ weakly.
+\end{itemize}
+This is exactly how one proves in probability theory that convergence of
+distribution functions implies weak convergence. ``$(\dd X)^2 = \dd\qv{X}$
+inside integrals'' means: the two agree on intervals, therefore against all
+continuous integrands, but not against arbitrary ones and not point by
+point.
+
+% ===============================================================
+\section{Conditional expectation as an orthogonal projection}
+\label{wb:cond-exp-projection}
+
+\question{Does ``projection'' mean that $Y - \E[Y \mid \mathcal{G}]$ is
+orthogonal to $\mathcal{G}$?}
+
+\answer{Yes, with one precision: orthogonal not to the $\sigma$-field
+$\mathcal{G}$ itself (a collection of sets, not vectors) but to the
+subspace $L^2(\mathcal{G})$ of square-integrable $\mathcal{G}$-measurable
+random variables.}
+
+\[
+  L^2(\mathcal{G}) \triangleq \{Z' :\ Z' \text{ is } \mathcal{G}\text{-measurable},\ \E Z'^2 < \infty\}
+  \subseteq L^2(\F) ,
+  \qquad
+  \langle U, V \rangle = \E[UV] .
+\]
+
+\subsection*{The statement}
+Let $\E Y^2 < \infty$ and $Z = \E[Y \mid \mathcal{G}]$. Then
+$Z \in L^2(\mathcal{G})$ and
+\[
+  \E\bigl[(Y - Z)\,Z'\bigr] = 0
+  \qquad\text{for every } Z' \in L^2(\mathcal{G}) .
+\]
+So $Y = Z + (Y - Z)$ splits $Y$ into a part in $L^2(\mathcal{G})$ and a
+part orthogonal to it: dropping a perpendicular onto a plane
+(Figure~\ref{fig:projection}).
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=1.1, >=Stealth]
+    % the plane L^2(G)
+    \fill[titleblue!8] (-0.6,-0.9) -- (5.2,-0.9) -- (6.6,1.1) -- (0.8,1.1) -- cycle;
+    \draw[titleblue!50] (-0.6,-0.9) -- (5.2,-0.9) -- (6.6,1.1) -- (0.8,1.1) -- cycle;
+    \node[titleblue, font=\small] at (5.6,0.8) {$L^2(\mathcal{G})$};
+    % points
+    \coordinate (O) at (0.4,-0.4);
+    \coordinate (Z) at (3.2,0.2);
+    \coordinate (Y) at (3.2,3.0);
+    \coordinate (Zp) at (1.9,-0.7);
+    \fill (O) circle (1.3pt) node[below left, font=\small] {$0$};
+    % vectors
+    \draw[->, thick] (O) -- (Y) node[above, font=\small] {$Y$};
+    \draw[->, thick, titleblue] (O) -- (Z);
+    \node[titleblue, below right, font=\small] at (Z) {$Z = \E[Y\mid\mathcal{G}]$};
+    \draw[->, thick, accent] (Z) -- (Y);
+    \node[accent, right, font=\small] at ($(Z)!0.5!(Y)$) {$Y - Z$};
+    % right angle
+    \draw[accent] ($(Z)+(0,0.28)$) -- ($(Z)+(0.28,0.28)$) -- ($(Z)+(0.28,0)$);
+    % another candidate Z'
+    \fill[softgray] (Zp) circle (1.3pt);
+    \node[softgray, below, font=\small] at (Zp) {$Z'$};
+    \draw[softgray, dashed] (Zp) -- (Y);
+    \draw[softgray, dashed] (Zp) -- (Z);
+  \end{tikzpicture}
+  \caption{$Z$ is the foot of the perpendicular from $Y$ to the subspace
+    $L^2(\mathcal{G})$. For any other $Z'$ in the subspace, the triangle
+    $Y, Z, Z'$ has a right angle at $Z$, so
+    $\E(Y - Z')^2 = \E(Y - Z)^2 + \E(Z - Z')^2$.}
+  \label{fig:projection}
+\end{figure}
+
+\subsection*{Why this is the same as the definition}
+The definition asks $\E[Z\,\mathbf{1}_A] = \E[Y\,\mathbf{1}_A]$, i.e.\
+$\E[(Y - Z)\,\mathbf{1}_A] = 0$, for every $A \in \mathcal{G}$. That is
+orthogonality of $Y - Z$ to all indicators $\mathbf{1}_A$,
+$A \in \mathcal{G}$. By linearity it extends to simple
+$\mathcal{G}$-measurable functions, and these are dense in
+$L^2(\mathcal{G})$, so it extends to all of $L^2(\mathcal{G})$ by
+continuity of the inner product. Conversely, orthogonality to all of
+$L^2(\mathcal{G})$ contains orthogonality to the indicators. So for
+square-integrable $Y$:
+\[
+  \text{definition of } \E[Y \mid \mathcal{G}]
+  \iff
+  Y - Z \perp L^2(\mathcal{G}),\ Z \in L^2(\mathcal{G}).
+\]
+(Equivalently, this is rule (ii), ``taking out what is known'', followed by
+taking expectations: $\E[Z' Y] = \E\bigl[Z'\,\E[Y \mid \mathcal{G}]\bigr]$.)
+
+\subsection*{Consequences: Pythagoras}
+Since $Y - Z \perp Z$,
+\[
+  \E Y^2 = \E Z^2 + \E (Y - Z)^2 .
+\]
+\begin{itemize}
+  \item \emph{Contraction}, rule~(v) of Proposition~\ref{prop:cond-exp}:
+    $\E Z^2 \le \E Y^2$. Applied to $Y_n - Y$ (conditional expectation is
+    linear) it gives continuity in $L^2$.
+  \item \emph{Best guess}: for any $Z' \in L^2(\mathcal{G})$, since
+    $Z - Z' \in L^2(\mathcal{G})$ is orthogonal to $Y - Z$,
+    \[
+      \E (Y - Z')^2 = \E (Y - Z)^2 + \E (Z - Z')^2 \ge \E (Y - Z)^2 ,
+    \]
+    with equality only for $Z' = Z$ a.s. This is the ``minimizes
+    $\E(Y - Z')^2$'' statement in the text.
+\end{itemize}
+
+\subsection*{When $Y$ is only integrable}
+Then $Y \notin L^2$ in general and there is no Hilbert space, so
+``projection'' is no longer literal. But the defining identity
+$\E[(Y - Z)\,\mathbf{1}_A] = 0$, $A \in \mathcal{G}$, still says: $Y - Z$ is
+``orthogonal to every event in $\mathcal{G}$'', i.e.\ it has mean zero on
+each of them. The $L^2$ picture is the one to keep in mind; the general
+case is obtained from it by approximation.
+
+% ===============================================================
+\section{Measurable and adapted versus progressively measurable}
+\label{wb:meas-adapted-prog}
+
+\question{Under the usual conditions, is ``measurable and adapted'' the
+same as ``progressively measurable''?}
+
+\answer{Not as classes of processes, but up to modification, yes.}
+
+\subsection*{What is true}
+\begin{itemize}
+  \item Progressively measurable $\Rightarrow$ measurable and adapted,
+    always.
+  \item Measurable and adapted $\Rightarrow$ \emph{has} a progressively
+    measurable modification (K\&S, Proposition~1.1.12). This holds for
+    every filtration; the usual conditions are not needed here.
+\end{itemize}
+So the two classes coincide only after passing to a modification. What the
+usual conditions add is that modifications are harmless: since $\F_t$
+contains the null sets, anything that differs from an $\F_t$-measurable
+random variable only on a null set is again $\F_t$-measurable. That is why,
+in the text, ``measurable and adapted'' is already enough for integrals
+like $\int_0^t X_s^2 \dd s$: we compute the integral with the progressive
+modification $Y$, and $X$ gives the same value almost surely.
+
+\subsection*{A process that is measurable and adapted but not progressive,
+under the usual conditions}
+Let $\Omega = [0,1]$ with Lebesgue measure on the Lebesgue $\sigma$-field
+$\F$, and let $\F_t = \mathcal{G}$ for all $t$, where $\mathcal{G}$ consists
+of the null sets and their complements. This filtration is constant, hence
+right-continuous, and contains all null sets, so it satisfies the usual
+conditions. Define
+\[
+  X_t(\omega) = \mathbf{1}_{\{t = \omega\}} .
+\]
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=3.2, >=Stealth]
+    \fill[titleblue!8] (0,0) rectangle (0.65,1);
+    \draw[->] (0,0) -- (1.15,0) node[right, font=\small] {$s$};
+    \draw[->] (0,0) -- (0,1.15) node[above, font=\small] {$\omega$};
+    \draw[softgray] (1,0) -- (1,1) -- (0,1);
+    \node[below, font=\small] at (1,0) {$1$};
+    \node[left, font=\small] at (0,1) {$1$};
+    \draw[titleblue, dashed] (0.65,0) -- (0.65,1);
+    \node[below, font=\small, titleblue] at (0.65,0) {$t$};
+    \node[titleblue, font=\scriptsize] at (0.3,0.88) {$[0,t] \times \Omega$};
+    % the diagonal where X = 1
+    \draw[accent, very thick] (0,0) -- (1,1);
+    \node[accent, font=\small, above right] at (1,1) {$X = 1$};
+    % sections at two omegas
+    \foreach \w/\i in {0.25/1, 0.48/2} {
+      \draw[softgray, thin] (0,\w) -- (0.65,\w);
+      \fill[accent] (\w,\w) circle (0.6pt);
+      \node[left, font=\scriptsize] at (0,\w) {$\omega_\i$};
+    }
+    \node[font=\scriptsize, softgray, align=left, anchor=west] at (1.2,0.35)
+      {section at height $\omega_i$:\\ the single point $s = \omega_i$,\\
+       a different point for each $\omega$};
+  \end{tikzpicture}
+  \caption{$X$ is $1$ on the diagonal and $0$ elsewhere. For fixed $t$,
+    $\{X_t = 1\}$ is one point $\omega = t$ (a null set), so $X$ is adapted.
+    But a set in $\B([0,t]) \otimes \mathcal{G}$ has, for almost every
+    $\omega$, the same horizontal section; the diagonal does not.}
+  \label{fig:diagonal}
+\end{figure}
+
+\begin{itemize}
+  \item \emph{Measurable:} $\{(t,\omega);\ X_t(\omega) = 1\}$ is the
+    diagonal $\{t = \omega\}$, a closed set, so it lies in
+    $\B([0,\infty)) \otimes \F$.
+  \item \emph{Adapted:} $\{X_t = 1\} = \{t\}$ is a single point, a null
+    set, so it lies in $\mathcal{G} = \F_t$.
+  \item \emph{Not progressive:} call a set $E \subseteq [0,t] \times \Omega$
+    \emph{good} if there is a Borel $B \subseteq [0,t]$ with
+    $\{s;\ (s,\omega) \in E\} = B$ for almost every $\omega$. Rectangles
+    $B \times G$ with $G \in \mathcal{G}$ are good (the section is $B$ or
+    $\emptyset$ for a.e.\ $\omega$, since $G$ is null or conull), and good
+    sets form a $\sigma$-field (countably many ``a.e.'' statements can be
+    combined). So every set in $\B([0,t]) \otimes \mathcal{G}$ is good. But
+    the diagonal piece $\{(s,\omega);\ s \le t,\ s = \omega\}$ has section
+    $\{\omega\}$ for $\omega \le t$, and these sections are all different
+    (Figure~\ref{fig:diagonal}), so they cannot equal one fixed $B$ for
+    almost every $\omega$ (if $t > 0$). Hence $X$ is not progressively
+    measurable.
+\end{itemize}
+Its modification $Y \equiv 0$ is progressively measurable, as
+Proposition~1.1.12 promises: $X_t = Y_t$ except on the null set
+$\{\omega = t\}$. And indeed $\int_0^t X_s^2 \dd s = 0 = \int_0^t
+Y_s^2 \dd s$ for every $\omega$.
+
+\subsection*{Summary}
+Under the usual conditions, ``measurable and adapted'' and ``progressively
+measurable'' are the same \emph{up to modification}, and for everything we
+do with the integrand (time integrals, expectations, the $L^2$ norm of
+Section~\ref{sec:ito-choice}) a modification changes nothing. That is the
+precise meaning of ``no real restriction'' in the text.
+
+% ===============================================================
+\section{Is the augmented Brownian filtration (our definition)
+  right-continuous?}
+\label{wb:augmented-bm-rc}
+
+\question{K\&S prove right-continuity (Proposition~2.7.7) for their
+augmentation. Does it hold for ours, which adds all null events of $\F$?}
+
+\answer{Yes. Every event decided ``an instant after $t$'' already agrees,
+up to a null set, with an event decided at time $t$; adding more null sets
+can only help.}
+
+Write $\mathcal{F}^W_t = \sigma(W_s;\ s \le t)$,
+$\mathcal{N} = \{A \in \F;\ \Prob(A) = 0\}$ (our definition, all null
+\emph{events of $\F$}) and
+$\mathcal{G}_t = \sigma(\mathcal{F}^W_t \cup \mathcal{N})$. K\&S
+(Section~2.7) add instead only the null sets coming from
+$\mathcal{F}^W_\infty$ (and their subsets), which gives a filtration
+$\mathcal{F}^{\mathrm{KS}}_t$; Proposition~2.7.7 says that \emph{this} one
+is right-continuous. We transfer the result. Figure~\ref{fig:rc-chain} is
+the whole proof in one line.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=Stealth, node distance=0.5cm and 1.1cm,
+      box/.style={draw=titleblue!60, rounded corners=2pt, inner sep=5pt,
+        font=\small, align=center},
+      lab/.style={font=\scriptsize, softgray, align=center}]
+    \node[box] (A) {$A \in \mathcal{G}_{t+}$};
+    \node[box, right=of A] (B) {$B \in \mathcal{F}^W_{t+}$};
+    \node[box, right=of B] (KS) {$B \in \mathcal{F}^{\mathrm{KS}}_{t}$};
+    \node[box, right=of KS] (C) {$C \in \mathcal{F}^W_{t}$};
+    \node[box, right=of C] (A2) {$A \in \mathcal{G}_{t}$};
+    \draw[->] (A) -- node[above, lab] {Step 2} node[below, lab] {$A \approx B$} (B);
+    \draw[->] (B) -- node[above, lab] {K\&S} node[below, lab] {2.7.7} (KS);
+    \draw[->] (KS) -- node[above, lab] {Step 1} node[below, lab] {$B \approx C$} (C);
+    \draw[->] (C) -- node[above, lab] {Step 1} node[below, lab] {$A \approx C$} (A2);
+  \end{tikzpicture}
+  \caption{The chain of the proof. ``$A \approx B$'' means
+    $\Prob(A \,\triangle\, B) = 0$. The only real input is the K\&S arrow;
+    the others only move null sets around.}
+  \label{fig:rc-chain}
+\end{figure}
+
+\subsection*{Step 1: what the augmented $\sigma$-fields look like}
+\[
+  \mathcal{G}_t = \{A \in \F;\ \Prob(A \,\triangle\, C) = 0
+    \text{ for some } C \in \mathcal{F}^W_t\} .
+\]
+Indeed, the right-hand side is a $\sigma$-field (symmetric differences
+behave well under complements and countable unions), it contains
+$\mathcal{F}^W_t$ (take $C = A$) and $\mathcal{N}$ (take $C = \emptyset$),
+and it is contained in $\mathcal{G}_t$, since
+$A = C \,\triangle\, (A \,\triangle\, C)$. The same description holds for
+$\mathcal{F}^{\mathrm{KS}}_t$, with ``$A \,\triangle\, C$ is contained in a
+null set of $\mathcal{F}^W_\infty$''.
+
+\subsection*{Step 2: reduce to the natural filtration}
+Let $A \in \mathcal{G}_{t+} = \bigcap_n \mathcal{G}_{t+1/n}$. By Step~1
+there are $B_n \in \mathcal{F}^W_{t+1/n}$ with
+$\Prob(A \,\triangle\, B_n) = 0$. Put
+\[
+  B = \bigcap_{m \ge 1} \bigcup_{n \ge m} B_n .
+\]
+Dropping the first $M$ sets does not change $B$, and
+$\bigcup_{n \ge m} B_n \in \mathcal{F}^W_{t+1/m}$, so
+$B \in \mathcal{F}^W_{t+1/M}$ for every $M$, i.e.\
+$B \in \mathcal{F}^W_{t+}$. Moreover
+$A \,\triangle\, B \subseteq \bigcup_n (A \,\triangle\, B_n)$, so
+$\Prob(A \,\triangle\, B) = 0$.
+
+\subsection*{Step 3: use K\&S}
+$B \in \mathcal{F}^W_{t+} \subseteq \mathcal{F}^{\mathrm{KS}}_{t+}
+= \mathcal{F}^{\mathrm{KS}}_t$ by Proposition~2.7.7. By Step~1 for K\&S
+there is $C \in \mathcal{F}^W_t$ with $\Prob(B \,\triangle\, C) = 0$ (here
+$B \,\triangle\, C$ is itself an event of
+$\mathcal{F}^W_\infty \subseteq \F$). Then
+\[
+  \Prob(A \,\triangle\, C)
+  \le \Prob(A \,\triangle\, B) + \Prob(B \,\triangle\, C) = 0 ,
+\]
+and $A \in \F$, so $A \in \mathcal{G}_t$ by Step~1. Hence
+$\mathcal{G}_{t+} = \mathcal{G}_t$.
+
+\subsection*{What is really going on}
+The heart of the matter is the step
+$\mathcal{F}^W_{t+} \subseteq \mathcal{F}^{\mathrm{KS}}_t$: every event
+decided ``an instant after $t$'' already agrees, up to a null set, with an
+event decided at time $t$. This comes from the Markov property of $W$ (the
+future increments are fresh randomness, independent of the past); for
+$t = 0$ it is Blumenthal's $0$--$1$ law. Which null sets we add afterwards,
+those of $\mathcal{F}^W_\infty$ or all those of $\F$, makes no difference:
+more null sets can only help. So the citation in
+Section~\ref{sec:filtrations} is correct for our definition as well.
+

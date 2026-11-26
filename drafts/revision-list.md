@@ -43,7 +43,10 @@ $H_k$ kept (discrete strategy).
 
 Still to do elsewhere (not chapter 2):
 - Ch 1 (motivation) must introduce the notation: say that we want to build
-  $\int_0^t X_s \dd M_s$, integrand $X$, integrator $M$.
+  $\int_0^t X_s \dd M_s$, integrand $X$, integrator $M$. Ch 1 will talk about
+  SDEs and integrals, so ch 2 may use the word "integrator" (it does, before
+  Prop `prop:mart-props`: "…make square-integrable martingales good
+  integrators").
 - Ch 6: plan comments and line 80 use $F$ (and $dX$) → $X$, $dM$.
 - Ch 4 §good-integrators uses $H\,dY$ → decide ($X\,dY$?).
 
@@ -58,6 +61,10 @@ Problem: reads as if $W$ starts at $X_0$ ($W_0 = X_0$), which makes the
 example empty. Resolution (2026-11-25): rewritten — SDE driven by $W$ with
 $W_0 = 0$ (e.g. Langevin), solution $X$ starts at random $X_0$ independent of
 $W$; $\F_t = \sigma(X_0, W_s; s \le t)$, larger than $W$'s natural filtration.
+Note: "independent of $W$" was first dropped from the text, then restored
+(2026-11-25, flagged by the review): $W$ is a Brownian motion w.r.t. this
+$\{\F_t\}$ only if $X_0$ is independent of $W$, and §4.2, §5.4 rely on it.
+Text now: "…to start at a random point $X_0$, chosen independently of $W$."
 
 Status: done
 
@@ -94,6 +101,10 @@ Suggested: "… and is obtained by enlarging the filtration".
 Resolution (2026-11-25): rewritten — can fail even for BM; obtained by
 augmentation, K&S Prop 2.7.7 (checked, p. 90: augmented filtration of a
 strong Markov process is right-continuous).
+Follow-up (2026-11-25, flagged by the review): "and more generally for
+strong Markov processes" removed. The term is never defined and needs
+stopping times, which the notes avoid. Text now cites K&S 2.7.7 for Brownian
+motion only.
 
 Status: done
 
@@ -149,6 +160,33 @@ gives "known at each time", progressive combines them w.r.t. $\F_t$;
 intuition = single function of $(s,\omega)$, progressive ⇒ measurable +
 adapted, Fubini, K&S 1.1.12 caveat, link to §4.4. Status: done.
 
+Follow-up (2026-11-25, flagged by the review): the motivation said
+measurable + adapted does not give $\F_t$-measurability of
+$\int_0^t X_s^2\dd s$, while the remark after the definition called the gain
+"only technical", which looked like a contradiction. Fixed: the motivation
+now says "For a general filtration", and the remark proves that under the
+usual conditions measurable + adapted suffices (progressive modification
+via K&S 1.1.12, Fubini, null sets in $\F_t$).
+
+Reorder (2026-11-25, user request): §2.2 now runs filtration/adapted/SDE
+example → augmentation (second example of a larger filtration, anchor
+txt:augmentation, no heading) → progressive measurability (def:prog,
+prop:cont-prog) → usual conditions → standing assumptions. The usual
+conditions link to the augmentation twice (\hyperref): "the augmented
+natural filtration is right-continuous" and in the bullet for (ii).
+
+Progressive vs measurable+adapted (2026-11-25, user request): the paragraph
+after the usual conditions keeps the ds-argument (K&S 1.1.12, Fubini, null
+sets), then one sentence: progressive measurability is the stronger
+condition, needed later, so assumed from now on. (A version explaining the
+failure for d<M>_s with <M> not absolutely continuous was tried and removed:
+too far ahead for §2.2.) Forward sentence in the progressive paragraph now:
+"After the usual conditions are introduced we will compare it with
+``measurable and adapted''." The
+"measurable + adapted suffices" argument moved to a paragraph after the
+usual-conditions bullets; the progressive paragraph ends with "We will see
+below that under the usual conditions it is no real restriction."
+
 Earlier draft (superseded):
 
 Motivation (replaces lines 144-149):
@@ -173,7 +211,7 @@ Section~\ref{sec:ito-choice}, where $X$ is treated as an element of
 $L^2([0,t] \times \Omega)$.
 ```
 
-Status: open
+Status: done
 
 ## 9. Lines 183, 200: "Each $X^{(n)}$ is measurable" (proof of Prop 2.5) — [you]
 
@@ -240,7 +278,12 @@ Status: done
 Wanted: a better interpretation (now "guessing now" on both sides; does not
 say what is guessed or why it holds).
 
-Status: open
+Resolution (2026-11-25): rewritten — today/tomorrow reading ($\F_s
+\subseteq \F_t$, cannot predict direction of revision), projection picture,
+and a reading for new rule (v). Also changed the lead-in sentence before the
+proposition ("We introduce the basic properties …").
+
+Status: done
 
 ## 13. Lines 298-299: "A fair game can still be very wild" — [you]
 
@@ -253,7 +296,11 @@ Keep it, but:
 - do not suggest integrators *must* have finite variance: it is a restriction
   we choose, and these notes treat only that case.
 
-Status: open
+Resolution (2026-11-25): sentence deleted (premature here; the integrator
+role of $M$ goes into the ch 1 motivation, see item 2, and ch 4 already
+discusses general integrators).
+
+Status: done
 
 ## 14. Remark after Prop 2.10, lines 342-346: orthogonality vs. martingale differences — [review, important]
 
@@ -269,7 +316,19 @@ Suggested: "… but the stochastic integral uses only (ii), zero conditional
 mean given the past, which gives (iii) even after multiplying the increments by
 adapted stakes, and not independence."
 
-Status: open
+Resolution (2026-11-25): rewritten as suggested — integral uses (ii); gives
+orthogonality even with stakes known at the start of each interval;
+orthogonality alone not enough.
+
+Follow-up (2026-11-25, flagged by the review): "any bounded
+$\F_s$-measurable $H$" was too weak, since the weight that kills a cross term,
+$H_j\Delta X_j H_k$, is not bounded for general square-integrable $X$. Now:
+"any $\F_s$-measurable $H$ for which $H(X_t - X_s)$ is integrable, for instance
+when $X$ is square-integrable and $\E H^2 < \infty$", with the one-line proof
+via taking out what is known (rule (ii), which needs only $ZY$ integrable).
+Coin-toss example unaffected ($\xi$ bounded).
+
+Status: done
 
 ## 15. Coin-toss example and Prop 2.11, lines 351-391 — [review, minor]
 
@@ -281,7 +340,21 @@ Status: open
   for a discrete filtration. Suggested: "(discrete time; the standing
   assumptions concern continuous time)".
 
-Status: open
+Resolution (2026-11-25): $\F_0 = \{\emptyset,\Omega\}$ and "(here time is
+discrete)" added; proof now states integrability/adaptedness and derives
+$\E[M_n - M_m \mid \F_m] = 0$ from the one-step identity via the tower
+property.
+
+Re-indexing (2026-11-25, your proposal): stake $H_k$ is now
+$\F_k$-measurable and bet on toss $k+1$;
+$M_n = \sum_{k=0}^{n-1} H_k (S_{k+1} - S_k)$, $\E M_n^2 = \sum_{k<n} \E H_k^2$.
+Matches ch 4's left-endpoint sums $\sum X_{t_i}(W_{t_{i+1}} - W_{t_i})$ and
+simple processes ($\xi_n$ is $\F_{t_n}$-measurable). Updated: ch 2 example,
+proof, cheating example ($H_k = \xi_{k+1}$); ch 5 lines 194-196; ch 4 line 174.
+"Predictable" in the discrete sense is not needed elsewhere (K&S use
+progressive measurability).
+
+Status: done
 
 ## 16. Lines 395-400: "You cannot beat a fair game" — [you]
 
@@ -299,7 +372,13 @@ independent of the past). In continuous time the analogue is evaluating the
 integrand at the left endpoint: it is known before
 $W_{t_{k+1}}-W_{t_k}$ happens.
 
-Status: open
+Resolution (2026-11-25): rewritten in the new indexing — stake $H_k$ fixed at
+time $k$ before $\xi_{k+1}$ is revealed; cheating example $H_k = \xi_{k+1}$;
+stake ↔ integrand at left endpoint $t_k$, known before
+$W_{t_{k+1}} - W_{t_k}$. The independence vs. conditional-mean nuance is
+covered by the remark after Prop `prop:mart-props` (item 14).
+
+Status: done
 
 ---
 
@@ -307,3 +386,13 @@ Status: open
 
 - Forward references from §2 to §3 (Brownian motion, line 345) and §6
   (line 353), both still empty.
+
+## Later review points (2026-11-25)
+
+- Measurable processes, line 76: Borel sample paths now justified by
+  "sections of a product-measurable function are measurable"; Fubini moved to
+  the second claim (exchange of E and the time integral), where it belongs.
+  Status: done
+- Right-continuity bullet, line 261: "let $X$ be continuous and adapted" now
+  comes before the event; added "By continuity the supremum may be taken over
+  rational $s$ only, so this event belongs to $\F_{t+}$". Status: done

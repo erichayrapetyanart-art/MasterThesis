@@ -1,0 +1,67 @@
+% ===============================================================
+%  Shared preamble: packages, environments, notation.
+%  Used by main.tex (the notes) and scratch.tex (explanations).
+% ===============================================================
+% ---------------------------------------------------------------
+%  Packages
+% ---------------------------------------------------------------
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+
+% ---------------------------------------------------------------
+%  Colours for the title page
+% ---------------------------------------------------------------
+\definecolor{titleblue}{RGB}{25, 55, 110}
+\definecolor{softgray}{RGB}{110, 110, 110}
+\definecolor{citegreen}{RGB}{0, 110, 40}     % citation links [1], [2], ...
+\hypersetup{citecolor=citegreen}
+
+% ---------------------------------------------------------------
+%  Environments
+% ---------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{intuition}{Intuition}
+
+% Problem environment with a number you choose yourself:
+%   \begin{problem}{2.10} ... \end{problem}
+\theoremstyle{definition}
+\newcommand{\problemnumber}{}
+\newtheorem*{problemstar}{Problem \problemnumber}
+\newenvironment{problem}[1]
+  {\renewcommand{\problemnumber}{#1}\begin{problemstar}}
+  {\end{problemstar}}
+
+\newenvironment{solution}
+  {\begin{proof}[Solution]}
+  {\end{proof}}
+
+% ---------------------------------------------------------------
+%  Notation (Karatzas & Shreve conventions)
+% ---------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Prob}{\mathbb{P}}              % probability measure
+\newcommand{\E}{\mathbb{E}}                 % expectation
+\newcommand{\FX}[1]{\mathcal{F}^{X}_{#1}}   % natural filtration of X
+\newcommand{\qv}[1]{\langle #1 \rangle}     % quadratic variation <M>
+\newcommand{\dd}{\,\mathrm{d}}              % differential d
