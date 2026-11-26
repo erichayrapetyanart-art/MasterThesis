@@ -187,6 +187,13 @@ too far ahead for §2.2.) Forward sentence in the progressive paragraph now:
 usual-conditions bullets; the progressive paragraph ends with "We will see
 below that under the usual conditions it is no real restriction."
 
+Note (2026-11-26, Checker review): the two sentences above ("the paragraph
+after the usual conditions keeps the ds-argument", "We will see below that
+under the usual conditions it is no real restriction") describe text that no
+longer exists. The text now has "For a general filtration" at line 150 and
+the K&S 1.1.12 paragraph before the usual conditions, with no paragraph after
+them. The user chose to leave it like this.
+
 Earlier draft (superseded):
 
 Motivation (replaces lines 144-149):
@@ -396,3 +403,161 @@ Status: done
 - Right-continuity bullet, line 261: "let $X$ be continuous and adapted" now
   comes before the event; added "By continuity the supremum may be taken over
   rational $s$ only, so this event belongs to $\F_{t+}$". Status: done
+
+## Checker review (2026-11-26)
+
+Line numbers as of 2026-11-26, before the edits below.
+
+## 17. Lines 140-145: why augmentation — [review]
+
+> We need this because some processes, the stochastic integral among them
+> (Proposition~\ref{prop:m2-complete}), are obtained as almost sure limits of
+> adapted processes. … once the null sets are in $\F_t$, the limit is still
+> adapted.
+
+Resolution (2026-11-26): rewritten — such processes are first determined only
+up to a null set and then replaced by a continuous (or RCLL) modification
+(K&S Thm 1.3.13, Prop `prop:m2-complete`); the modification may differ on a
+null set not known at time $t$; with all null sets in $\F_t$ it is again
+adapted.
+
+Status: done
+
+## 18. Line 150: "For a general filtration" left dangling — [review]
+
+> For a general filtration, however, the two conditions taken separately do
+> not guarantee …
+
+The contrast with the usual conditions is no longer made after them (see the
+note under item 8).
+
+Resolution (2026-11-26): user decided no change.
+
+Status: closed
+
+## 19. Summary, last bullet (lines 563-566): "orthogonality gives the isometry" — [review]
+
+> left endpoints keep the mean zero, and orthogonality gives the isometry.
+
+Same issue as item 14: the isometry uses zero conditional mean, not bare
+orthogonality.
+
+Resolution (2026-11-26, revised in round 2, see item 25): now "… left
+endpoints keep the mean zero, and since each increment has zero conditional
+mean given the past, it stays mean-zero when multiplied by anything known at
+the start of its interval; so the stake-weighted increments are orthogonal,
+which gives the isometry."
+
+Status: done
+
+## 20. Lines 374-375: reading of rule (v) — [review]
+
+> (v) Averaging does not increase the size of a random variable.
+
+Resolution (2026-11-26): "size" → "norm", matching "a projection does not
+increase the norm" (line 362).
+
+Status: done
+
+## 21. Condition (ii) bullet (lines 283-290): "In particular" — [review]
+
+Resolution (2026-11-26): user keeps the current text ($\mathcal{N} \subseteq
+\F_0$ is the reason for the augmentation).
+
+Status: closed
+
+## 22. Lines 402-404: RCLL convention — [review]
+
+> so this version is essentially unique, and from now on we always consider it.
+
+Resolution (2026-11-26): now "so this version is essentially unique. From now
+on every martingale is taken in this version; this completes our standing
+assumptions."
+
+Status: done
+
+## 23. Coin-toss setup (lines 476-483): repetition — [review]
+
+> The stake must be chosen \emph{before} the toss, using only what is known at
+> time $k$, … Here $\F_k$ is what we know at time $k$ … becomes known only at
+> time $k+1$.
+
+Resolution (2026-11-26): condensed to "The stake is chosen before the toss,
+from the outcomes of the first $k$ tosses, so $H_k$ is $\F_k$-measurable;
+assume also that it is bounded. The next toss $\xi_{k+1}$ is independent of
+$\F_k$, and the result of the bet, $H_k\,\xi_{k+1}$, becomes known only at
+time $k+1$."
+
+Status: done
+
+## 24. Line 122: right-continuity of $\sigma(X_0, W_s;\ s \le t)$ — [review]
+
+> \F_t = \sigma(X_0,\ W_s;\ 0 \le s \le t).
+
+This filtration need not satisfy the usual conditions; its augmentation is
+right-continuous (cf. K&S §5.2).
+
+Resolution: open. Check the K&S §5.2 reference before citing.
+
+Status: open
+
+## 25. Summary, last bullet (lines 567-573): logic of the round-1 wording — [review]
+
+> left endpoints keep the mean zero, and because the increments have zero
+> conditional mean they are conditionally uncorrelated given the past, so the
+> stake-weighted increments are orthogonal, which gives the isometry.
+
+"Conditionally uncorrelated" is not the step that is used; what matters is
+that zero conditional mean survives multiplication by a stake known at the
+start of the interval.
+
+Resolution (2026-11-26): now "… left endpoints keep the mean zero, and since
+each increment has zero conditional mean given the past, it stays mean-zero
+when multiplied by anything known at the start of its interval; so the
+stake-weighted increments are orthogonal, which gives the isometry."
+
+Status: done
+
+## 26. Line 376: rule (v) "norm" — [review]
+
+> (v) Averaging does not increase the norm of a random variable.
+
+Resolution (2026-11-26): "norm" → "$L^2$ norm".
+
+Status: done
+
+## 27. Lines 406-408: link to the standing assumptions — [review]
+
+> … this completes our standing assumptions.
+
+Resolution (2026-11-26): anchor `txt:standing` (\phantomsection) before
+\paragraph{Standing assumptions.} (line 294); text now "this completes the
+\hyperref[txt:standing]{standing assumptions} of
+Section~\ref{sec:filtrations}."
+
+Status: done
+
+## 28. Proof of `prop:mart-transform` (lines 515-520): overfull hbox — [review]
+
+> expand $M_n^2 = \sum_k H_k^2\xi_{k+1}^2 + 2\sum_{j<k} H_j\xi_{j+1}
+> H_k\xi_{k+1}$.
+
+Resolution (2026-11-26): the expansion is now a display with explicit ranges
+$\sum_{k=0}^{n-1}$ and $\sum_{0 \le j < k \le n-1}$.
+
+Status: done
+
+## 29. Section titles with math: hyperref "Token not allowed in a PDF string" — [review, technical]
+
+Resolution (2026-11-26): math in six subsection titles wrapped in
+\texorpdfstring{$…$}{plain text} (04 §4.4, 05 §5.4 and §5.6, 06 §6.4, 07 §7.1,
+A §A.1); `_`/`^` in bookmark text written as \textunderscore /
+\textasciicircum. Printed titles unchanged; no such warnings left in main.log.
+
+Status: done
+
+## 30. Condition (i) bullet: mention Thm 1.3.13 as the main use of right-continuity — [review]
+
+Resolution (2026-11-26): user chose no change.
+
+Status: closed

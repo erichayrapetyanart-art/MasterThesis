@@ -138,11 +138,12 @@ $\sigma$-field differs from an event of $\FX{t}$ only by a null set, and
 so has the same probability. What changes is what counts as known at
 time $t$: if $Y = Z$ almost surely and $Z$ is measurable with respect to
 the augmented $\sigma$-field, then so is $Y$. We need this
-because some processes, the stochastic integral among them
-(Proposition~\ref{prop:m2-complete}), are obtained as almost sure limits
-of adapted processes. The exceptional null set depends on whole paths,
-so it is not known at time $t$; once the null sets are in $\F_t$, the
-limit is still adapted.
+because some processes, the stochastic integral among them, are first
+determined only up to a null set and then replaced by a continuous (or
+RCLL) modification (\cite[Theorem~1.3.13]{KS},
+Proposition~\ref{prop:m2-complete}). The modification may differ from
+the original on a null set that is not known at time $t$; once all null
+sets are in $\F_t$, the modification is again adapted.
 
 \paragraph{Progressive measurability.}
 Measurability (Definition~\ref{def:measurable}) makes a quantity such as
@@ -290,6 +291,7 @@ A filtration $\{\F_t\}$ satisfies the \emph{usual conditions} if
         too.
 \end{itemize}
 
+\phantomsection\label{txt:standing}%
 \paragraph{Standing assumptions.}
 From now on we fix a filtration $\{\F_t\}$ that satisfies the usual
 conditions. Unless stated
@@ -371,7 +373,7 @@ is today's guess. Geometrically, projecting first onto the larger space
 of $\mathcal{H}$-measurable variables and then onto the smaller space
 of $\mathcal{G}$-measurable ones is the same as projecting onto the
 smaller one directly. (iv) Information unrelated to $Y$ does not change
-the guess. (v) Averaging does not increase the size of a random
+the guess. (v) Averaging does not increase the $L^2$ norm of a random
 variable.
 
 % ---------------------------------------------------------------
@@ -401,7 +403,9 @@ Under the usual conditions every martingale has a modification that is
 RCLL, and this modification is again a martingale
 \cite[Theorem~1.3.13]{KS}. By the remark in Section~\ref{sec:paths},
 two RCLL modifications are indistinguishable, so this version is
-essentially unique, and from now on we always consider it.
+essentially unique. From now on every martingale is taken in this
+version; this completes the \hyperref[txt:standing]{standing
+assumptions} of Section~\ref{sec:filtrations}.
 
 \begin{definition}[{\cite[Definition~1.5.1]{KS}}]
 \label{def:sq-int}
@@ -473,14 +477,11 @@ $S_0 = 0$, $S_n = \xi_1 + \dots + \xi_n$ be the random walk they
 generate, and let $\F_0 = \{\emptyset, \Omega\}$,
 $\F_n = \sigma(\xi_1, \ldots, \xi_n)$ (here time is discrete). Suppose we
 choose at time $k$ a stake $H_k$ on the next toss, winning $H_k$ if
-$\xi_{k+1} = 1$ and losing it if $\xi_{k+1} = -1$. The stake must be
-chosen \emph{before} the toss, using only what is known at time $k$, so
-$H_k$ is $\F_k$-measurable; assume also that it is bounded. Here $\F_k$
-is what we know at time $k$, namely the outcomes of the first $k$
-tosses. The stake $H_k$ is determined by this information, while the
-outcome $\xi_{k+1}$ of the next toss is not: it is independent of
-$\F_k$. The result of the bet, $H_k\,\xi_{k+1}$, becomes known only at
-time $k+1$. Our total winnings after $n$ tosses are
+$\xi_{k+1} = 1$ and losing it if $\xi_{k+1} = -1$. The stake is chosen
+before the toss, from the outcomes of the first $k$ tosses, so $H_k$ is
+$\F_k$-measurable; assume also that it is bounded. The next toss
+$\xi_{k+1}$ is independent of $\F_k$, and the result of the bet,
+$H_k\,\xi_{k+1}$, becomes known only at time $k+1$. Our total winnings after $n$ tosses are
 \[
   M_n = \sum_{k=0}^{n-1} H_k\,(S_{k+1} - S_k)
       = \sum_{k=0}^{n-1} H_k\,\xi_{k+1} ,
@@ -512,8 +513,11 @@ $\F_n$-measurable. For $m < n$, the tower property gives
   = 0 ,
 \]
 so $M$ is a martingale. For the second moment, expand
-$M_n^2 = \sum_k H_k^2\xi_{k+1}^2
-+ 2\sum_{j<k} H_j\xi_{j+1} H_k\xi_{k+1}$. The diagonal terms give
+\[
+  M_n^2 = \sum_{k=0}^{n-1} H_k^2\,\xi_{k+1}^2
+        + 2\sum_{0 \le j < k \le n-1} H_j\xi_{j+1}\, H_k\xi_{k+1} .
+\]
+The diagonal terms give
 $\E H_k^2$, because $\xi_{k+1}^2 = 1$. In a cross term with $j < k$,
 everything except $\xi_{k+1}$ is $\F_k$-measurable, so
 \[
@@ -563,5 +567,8 @@ Both statements have a meaning that carries over to continuous time.
   \item Betting on fair coin tosses with stakes fixed in advance gives
         again a martingale, with $\E M_n^2 = \sum_k \E H_k^2$. This is
         the It\^o integral in miniature: left endpoints keep the mean
-        zero, and orthogonality gives the isometry.
+        zero, and since each increment has zero conditional mean
+        given the past, it stays mean-zero when multiplied by anything
+        known at the start of its interval; so the stake-weighted
+        increments are orthogonal, which gives the isometry.
 \end{itemize}
