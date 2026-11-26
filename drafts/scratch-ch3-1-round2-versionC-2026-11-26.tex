@@ -1,0 +1,405 @@
+% Section 3.1 round 2 + Version C (applied), removed from scratch.tex on 2026-11-26 when round 3 replaced it (kept here, not compiled).
+% ===============================================================
+\section{Section 3.1, round 2 (Checker review, 2026-11-26)}
+\label{wb:planned-ch3-1-round2}
+
+Section~3.1 is now in the notes. These are the Planner's drafts after the
+Checker's review, for you to choose from; nothing has been changed yet.
+For each item: the \textbf{current} text of
+\texttt{chapters/03-brownian-motion.tex}, then the proposed versions as
+they would appear in the notes. Inserted words are \new{in blue}.
+Citations print as [K\&S, \dots] here; in the notes they are numbered.
+The table in Section~\ref{wb:ch3-1-round2-choices} lists the choices.
+
+% ---------------------------------------------------------------
+\subsection{Item 1 (important): figure caption versus figure}
+
+The panels show a fine walk ($h_0 = 10^{-4}$) read off at the times $kh$.
+So the steps of the coarse paths have mean $0$ and variance $h$, but they
+are \emph{not} $\pm\sqrt{h}$ (visible in the panel $h = 1/10$, top
+figure below). No $\pm\sqrt{h}$ walk can be a subsample of a finer one.
+
+\begin{draft}{Current (caption of Figure 3.1)}
+One coin-toss random walk with steps $\pm\sqrt{h}$ every $h$ units of
+time, for $h = 1/10$, $1/100$, $1/1000$. The three paths are the same path
+sampled on coarser grids.
+\end{draft}
+
+\begin{draft}{Version A (fix the words, keep the figure)}
+One fine coin-toss walk ($h_0 = 10^{-4}$) observed every $h$ units of
+time, for $h = 1/10$, $1/100$, $1/1000$. Each step of the coarse paths
+has mean $0$ and variance $h$; as $h$ decreases the picture approaches a
+Brownian path.
+\end{draft}
+\why{the caption describes what is actually drawn; text before the figure
+unchanged.}
+
+\begin{draft}{Version B (change the figure, keep the coupling exact)}
+\emph{Text before the figure:}
+Figure~3.1 shows one random walk \new{with Gaussian steps (see the remark
+below)} at three step sizes. \ldots
+
+\medskip
+\emph{Caption:} One Gaussian random walk, steps $\sqrt{h}\,Z_k$ with
+$Z_k \sim N(0,1)$, for $h = 1/10$, $1/100$, $1/1000$. The three paths are
+the same path sampled on coarser grids: a sum of Gaussian steps is again a
+Gaussian step.
+\end{draft}
+\why{with Gaussian fine steps, every coarsening is exactly the Gaussian
+walk of the remark, so ``the same path sampled on coarser grids'' is
+literally true. The script \texttt{figures/make-rw-to-bm.py} would draw
+Gaussian fine steps instead of coin tosses.}
+
+\begin{figure}[ht]
+  \centering
+  \small(the old figure \texttt{figures/rw-to-bm.pdf} was removed: no
+  figure in 3.1)
+
+  \bigskip
+  \pgfmathsetseed{31}\makebmtable{1000}\tabGauss
+  \foreach \n/\h in {100/10, 10/100, 1/1000} {%
+    \begin{tikzpicture}
+      \begin{axis}[width=0.345\linewidth, height=4.2cm, xmin=0, xmax=1,
+          ymin=-1.6, ymax=1.6, axis lines=left,
+          title={\small $h = 1/\h$}, tick label style={font=\scriptsize},
+          xtick={0,0.5,1}, ytick={-1,0,1}]
+        \addplot[titleblue, const plot, each nth point=\n]
+          table[x=t, y=W] {\tabGauss};
+      \end{axis}
+    \end{tikzpicture}%
+  }
+
+  \small\textbf{Preview of Version~B} (pgfplots, here with a fine walk of
+  $1000$ Gaussian steps $\sqrt{1/1000}\,Z_k$; the real figure would use
+  $h_0 = 10^{-4}$).
+  \caption{Item~1: the current figure and a preview of Version~B. In B
+    each coarse step is exactly $N(0,h)$; in the current figure it is a
+    sum of fine $\pm\sqrt{h_0}$ steps, so it is not $\pm\sqrt{h}$.}
+  \label{fig:ch3-item1}
+\end{figure}
+
+% ---------------------------------------------------------------
+\subsection{Item 2 (important): interpolation versus Donsker}
+
+The fixed-time statements (independent increments from disjoint blocks of
+tosses) hold for the step version; Donsker's theorem (K\&S
+Theorem~2.4.20) is for the linearly interpolated version, in
+$C[0,\infty)$.
+
+\begin{draft}{Current (end of the first paragraph)}
+Between the grid times $kh$ the path is constant; one may also
+interpolate linearly, which makes it continuous and changes nothing
+below.
+\end{draft}
+
+\begin{draft}{Version A}
+Between the grid times $kh$ the path is constant; one may also
+interpolate linearly, which makes it continuous, and the two versions
+agree at the grid times. The statements at fixed times below concern the
+step version, the statement about whole paths the continuous one, as in
+\cite[Section~2.4]{KS}.
+\end{draft}
+\why{says which version each statement is about.}
+
+\begin{draft}{Version B (shorter)}
+Between the grid times $kh$ the path is constant; one may also
+interpolate linearly, which makes it continuous; the two versions agree
+at the grid times and we do not distinguish them.
+\end{draft}
+\why{removes ``changes nothing below''; accepts a small imprecision in the
+independence sentence.}
+
+% ---------------------------------------------------------------
+\subsection{Item 3 (important): the Langevin $\sqrt{h}$}
+
+Equation~\eqref{eq:langevin-sde} is the continuous SDE; no discretization
+is written anywhere yet, and $\xi_k$ there would be Gaussian, not coin
+tosses.
+
+\begin{draft}{Current (end of ``Why $\sqrt{h}$?'')}
+\ldots{} This is the same $\sqrt{h}$ as in the noise term
+$\sqrt{2h}\,\xi_k$ of the discretized Langevin
+equation~\eqref{eq:langevin-sde}, to which we return in
+Section~\ref{sec:langevin}.
+\end{draft}
+
+\begin{draft}{Version A}
+\ldots{} This is the same $\sqrt{h}$ that appears when the Langevin
+equation~\eqref{eq:langevin-sde} is discretized with time step $h$: the
+noise $\sqrt{2}\dd W_t$ contributes $\sqrt{2}\,(W_{t+h} - W_t)$, an
+increment of size $\sqrt{2h}$ (Section~\ref{sec:langevin}).
+\end{draft}
+\why{refers to what equation~\eqref{eq:langevin-sde} actually contains,
+without an unwritten discretization or a clash with the coin tosses
+$\xi_k$.}
+
+% ---------------------------------------------------------------
+\subsection{Item 4 (minor): the remark}
+
+Three fixes: identically distributed steps; $\xi \to Z$, since $\xi_k$ are
+the coin tosses; independence of the Brownian increments over the grid.
+
+\begin{draft}{Current}
+\begin{remark}
+Nothing depends on the steps being $\pm\sqrt{h}$. Any independent steps
+with mean $0$ and variance $h$ give the same limit; this is the content of
+Donsker's theorem. If the steps are Gaussian, $\sqrt{h}\,\xi_k$ with
+$\xi_k \sim N(0,1)$, then $S^{h}$ at the grid times has exactly the
+distribution of $W$ at the grid times, because
+$W_{(k+1)h} - W_{kh} \sim N(0, h)$. This is the form of the random walk
+used in the Euler--Maruyama scheme of Section~\ref{sec:langevin}.
+\end{remark}
+\end{draft}
+
+\begin{draft}{Version A}
+\begin{remark}
+Nothing depends on the steps being $\pm\sqrt{h}$. Any independent,
+\new{identically distributed} steps with mean $0$ and variance $h$ give
+the same limit; this is the content of Donsker's theorem. If the steps
+are Gaussian, $\sqrt{h}\,\new{Z_k}$ with $\new{Z_k} \sim N(0,1)$
+\new{independent}, then $S^{h}$ at the grid times has exactly the
+distribution of $W$ at the grid times, because \new{the increments of $W$
+over the grid are independent and $N(0,h)$}. This is the form of the
+random walk used in the Euler--Maruyama scheme of
+Section~\ref{sec:langevin}.
+\end{remark}
+\end{draft}
+\why{Donsker needs i.i.d.\ steps; $Z_k$ avoids reusing the coin-toss
+letter; equality in distribution needs the increments to be independent,
+not only $N(0,h)$.}
+
+% ---------------------------------------------------------------
+\subsection{Item 5 (minor, optional): why steps $\pm 1$ blow up}
+
+The number of steps is not the reason: steps of $\pm 1$ can cancel.
+
+\begin{draft}{Current (first paragraph)}
+\ldots{} If the steps kept their size $\pm 1$, the walk would run off to
+infinity as $h \to 0$, since after time $t$ it would have taken $t/h$
+steps. \ldots
+\end{draft}
+
+\begin{draft}{Version A}
+\ldots{} If the steps kept their size $\pm 1$, the walk would blow up as
+$h \to 0$: after $t/h$ steps its typical distance from $0$ is of order
+$\sqrt{t/h}$. \ldots
+\end{draft}
+\why{gives the actual reason (typical distance $\sqrt{\text{number of
+steps}}$).}
+
+\begin{draft}{Version B}
+No change (the next paragraph, ``Why $\sqrt{h}$?'', makes it precise).
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Item 6 (minor): what survives the limit}
+
+Continuity was not found from the walk, and K\&S Definition~2.1.1 asks for
+independence from $\F_s$, which is stronger than independent increments
+(equal for the natural filtration, K\&S Problem~2.1.4).
+
+\begin{draft}{Current (end of ``The limit'')}
+\ldots{} The properties that survive the passage to the limit are exactly
+those we found: $W_0 = 0$, continuous paths, independent increments, and
+$W_t - W_s \sim N(0, t - s)$. They form the definition in the next
+section.
+\end{draft}
+
+\begin{draft}{Version A}
+\ldots{} The properties that survive the passage to the limit are those
+we found, $W_0 = 0$, independent increments and
+$W_t - W_s \sim N(0, t - s)$, together with the continuity of the paths.
+With independence of the increments strengthened to independence from the
+past $\F_s$, they form the definition in the next section.
+\end{draft}
+\why{separates what the walk showed from what the limit adds, and
+announces the stronger independence of the definition.}
+
+% ---------------------------------------------------------------
+\subsection{Item 7 (plan comment only)}
+
+In the plan for Section~3.2: K\&S Problem~2.1.4 says that independent
+increments give independence from $\F^W_s$ (a Brownian motion is one with
+respect to its own filtration), not that the filtration may be larger.
+Version~A: move the citation to that point, and support ``may be larger''
+by the example of Section~\ref{sec:filtrations} and K\&S's remark after
+Definition~2.1.1.
+
+% ---------------------------------------------------------------
+\subsection{Version C: physical introduction and reformulated 3.1}
+\label{wb:ch3-version-c}
+
+Your request: a reformulated start of Section~3. Version~C opens with the
+physical picture (Brown, Einstein), names three features (a)--(c), and
+then builds the random walk to have them, choosing the jump size from
+feature (c). Typeset as it would appear in the notes.
+
+\begin{draft}{Version C}
+{\Large\bfseries 3\quad Brownian motion}
+
+\smallskip
+Brownian motion is named after the botanist Robert Brown, who in 1827
+watched pollen grains suspended in water and saw them jitter
+ceaselessly under the microscope. The explanation, given by Einstein
+in 1905, is that a grain is bombarded by water molecules: in every
+short interval of time it receives a huge number of tiny, independent
+pushes from all directions. The mathematical model keeps three
+features of this picture.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Fresh noise.} At every moment the motion is pure noise:
+        where the particle goes next depends on where it is, but not
+        on how it got there. The displacement from moment $t$ on is
+        independent of the path up to moment $t$.
+  \item \emph{No preferred direction.} The displacement over any time
+        interval has mean zero.
+  \item \emph{Spread set by elapsed time.} The size of the displacement
+        over a time interval depends only on the length $\Delta t$ of
+        the interval, not on when it starts.
+\end{enumerate}
+
+\medskip
+{\large\bfseries 3.1\quad From a random walk to Brownian motion}
+
+\smallskip
+Let us try to build a one-dimensional motion with features (a)--(c)
+by discretizing time. Fix a small time step $h > 0$ and let the
+particle move only at the times $h, 2h, 3h, \ldots$: at each of them
+it jumps a fixed distance $\delta$ to the right or to the left. The
+direction must be fresh noise with no preferred side, so we decide it
+by a fair coin: the jump at time $kh$ is $\delta\,\xi_k$, where
+$\xi_1, \xi_2, \ldots$ are independent fair coin tosses,
+$\Prob[\xi_k = 1] = \Prob[\xi_k = -1]
+= \tfrac12$. Starting from $0$, the position at time $t$ is
+\[
+  S^{h}_t \triangleq \delta\,(\xi_1 + \dots + \xi_{\lfloor t/h \rfloor})
+  = \delta\, S_{\lfloor t/h \rfloor},
+  \qquad 0 \le t < \infty ,
+\]
+with $S_n = \xi_1 + \dots + \xi_n$ the random walk generated by the
+tosses. Between
+jumps the particle stays where it is; one may also interpolate
+linearly, which makes the path continuous, and the two versions agree
+at the grid times.
+
+Features (a) and (b) hold for every $h$: the displacement over
+$(s, t]$ is built from the tosses made in that interval only, so it
+is independent of the path up to time $s$, and it has mean zero.
+
+\paragraph{The jump size $\delta = c\sqrt{h}$.}
+Feature (c) decides the size of the jumps. Fix $0 \le s < t$ with
+$s/t$ rational; then we can let $h \to 0$ in such a way that $s$ and $t$
+lie on the grid of size $h$ (if $s/t = p/q$, take $h = t/(qn)$ with
+$n \to \infty$). Over $(s, t]$ the particle then makes exactly
+$(t - s)/h$ jumps, independent, each with mean $0$ and variance
+$\delta^2$, so the displacement has variance $\delta^2 (t - s)/h$. By
+(c) the size of the displacement over $(s, t]$ should depend on the
+elapsed time $t - s$ only; in particular it should not depend on how
+finely we have discretized time, that is, on $h$. So $\delta^2/h$
+should converge as $h \to 0$, say to a limit $c^2 > 0$, that is,
+$\delta \approx c\sqrt{h}$. Let us build the discrete model with
+$\delta = c\sqrt{h}$; the variance of the displacement over $(s, t]$ is
+then exactly $c^2 (t - s)$. Space must scale like the square root of
+time. Figure~3.1 shows the discretized motion with $\delta = \sqrt{h}$
+for three values of $h$. [Figure: F1 or none, see below.]
+
+\paragraph{The limit.}
+With $\delta = c\sqrt{h}$ the displacement $S^{h}_t - S^{h}_s$ is a sum
+of $(t - s)/h$ independent identically distributed terms with mean $0$
+and variance $c^2 h$, so the central limit theorem gives
+\[
+  S^{h}_t - S^{h}_s \;\xrightarrow[h \to 0]{\text{in distribution}}\;
+  N\bigl(0, c^2 (t - s)\bigr) :
+\]
+the displacement is Gaussian. The normal law was not among the features
+(a)--(c) we asked for: it appears by itself, because the displacement is
+a sum of many small independent jumps, exactly as the physical
+displacement is a sum of many small independent pushes. The constant $c$
+only sets the unit of length, so from now on we take $c = 1$; a motion
+with another $c$ is $c$ times this one. So, as $h \to 0$, the discrete
+model has features (a) and (b) and, in the limit, a Gaussian
+displacement with variance $t - s$ over every interval $(s, t]$. These
+properties, with the continuity of the path, are what we take as the
+definition of Brownian motion in the next section.
+\end{draft}
+\why{a physical opening that motivates the definition, and the jump size
+derived from feature (c) instead of postulated. Version~C contains
+round-2 item 2 in a shorter form (the two versions agree at the grid
+times, without saying which statement uses which); the sentences of
+items 3 (the Langevin $\sqrt{h}$), 5 (steps $\pm 1$ blow up) and 6 (what
+survives the limit) do not occur in C, and the closing remark (item 4:
+general i.i.d.\ jumps, Donsker, Gaussian jumps, Euler--Maruyama) is
+dropped from 3.1. 3.1 ends with ``The limit''; the figure is
+referred to at the end of ``The jump size'', once $\delta = \sqrt{h}$ is
+known. Round-2 item 7 remains a separate choice, and item 1 becomes the
+figure choice below: F1 or no figure (the coupled Gaussian figure F2 is
+dropped, since the remark that justified Gaussian jumps is gone). The intro now ends with the list (a)--(c); the facts of the
+deleted overview paragraph (paths nowhere smooth, Section~3.4; Wiener
+1923, ``Wiener process'', the letter $W$) move to after the definition in
+Section~3.2.}
+
+\paragraph{Figure choice for Version C.}
+\begin{itemize}
+  \item \textbf{F1}: three \emph{independent} coin-toss walks with jumps
+    exactly $\pm\sqrt{h}$ at $h = 1/10$, $1/100$, $1/1000$. Matches the
+    text of Version~C literally; the panels are three different samples.
+    Caption: ``The discretized motion for $h = 1/10$, $1/100$, $1/1000$:
+    jumps of $\pm\sqrt{h}$ every $h$ units of time, decided by fair coin
+    tosses (three independent samples).'' Preview in
+    Figure~\ref{fig:ch3-f1}.
+  \item \textbf{No figure}: the sentence ``Figure~3.1 shows \dots'' at
+    the end of ``The jump size'' is dropped.
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \pgfmathsetseed{41}\makerwtable{10}\tabFa
+  \pgfmathsetseed{42}\makerwtable{100}\tabFb
+  \pgfmathsetseed{43}\makerwtable{1000}\tabFc
+  \pgfplotsset{fone/.style={width=0.345\linewidth, height=4.2cm,
+      xmin=0, xmax=1, ymin=-2.2, ymax=2.2, axis lines=left,
+      tick label style={font=\scriptsize}, xtick={0,0.5,1},
+      ytick={-2,-1,0,1,2}}}%
+  \begin{tikzpicture}
+    \begin{axis}[fone, title={\small $h = 1/10$}]
+      \addplot[titleblue, const plot] table[x=t, y=S] {\tabFa};
+    \end{axis}
+  \end{tikzpicture}%
+  \begin{tikzpicture}
+    \begin{axis}[fone, title={\small $h = 1/100$}]
+      \addplot[titleblue, const plot] table[x=t, y=S] {\tabFb};
+    \end{axis}
+  \end{tikzpicture}%
+  \begin{tikzpicture}
+    \begin{axis}[fone, title={\small $h = 1/1000$}]
+      \addplot[titleblue, const plot] table[x=t, y=S] {\tabFc};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Preview of F1 (pgfplots; in the notes it would be a matplotlib
+    PDF): three independent coin-toss walks with jumps exactly
+    $\pm\sqrt{h}$.}
+  \label{fig:ch3-f1}
+\end{figure}
+
+% ---------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Your choices}
+\label{wb:ch3-1-round2-choices}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  Item & Topic & Options \\
+  \hline
+  1 & caption vs.\ figure (important) & A (fix caption) / B (Gaussian figure) \\
+  2 & interpolation vs.\ Donsker (important) & A (say which version) / B (shorter) \\
+  3 & the Langevin $\sqrt{h}$ (important) & A / keep \\
+  4 & the remark & A / keep \\
+  5 & why steps $\pm 1$ blow up & A / B (no change) \\
+  6 & what survives the limit & A / keep \\
+  7 & plan of 3.2: K\&S Problem 2.1.4 & A (move citation) / keep \\
+  \hline
+  C & Version C vs.\ current 3.1 & C / current (with round-2 fixes) \\
+  Figure & figure of 3.1 (item 1 if C) & F1 / no figure \\
+  Comments & & \makebox[5cm]{\hrulefill}
+\end{tabular}
+\end{center}
+

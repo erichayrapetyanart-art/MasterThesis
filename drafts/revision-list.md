@@ -561,3 +561,63 @@ Status: done
 Resolution (2026-11-26): user chose no change.
 
 Status: closed
+
+---
+
+## Section 3 (2026-11-26)
+
+## 31. Plan for Section 3 revised — [you]
+
+Resolution (2026-11-26): PLAN comments in `chapters/03-brownian-motion.tex`
+replaced by the approved versions:
+- D1 (version A): §3.3 shows $W_t^2 - t$ is a martingale, names it
+  $\qv{W}_t = t$ and refers to §5.4 (`sec:qv-bm`) for the name and the proof.
+- D2 (version B): `prop:bm-qv` and `cor:bm-inf-var` (with proofs and the
+  scaling intuition) to be moved from §4.2 (`sec:bm-variation`) to §3.4;
+  §4.2 will then only cite them; labels kept.
+- D3 (version A): figure for §3.1.
+
+Status: done
+
+## 32. §3.1 "From a random walk to Brownian motion" written — [you]
+
+Resolution (2026-11-26): written (version A, coin-toss opening): scaled walk
+$S^h_t = \sqrt{h}\,S_{\lfloor t/h\rfloor}$, why $\sqrt{h}$, CLT and Donsker
+(K&S Thm 2.4.20), remark on Gaussian steps / Euler--Maruyama; label
+`sec:rw-to-bm`. Figure `fig:rw-to-bm` = `figures/rw-to-bm.pdf`, produced by
+`figures/make-rw-to-bm.py` (seed 3, one path at $h = 1/10, 1/100, 1/1000$).
+`\usepackage{graphicx}` added to `preamble.tex`.
+
+Status: superseded by 33
+
+## 33. §3 opening and §3.1 rewritten as Version C — [you]
+
+Resolution (2026-11-26): 3.1 rewritten as Version C (physical intro with
+features (a)-(c); coin-toss discretization; jump size from (c) with scale
+$c$, then $c = 1$; CLT; no Donsker, no Langevin link; no figure;
+`figures/` and graphicx removed (scratch.tex updated by Scratch first)).
+Checker's round-2 points: 1 (figure) moot, 2 shortened to "the two
+versions agree at the grid times", 3/5/6 moot (sentences gone), 4 moot
+(remark gone), 7 applied in the 3.2 plan.
+
+Status: done
+
+## 34. Checker review of Version C (2026-11-27) — [review]
+
+Resolution (2026-11-27): (a) rewritten to separate the Markov property from
+the independence of the move (user wording); grid device kept with a
+one-sentence remark on other $s$, $t$, $h$; Brown's particles (released from
+pollen grains); (c) says variance; "(for the step path)" and "together with
+continuous paths (a particle does not jump)"; link to Section 2.4 for the
+coin tosses: user decision, no link.
+
+Status: done
+
+## 35. Round 4 (2026-11-27) — [review]
+
+Resolution (2026-11-27): five wording fixes after the Checker's round-3
+review (particle vs grain, size → variance, off-grid jump count
+$\lfloor t/h\rfloor - \lfloor s/h\rfloor$, "real particle", independent
+increments imply Markov).
+
+Status: done

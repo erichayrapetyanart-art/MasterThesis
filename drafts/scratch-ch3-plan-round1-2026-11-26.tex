@@ -1,0 +1,225 @@
+% Chapter-3 plan and 3.1 draft (round 1), removed from scratch.tex on 2026-11-26 when round 2 replaced it (kept here, not compiled).
+% ===============================================================
+\section{Section 3 (Brownian motion): revised plan and draft of 3.1}
+\label{wb:planned-ch3-3-1}
+
+From the Planner, for you to read and choose from; nothing has been
+changed in the notes. Part~1 is the revised plan for Section~3 with three
+decisions D1--D3, Part~2 a draft of Section~3.1 (Version~A), Part~3 the
+alternative opening (Version~B). The table at the end
+(Section~\ref{wb:ch3-choices}) collects the choices.
+
+% ---------------------------------------------------------------
+\subsection{Part 1: revised plan for Section 3}
+
+\paragraph{Why revise.}
+The current plan in \texttt{chapters/03-brownian-motion.tex} has four
+subsections, and two of them repeat what is already proved elsewhere:
+\begin{itemize}
+  \item planned 3.3, $\qv{W}_t = t$, is already
+    Section~\ref{sec:qv-bm};
+  \item planned 3.4 (table of variations, $L^2$ proof of
+    $\sum (\Delta W)^2 \to t$, infinite variation) is already
+    Section~\ref{sec:bm-variation}
+    (Proposition~\ref{prop:bm-qv}, Corollary~\ref{cor:bm-inf-var}),
+    which Section~\ref{sec:sq-int-props} cites.
+\end{itemize}
+
+\paragraph{Proposed plan} (K\&S Chapter~2 order: motivation by random
+walks (K\&S~2.4, Donsker), Definition~2.1.1, the martingale remark after
+it, the filtration remark, a pointer to existence; no Markov property, no
+stopping times).
+\begin{description}[leftmargin=1.2em, style=nextline]
+  \item[3.1 From a random walk to Brownian motion]
+    Scaling by $\sqrt{h}$, the CLT at fixed $t$, Donsker's theorem named
+    (K\&S Theorem~2.4.20), a figure. Draft in Part~2.
+  \item[3.2 Definition]
+    K\&S Definition~2.1.1 verbatim in our notation; intuition (fresh
+    randomness after $s$, size $\sqrt{\Delta t}$); why the filtration is
+    part of the definition and may be larger than $\F^W$ (K\&S~2.1,
+    Problem~2.1.4; the SDE example of Section~\ref{sec:filtrations});
+    existence: K\&S~2.2--2.4, one sentence; $d$-dimensional: $d$
+    independent copies (K\&S Definition~2.5.1).
+  \item[3.3 Brownian motion as a martingale]
+    $W \in \mathcal{M}_2^c$;
+    $\E[(W_t - W_s)^2 \mid \F_s] = t - s$, hence $W_t^2 - t$ is a
+    martingale.
+  \item[3.4 How rough are the paths?]
+    See D2.
+\end{description}
+
+\paragraph{D1 (Section 3.3): name $\qv{W}_t = t$ here?}
+\begin{itemize}[nosep]
+  \item[(A)] State here that this means $\qv{W}_t = t$, and refer to
+    Section~\ref{sec:qv-bm} for the name.
+  \item[(B)] Only the martingale statements here; $\qv{W}$ first appears
+    in Section~\ref{sec:sq-int-props}.
+\end{itemize}
+
+\paragraph{D2 (Section 3.4): heuristic or proofs?}
+\begin{itemize}[nosep]
+  \item[(A)] Heuristic only: increments of size $\sqrt{\Delta t}$;
+    nowhere differentiable (K\&S Theorem~2.9.18, stated, not proved); the
+    table $\sum |\Delta W| \to \infty$, $\sum (\Delta W)^2 \to t$,
+    $\sum |\Delta W|^3 \to 0$, with ``the proofs are in
+    Section~\ref{sec:bm-variation}''. \emph{Planner recommends A}:
+    Section~\ref{sec:why} needs the proofs where they are, as the reason
+    for a new integral.
+  \item[(B)] Move Proposition~\ref{prop:bm-qv} and
+    Corollary~\ref{cor:bm-inf-var} with their proofs from
+    Section~\ref{sec:bm-variation} to here, and let
+    Section~\ref{sec:bm-variation} cite them.
+\end{itemize}
+
+\paragraph{D3 (Section 3.1): a figure?}
+\begin{itemize}[nosep]
+  \item[(A)] One figure, three panels: the same random walk at
+    $h = 1/10, 1/100, 1/1000$ (coupled: coarsenings of one fine path),
+    made with matplotlib as a PDF in \texttt{ito-calculus/figures/}
+    (needs \texttt{\char92usepackage\char123 graphicx\char125} in
+    \texttt{preamble.tex}). A preview is
+    Figure~\ref{fig:rw-to-bm} below.
+  \item[(B)] No figure.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\subsection{Part 2: draft of Section 3.1, Version A (coin tosses)}
+
+As it would appear in the notes (there it would be numbered 3.1, label
+\texttt{sec:rw-to-bm}).
+
+\begin{draft}{Version A}
+{\large\bfseries 3.1\quad From a random walk to Brownian motion}
+\label{sec:rw-to-bm}
+
+Return to the fair coin tosses $\xi_1, \xi_2, \ldots$ of
+Section~\ref{sec:martingales} and the random walk
+$S_n = \xi_1 + \dots + \xi_n$. We now let the walk take its steps
+quickly: a step every $h$ units of time, with $h$ small. If the steps
+kept their size $\pm 1$, the walk would run off to infinity as $h \to 0$,
+since after time $t$ it would have taken $t/h$ steps. So we shrink the
+steps too, to $\pm\sqrt{h}$, and set
+\[
+  S^{h}_t \triangleq \sqrt{h}\; S_{\lfloor t/h \rfloor},
+  \qquad 0 \le t < \infty .
+\]
+Between the grid times $kh$ the path is constant; one may also
+interpolate linearly, which makes it continuous and changes nothing
+below.
+
+\paragraph{Why $\sqrt{h}$?}
+Up to time $t$ the walk takes $\lfloor t/h \rfloor \approx t/h$ steps.
+They are independent, each has mean $0$ and variance $h$, so
+\[
+  \E S^{h}_t = 0,
+  \qquad
+  \operatorname{Var} S^{h}_t = \lfloor t/h \rfloor\, h \approx t ,
+\]
+whatever $h$ is. With steps of size $h^{a}$ instead, the variance at
+time $t$ would be about $t\,h^{2a-1}$: it tends to $0$ for
+$a > \tfrac12$ (the walk freezes) and to $\infty$ for $a < \tfrac12$
+(the walk explodes). Only $a = \tfrac12$ gives a limit that is random
+but finite: space must scale like the square root of time. This is the
+same $\sqrt{h}$ as in the noise term $\sqrt{2h}\,\xi_k$ of the
+discretized Langevin equation~\eqref{eq:langevin-sde}, to which we
+return in Section~\ref{sec:langevin}.
+
+\paragraph{The limit.}
+At a fixed time $t$, $S^{h}_t$ is a sum of about $t/h$ independent
+identically distributed terms, and the central limit theorem gives
+\[
+  S^{h}_t \;\xrightarrow[h \to 0]{\text{in distribution}}\; N(0, t) .
+\]
+More is true. For $s < t$, the increment $S^{h}_t - S^{h}_s$ is built
+from the tosses taken in $(s, t]$ only, so increments over
+non-overlapping intervals are independent, and the same argument gives
+$S^{h}_t - S^{h}_s \to N(0, t - s)$. Finally, the whole path converges:
+by Donsker's invariance principle \cite[Theorem~2.4.20]{KS}, the
+processes $S^{h}$ converge in distribution, as random continuous
+functions, to a process $W$ with continuous paths. This limit is
+\emph{Brownian motion}. The properties that survive the passage to the
+limit are exactly those we found: $W_0 = 0$, continuous paths,
+independent increments, and $W_t - W_s \sim N(0, t - s)$. They form
+the definition in the next section.
+
+Figure~\ref{fig:rw-to-bm} shows one random walk at three step sizes.
+The three paths are coarsenings of the same fine path, so the picture
+shows what the limit looks like, not three different samples.
+
+\medskip
+\begin{remark}
+Nothing depends on the steps being $\pm\sqrt{h}$. Any independent
+steps with mean $0$ and variance $h$ give the same limit; this is the
+content of Donsker's theorem. If the steps are Gaussian,
+$\sqrt{h}\,\xi_k$ with $\xi_k \sim N(0,1)$, then $S^{h}$ at the grid
+times has exactly the distribution of $W$ at the grid times, because
+$W_{(k+1)h} - W_{kh} \sim N(0, h)$. This is the form of the random walk
+used in the Euler--Maruyama scheme of Section~\ref{sec:langevin}.
+\end{remark}
+\end{draft}
+
+\begin{figure}[ht]
+  \centering
+  \pgfmathsetseed{21}\makerwtable{1000}\tabRW
+  \foreach \n/\h in {100/10, 10/100, 1/1000} {%
+    \begin{tikzpicture}
+      \begin{axis}[width=0.345\linewidth, height=4.2cm, xmin=0, xmax=1,
+          ymin=-1.6, ymax=1.6, axis lines=left,
+          title={\small $h = 1/\h$}, tick label style={font=\scriptsize},
+          xtick={0,0.5,1}, ytick={-1,0,1}]
+        \addplot[titleblue, const plot, each nth point=\n,
+          filter discard warning=false, unbounded coords=discard]
+          table[x=t, y=S] {\tabRW};
+      \end{axis}
+    \end{tikzpicture}%
+  }
+  \caption{Preview for D3 (made with pgfplots here; in the notes it
+    would be a matplotlib PDF). One walk with $1000$ steps of size
+    $\pm\sqrt{1/1000}$ on $[0,1]$, observed every $100$th, every $10$th
+    and every step: the coarse paths are the fine path sampled on the
+    coarser grids.}
+  \label{fig:rw-to-bm}
+\end{figure}
+
+% ---------------------------------------------------------------
+\subsection{Part 3: Version B of the opening (Gaussian steps)}
+
+Only the first paragraph changes; ``Why $\sqrt{h}$?'' and ``The limit''
+stay as in Version~A, with the two changes listed after the draft.
+
+\begin{draft}{Version B, first paragraph}
+Let $\xi_1, \xi_2, \ldots$ be independent $N(0,1)$ random variables and
+consider a walk that every $h$ units of time takes the step
+$\sqrt{h}\,\xi_k$:
+\[
+  S^{h}_t \triangleq \sqrt{h}\,\bigl(\xi_1 + \dots + \xi_{\lfloor t/h \rfloor}\bigr).
+\]
+\end{draft}
+Further changes in Version~B:
+\begin{itemize}[nosep]
+  \item the CLT sentence in ``The limit'' becomes: ``At a fixed time $t$,
+    $S^{h}_t$ is Gaussian with mean $0$ and variance
+    $\lfloor t/h\rfloor h \to t$'';
+  \item the last two sentences of the remark (Gaussian steps match $W$ at
+    the grid times; Euler--Maruyama) are folded into the text.
+\end{itemize}
+\why{B is closer to Euler--Maruyama; A ties to the discrete integral of
+Section~\ref{sec:martingales} and makes the CLT visible.}
+
+% ---------------------------------------------------------------
+\needspace{10\baselineskip}
+\subsection{Your choices}
+\label{wb:ch3-choices}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  Decision & Topic & Options \\
+  \hline
+  D1 & name $\qv{W}_t = t$ in 3.3 & A (name it, refer to 5.4) / B (martingale only) \\
+  D2 & roughness in 3.4 & A (heuristic, Planner's pick) / B (move proofs from 4.2) \\
+  D3 & figure in 3.1 & A (three panels, matplotlib) / B (no figure) \\
+  Opening & first paragraph of 3.1 & A (coin tosses) / B (Gaussian steps) \\
+  Comments & on the draft of 3.1 & \makebox[5cm]{\hrulefill}
+\end{tabular}
+\end{center}
+

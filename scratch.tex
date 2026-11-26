@@ -37,6 +37,16 @@
         \pgfmathaccuma+\thisrow{dW}*\thisrow{dW}}{0}},
     columns={t,dW,W,qv}]{\the\numexpr#1+1\relax}#2}
 
+% \makerwtable{N}{\name}: a coin-toss walk on [0,1] with N steps of size
+% +-1/sqrt(N); columns t, dS, S.
+\newcommand{\makerwtable}[2]{%
+  \pgfplotstablenew[
+    create on use/t/.style={create col/expr={\pgfplotstablerow/#1}},
+    create on use/dS/.style={create col/expr={(\pgfplotstablerow==0) ? 0 :
+        ((rnd < 0.5) ? -1 : 1)/sqrt(#1)}},
+    create on use/S/.style={create col/expr accum={\pgfmathaccuma+\thisrow{dS}}{0}},
+    columns={t,dS,S}]{\the\numexpr#1+1\relax}#2}
+
 % ---------------------------------------------------------------
 %  Citations: main's bibliography is not imported, so \cite prints
 %  the key, e.g. \cite[Theorem~1.3.13]{KS} -> [K&S, Theorem 1.3.13].
@@ -53,6 +63,7 @@
 %  \why{...} is the one-line reason under a version.
 % ---------------------------------------------------------------
 \usepackage{framed}
+\usepackage{needspace}
 \newenvironment{draft}[1]
   {\par\smallskip\noindent\textbf{#1}\par\nopagebreak
    \def\FrameCommand{{\color{softgray!60}\vrule width 2pt}\hspace{8pt}}%
@@ -77,210 +88,163 @@
 \tableofcontents
 
 % ===============================================================
-\section{Planned changes to Section 2, round 2 (2026-11-26)}
-\label{wb:planned-ch2-round2}
+\section{Section 3.2 (Definition): draft}
+\label{wb:draft-ch3-2}
 
-Round~1 has been applied to the notes. These are the Planner's drafts after
-the Checker's review of those edits, for you to choose from; nothing has
-been changed yet. For each item: the \textbf{current} text of
-\texttt{chapters/02-processes.tex}, then the proposed versions as they would
-appear in the notes. Inserted words are \new{in blue}. Citations print as
-[K\&S, \dots] here; in the notes they are numbered. Tell the Planner your
-choice per item (e.g.\ ``1B, 2A, 3B''); the table in
-Section~\ref{wb:planned-ch2-round2-choices} lists them. (Round~1 is kept in
-\texttt{drafts/scratch-ch2-plan-round1-2026-11-26.tex}.)
+A first draft of Section~3.2 from the Planner, typeset as it would appear
+in the notes. There are two decisions: D1 (how much to say about
+existence) and D2 (whether to keep ``Several dimensions''). The draft
+below shows D1 Version~A and keeps the ``Several dimensions'' paragraph;
+the alternatives follow it. New labels (\texttt{sec:bm-def},
+\texttt{def:bm}, \texttt{sec:bm-mart}, \texttt{sec:bm-rough}) are written
+as plain numbers here. The table in Section~\ref{wb:ch3-2-choices} lists
+the choices.
+
+\begin{draft}{Draft of 3.2 (with D1 Version A)}
+{\large\bfseries 3.2\quad Definition}
+
+\smallskip
+\begingroup
+\renewcommand{\thedefinition}{3.1}
+\begin{definition}[{\cite[Definition~2.1.1]{KS}}]
+A (standard, one-dimensional) \emph{Brownian motion} is a continuous
+adapted process $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ with $W_0 = 0$
+a.s.\ such that, for $0 \le s < t$, the increment $W_t - W_s$ is
+independent of $\F_s$ and normally distributed with mean $0$ and
+variance $t - s$.
+\end{definition}
+\addtocounter{definition}{-1}
+\endgroup
+
+Each clause is one of the features of the physical picture, in the
+form the discrete model of Section~\ref{sec:rw-to-bm} gave them.
+Independence of $W_t - W_s$ from $\F_s$ is feature (a): the move after
+time $s$ is independent of everything known at time $s$, the present
+position included. Mean $0$ is feature (b). Variance $t - s$ is
+feature (c) with the scale $c = 1$, and the normal law is what the
+central limit theorem produced. Continuity of the paths is the
+remaining requirement, that a real particle does not jump.
+
+\begin{intuition}
+Over a short interval of length $\Delta t$ the increment
+$W_{t + \Delta t} - W_t$ is fresh $N(0, \Delta t)$ noise, independent
+of everything before $t$, of typical size $\sqrt{\Delta t}$. This is
+much larger than $\Delta t$: over a time step of $10^{-4}$ the
+particle moves about $10^{-2}$. Almost everything that follows, from
+the roughness of the paths (Section~3.4) to the rule
+$(\dd W_t)^2 = \dd t$ of the title page, comes from this one fact.
+\end{intuition}
+
+Taking $0 = t_0 < t_1 < \dots < t_n$ and applying the definition to
+each $[t_{j-1}, t_j]$, the increments $W_{t_j} - W_{t_{j-1}}$,
+$j = 1, \ldots, n$, are independent, and each is
+$N(0, t_j - t_{j-1})$: the distribution of an increment depends on the
+interval only through its length. One says that $W$ has
+\emph{stationary independent increments}.
+
+\paragraph{The filtration.}
+The filtration is part of the definition, as it was for martingales.
+If only the process $W$ is given, we may use its natural filtration:
+when the increments over non-overlapping intervals are independent,
+$W_t - W_s$ is automatically independent of $\F^W_s$
+\cite[Problem~2.1.4]{KS}, so $\{W_t, \F^W_t\}$ is a Brownian motion.
+A larger filtration is also allowed, as long as the increments of $W$
+stay independent of it. This is the situation of the example in
+Section~\ref{sec:filtrations}: $\F_t = \sigma(X_0, W_s;\ 0 \le s \le t)$
+with $X_0$ independent of $W$, where $W$ remains a Brownian motion and
+$X_0$ is known from the start. Such larger filtrations are exactly
+what stochastic differential equations need, since the solution has
+to be adapted and its starting point is not a function of $W$. Finally,
+the standing assumptions of Section~\ref{sec:filtrations} ask for the
+usual conditions; for Brownian motion they are met by the augmented
+natural filtration, which is right-continuous
+\cite[Proposition~2.7.7]{KS}, and $W$ is still a Brownian motion with
+respect to it.
+
+\paragraph{Existence.}
+The definition lists properties; it does not say that a process with
+them exists. That it does was first proved by Wiener in 1923, which is
+why Brownian motion is also called the \emph{Wiener process} and
+denoted by $W$. \new{[D1, Version A:]} Karatzas and Shreve give three
+constructions. One writes down the finite-dimensional distributions
+forced by the definition and builds a process with them, then shows it
+has a continuous modification \cite[Section~2.2]{KS}; one expands the
+path in a random series of simple functions \cite[Section~2.3]{KS}; and
+one shows that the random walks of Section~\ref{sec:rw-to-bm} converge,
+as random continuous functions, to a limit with the required properties
+\cite[Section~2.4]{KS}. We take existence for granted and use only the
+properties in the definition. The paths of $W$ are continuous, but they
+are nowhere differentiable; we look at this in Section~3.4.
+
+\paragraph{Several dimensions.} \new{[D2, Version A: keep.]}
+A $d$-dimensional Brownian motion is a continuous adapted process
+$W = (W^1, \ldots, W^d)$ with values in $\R^d$, $W_0 = 0$ a.s., such
+that for $0 \le s < t$ the increment $W_t - W_s$ is independent of
+$\F_s$ and normally distributed with mean $0$ and covariance matrix
+$(t - s)\,I_d$ \cite[Definition~2.5.1]{KS}. Equivalently, the
+components $W^1, \ldots, W^d$ are independent one-dimensional Brownian
+motions with respect to the same filtration. This is the noise in the
+Langevin equation~\eqref{eq:langevin-sde} when $U$ is a function on
+$\R^d$.
+\end{draft}
+\why{3.2 follows the approved plan. The ``may be larger'' point is
+supported by the example of Section~\ref{sec:filtrations} and K\&S's remark
+after Definition~2.1.1 (not by Problem~2.1.4, which is used for the
+natural filtration). Wiener, the letter $W$ and the ``nowhere smooth''
+pointer are the facts moved out of the introduction.}
 
 % ---------------------------------------------------------------
-\subsection{Item 1 (important): summary, last bullet}
+\subsection{D1: how much to say about existence}
 
-``Conditionally uncorrelated given the past'' is not defined in the notes.
-Read as $\E[\Delta X_j\,\Delta X_k \mid \F_{t_j}] = 0$ it does not kill the
-cross term $\E[H_j \Delta X_j\, H_k \Delta X_k]$, because $H_k$ is known
-only at $t_k$. What works is $\E[\Delta X_k \mid \F_{t_k}] = 0$ while
-$H_j \Delta X_j\, H_k$ is known at $t_k$: the remark after
-Proposition~\ref{prop:mart-props}.
-
-\begin{draft}{Current (Summary, last bullet)}
-\begin{itemize}[nosep]
-  \item Betting on fair coin tosses with stakes fixed in advance gives
-        again a martingale, with $\E M_n^2 = \sum_k \E H_k^2$. This is
-        the It\^o integral in miniature: left endpoints keep the mean
-        zero, and because the increments have zero conditional mean
-        they are conditionally uncorrelated given the past, so the
-        stake-weighted increments are orthogonal, which gives the
-        isometry.
-\end{itemize}
+\begin{draft}{D1, Version A (three constructions, as in the draft above)}
+\ldots{} denoted by $W$. Karatzas and Shreve give three constructions.
+One writes down the finite-dimensional distributions forced by the
+definition and builds a process with them, then shows it has a
+continuous modification \cite[Section~2.2]{KS}; one expands the path in a
+random series of simple functions \cite[Section~2.3]{KS}; and one shows
+that the random walks of Section~\ref{sec:rw-to-bm} converge, as random
+continuous functions, to a limit with the required properties
+\cite[Section~2.4]{KS}. We take existence for granted and use only the
+properties in the definition. The paths of $W$ are continuous, but they
+are nowhere differentiable; we look at this in Section~3.4.
 \end{draft}
+\why{names the three routes, so the reader sees how the random walk of
+3.1 fits in.}
 
-\begin{draft}{Version A}
-\begin{itemize}[nosep]
-  \item Betting on fair coin tosses with stakes fixed in advance gives
-        again a martingale, with $\E M_n^2 = \sum_k \E H_k^2$. This is
-        the It\^o integral in miniature: left endpoints keep the mean
-        zero, and since each increment has zero conditional mean given
-        the past, it stays mean-zero when multiplied by anything known at
-        the start of its interval; so the stake-weighted increments are
-        orthogonal, which gives the isometry.
-\end{itemize}
+\begin{draft}{D1, Version B (one sentence)}
+\ldots{} denoted by $W$. For the constructions see
+\cite[Sections~2.2--2.4]{KS}; one of them makes the convergence of the
+random walks of Section~\ref{sec:rw-to-bm} precise. We take existence for
+granted and use only the properties in the definition. The paths of $W$
+are continuous, but they are nowhere differentiable; we look at this in
+Section~3.4.
 \end{draft}
-\why{states exactly the property the proof uses (mean zero after
-multiplying by what is known at the start), without the word
-``uncorrelated''.}
-
-\begin{draft}{Version B (keeps ``uncorrelated'')}
-\begin{itemize}[nosep]
-  \item Betting on fair coin tosses with stakes fixed in advance gives
-        again a martingale, with $\E M_n^2 = \sum_k \E H_k^2$. This is
-        the It\^o integral in miniature: left endpoints keep the mean
-        zero, and since each increment has zero conditional mean given
-        the past, it is uncorrelated with everything known at the start
-        of its interval, earlier increments and stakes included; so the
-        stake-weighted increments are orthogonal, which gives the
-        isometry.
-\end{itemize}
-\end{draft}
-\why{keeps the word you wanted, but says uncorrelated \emph{with what}:
-everything known at the start of the interval, which is what kills the
-cross terms.}
+\why{shorter; the details stay in K\&S.}
 
 % ---------------------------------------------------------------
-\subsection{Item 2 (minor): reading of rule (v)}
+\subsection{D2: the paragraph ``Several dimensions''}
 
-A reader may take ``norm'' pointwise, where it is false.
-
-\begin{draft}{Current (reading of Proposition~\ref{prop:cond-exp})}
-\ldots{} (v) Averaging does not increase the norm of a random variable.
-\end{draft}
-
-\begin{draft}{Version A}
-\ldots{} (v) Averaging does not increase the \new{$L^2$} norm of a random
-variable.
-\end{draft}
-\why{names the norm; two characters added.}
-
-\begin{draft}{Version B}
-\ldots{} (v) Averaging does not increase the \new{$L^2$} norm of a random
-variable\new{: $\E\bigl[(\E[Y \mid \mathcal{G}])^2\bigr] \le \E Y^2$}.
-\end{draft}
-\why{names the norm and repeats the inequality, so the reading stands on
-its own.}
-
-\begin{draft}{Version C}
-No change.
-\end{draft}
-
-% ---------------------------------------------------------------
-\subsection{Item 3 (minor, optional): pointer to the standing assumptions}
-
-The sentence after K\&S Theorem~1.3.13 (Section~2.4) refers to the
-standing assumptions, an unlabelled paragraph two subsections earlier
-(Section~\ref{sec:filtrations}).
-
-\begin{draft}{Current (Section 2.4, after Theorem 1.3.13)}
-\ldots{} so this version is essentially unique. From now on every
-martingale is taken in this version; this completes our standing
-assumptions.
-\end{draft}
-
-\begin{draft}{Version A}
-\ldots{} so this version is essentially unique. From now on every
-martingale is taken in this version; this completes \new{the standing
-assumptions of Section~\ref{sec:filtrations}}.
-\end{draft}
-\why{says where the standing assumptions are; in the notes ``standing
-assumptions'' becomes a link to that paragraph (a new label
-\texttt{txt:standing} is placed at \texttt{\char92paragraph\char123 Standing
-assumptions.\char125}).}
-
-\begin{draft}{Version B}
-No change.
-\end{draft}
-
-% ---------------------------------------------------------------
-\subsection{Item 4 (layout): overfull line in the proof of
-Proposition~\ref{prop:mart-transform}}
-
-The inline expansion of $M_n^2$ runs into the right margin.
-
-\begin{draft}{Current}
-\ldots{} so $M$ is a martingale. For the second moment, expand
-$M_n^2 = \sum_k H_k^2\xi_{k+1}^2
-+ 2\sum_{j<k} H_j\xi_{j+1} H_k\xi_{k+1}$. The diagonal terms give
-$\E H_k^2$, because $\xi_{k+1}^2 = 1$. \ldots
-\end{draft}
-
-\begin{draft}{Version A}
-\ldots{} so $M$ is a martingale. For the second moment, expand
-\[
-  M_n^2 = \sum_{k=0}^{n-1} H_k^2\,\xi_{k+1}^2
-  + 2\sum_{0 \le j < k \le n-1} H_j\xi_{j+1}\, H_k\xi_{k+1} .
-\]
-The diagonal terms give $\E H_k^2$, because $\xi_{k+1}^2 = 1$. \ldots
-\end{draft}
-\why{displayed formula: no overfull line, and the summation ranges are
-explicit.}
-
-\begin{draft}{Version B}
-No change.
-\end{draft}
-
-% ---------------------------------------------------------------
-\subsection{Item 5 (optional): what right-continuity is used for}
-
-The bullet for condition (i) gives only the level-$a$ example, but the main
-use of right-continuity in the notes is K\&S Theorem~1.3.13 (RCLL
-modification of a martingale).
-
-\begin{draft}{Current (end of the bullet for condition (i))}
 \begin{itemize}
-  \item \ldots{} Right-continuity requires such events to belong to
-        $\F_t$, so that whatever can be decided on every interval
-        $(t, t + \varepsilon)$ is already known at time $t$.
+  \item \textbf{Version A}: keep the paragraph in 3.2, as in the draft.
+  \item \textbf{Version B}: drop ``Several dimensions'' from 3.2, and
+    mention the $d$-dimensional case only in Section~\ref{sec:langevin},
+    where the Langevin equation is in $\R^d$.
 \end{itemize}
-\end{draft}
-
-\begin{draft}{Version A}
-\begin{itemize}
-  \item \ldots{} Right-continuity requires such events to belong to
-        $\F_t$, so that whatever can be decided on every interval
-        $(t, t + \varepsilon)$ is already known at time $t$.
-        \new{Right-continuity, together with condition~\ref{uc:null}, is
-        also what gives every martingale an RCLL modification
-        (\cite[Theorem~1.3.13]{KS}, Section~\ref{sec:martingales}).}
-\end{itemize}
-\end{draft}
-\why{tells the reader why the condition matters for what follows.}
-
-\begin{draft}{Version B}
-No change.
-\end{draft}
 
 % ---------------------------------------------------------------
-\subsection{Item 6 (technical): math in subsection titles}
-
-About 19 hyperref warnings ``Token not allowed in a PDF string'' come from
-math in subsection titles across the chapters. They are harmless and
-affect only the PDF bookmarks. Version~A: wrap that math in
-\texttt{\char92texorpdfstring\char123\dots\char125\char123 plain text\char125}. Version~B:
-leave it.
-
-% ---------------------------------------------------------------
+\needspace{10\baselineskip}
 \subsection{Your choices}
-\label{wb:planned-ch2-round2-choices}
+\label{wb:ch3-2-choices}
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
-  Item & Topic & Options \\
+  Decision & Topic & Options \\
   \hline
-  1 & summary, last bullet (important) & A / B (keeps ``uncorrelated'') \\
-  2 & reading of rule (v) & A ($L^2$) / B ($L^2$ + inequality) / C (no change) \\
-  3 & pointer to standing assumptions & A (link) / B (no change) \\
-  4 & overfull line, proof of Prop.~\ref{prop:mart-transform} & A (display) / B (no change) \\
-  5 & what right-continuity is for & A (add sentence) / B (no change) \\
-  6 & math in subsection titles & A (\texttt{\char92texorpdfstring}) / B (leave)
+  D1 & existence & A (three constructions) / B (one sentence) \\
+  D2 & several dimensions & A (keep in 3.2) / B (only in Section 8) \\
+  Comments & on the draft & \makebox[5cm]{\hrulefill}
 \end{tabular}
 \end{center}
-
 % ===============================================================
 %  New entries go here, one \section each.
 % ===============================================================

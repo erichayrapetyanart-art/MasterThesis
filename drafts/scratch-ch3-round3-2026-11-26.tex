@@ -1,0 +1,245 @@
+% Section 3 round 3 (Checker review of Version C), removed from scratch.tex on 2026-11-27 when the 3.2 draft replaced it (kept here, not compiled).
+% ===============================================================
+\section{Section 3, round 3 (Checker review of Version C, 2026-11-26)}
+\label{wb:planned-ch3-round3}
+
+Version~C is now in the notes. These are the Planner's drafts after the
+Checker's review of it, for you to choose from; nothing has been changed
+yet. For each item: the \textbf{current} text of
+\texttt{chapters/03-brownian-motion.tex}, then the proposed versions as
+they would appear in the notes. Inserted words are \new{in blue}. The
+table in Section~\ref{wb:ch3-round3-choices} lists the choices.
+
+% ---------------------------------------------------------------
+\subsection{Item 1 (important): feature (a)}
+
+The first sentence is the Markov property; the second is independence of
+increments, which is stronger: the displacement does not depend even on
+the current position. The Langevin solution is Markov, but its
+displacement does depend on the position (through the drift); 3.1 and the
+definition use the increment version.
+
+\begin{draft}{Current}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Fresh noise.} At every moment the motion is pure noise:
+        where the particle goes next depends on where it is, but not on
+        how it got there. The displacement from moment $t$ on is
+        independent of the path up to moment $t$.
+\end{enumerate}
+\end{draft}
+
+\begin{draft}{Version A}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Fresh noise.} The displacement from moment $t$ on is
+        independent of the path up to moment $t$: neither the past nor
+        the present position tells anything about the next move.
+\end{enumerate}
+\end{draft}
+\why{states only the increment property that 3.1 and the definition use.}
+
+\begin{draft}{Version A$'$ (your choice)}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Fresh noise.} Two things are true at once. The future
+        position depends on the past only through the present position
+        (the Markov property). The future move does not depend even on
+        the present position: the displacement from moment $t$ on is
+        independent of everything up to moment $t$.
+\end{enumerate}
+\end{draft}
+\why{as A, with the distinction between position and move made explicit.}
+
+\begin{draft}{Version B (keep your sentence, add the distinction)}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Fresh noise.} At every moment the motion is pure noise:
+        where the particle goes next does not depend on how it got there,
+        \new{and for a free particle not even on where it is}. The
+        displacement from moment $t$ on is independent of the path up to
+        moment $t$.
+\end{enumerate}
+\end{draft}
+\why{keeps the Markov picture and says why the displacement is independent
+of the present position too.}
+
+\begin{draft}{Version C}
+No change.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Item 2 (important): the rational $s/t$ device}
+
+The exact count of jumps holds only for those $s$, $t$, $h$; but the CLT
+display lets $h \to 0$ without restriction, and the conclusion speaks of
+``every interval $(s, t]$''.
+
+\begin{draft}{Current (jump-size paragraph and ``The limit'')}
+\ldots{} Fix $0 \le s < t$ with $s/t$ rational; then we can let $h \to 0$
+in such a way that $s$ and $t$ lie on the grid of size $h$ (if
+$s/t = p/q$, take $h = t/(qn)$ with $n \to \infty$). Over $(s, t]$ the
+particle then makes exactly $(t - s)/h$ jumps, independent, each with
+mean $0$ and variance $\delta^2$, so the displacement has variance
+$\delta^2 (t - s)/h$. \ldots{} Let us build the discrete model with
+$\delta = c\sqrt{h}$; the variance of the displacement over $(s, t]$ is
+then exactly $c^2 (t - s)$. Space must scale like the square root of time.
+\ldots
+
+\medskip
+\emph{The limit.} With $\delta = c\sqrt{h}$ the displacement
+$S^{h}_t - S^{h}_s$ is a sum of $(t - s)/h$ independent identically
+distributed terms \ldots
+\end{draft}
+
+\begin{draft}{Version A (keep the device, add one sentence)}
+\ldots{} Let us build the discrete model with $\delta = c\sqrt{h}$; the
+variance of the displacement over $(s, t]$ is then exactly
+$c^2 (t - s)$. \new{For other $s$, $t$, or other $h$, the number of jumps
+in $(s, t]$ changes by at most one, which changes the variance by at most
+$\delta^2 \to 0$, so nothing below depends on this choice.} Space must
+scale like the square root of time. \ldots
+\end{draft}
+\why{keeps the exact computation and says why the restriction does not
+matter.}
+
+\begin{draft}{Version B (drop the device)}
+\ldots{} Fix $0 \le s < t$. Over $(s, t]$ the particle makes
+$\lfloor t/h \rfloor - \lfloor s/h \rfloor$ jumps, which is $(t - s)/h$
+up to at most one jump, independent, each with mean $0$ and variance
+$\delta^2$, so the displacement has variance $\delta^2 (t - s)/h$
+\new{up to at most $\delta^2$}. \ldots{} Let us build the discrete model
+with $\delta = c\sqrt{h}$; the variance of the displacement over
+$(s, t]$ is then $c^2 (t - s)$ \new{up to at most $\delta^2 = c^2 h$}.
+Space must scale like the square root of time. \ldots
+
+\medskip
+\emph{The limit.} With $\delta = c\sqrt{h}$ the displacement
+$S^{h}_t - S^{h}_s$ is a sum of \new{about} $(t - s)/h$ independent
+identically distributed terms \ldots
+\end{draft}
+\why{works for all $s < t$ and all $h$ at once, at the price of ``up to
+one jump'' everywhere.}
+
+% ---------------------------------------------------------------
+\subsection{Item 3 (minor): history}
+
+Brown saw the tiny particles released from the pollen grains, not the
+grains themselves.
+
+\begin{draft}{Current}
+\ldots{} Robert Brown, who in 1827 watched pollen grains suspended in
+water and saw them jitter ceaselessly under the microscope. \ldots
+\end{draft}
+
+\begin{draft}{Version A}
+\ldots{} Robert Brown, who in 1827 watched \new{tiny particles released
+from} pollen grains suspended in water, and saw them jitter ceaselessly
+under the microscope. \ldots
+\end{draft}
+\why{historically accurate.}
+
+\begin{draft}{Version B}
+No change.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Item 4 (minor): feature (c)}
+
+``Size'' is ambiguous; the argument in 3.1 uses the variance.
+
+\begin{draft}{Current}
+\begin{enumerate}[label=(\alph*), start=3]
+  \item \emph{Spread set by elapsed time.} The size of the displacement
+        over a time interval depends only on the length $\Delta t$ of the
+        interval, not on when it starts.
+\end{enumerate}
+\end{draft}
+
+\begin{draft}{Version A (variance)}
+\begin{enumerate}[label=(\alph*), start=3]
+  \item \emph{Spread set by elapsed time.} The \new{spread} of the
+        displacement over a time interval, \new{measured by its variance},
+        depends only on the length $\Delta t$ of the interval, not on when
+        it starts.
+\end{enumerate}
+\end{draft}
+\why{says exactly what 3.1 uses.}
+
+\begin{draft}{Version B (distribution)}
+\begin{enumerate}[label=(\alph*), start=3]
+  \item \emph{Spread set by elapsed time.} The \new{distribution} of the
+        displacement over a time interval depends only on the length
+        $\Delta t$ of the interval, not on when it starts.
+\end{enumerate}
+\end{draft}
+\why{the full property (stationary increments, as in K\&S); 3.1 then uses
+only its consequence for the variance.}
+
+\begin{draft}{Version C}
+No change.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Item 5 (minor): step path and continuity}
+
+Features (a) and (b) hold for the step path, not for the interpolated
+one; and continuity is no longer derived anywhere, it is an extra
+requirement.
+
+\begin{draft}{Current}
+Features (a) and (b) hold for every $h$: the displacement over $(s, t]$
+\ldots
+
+\medskip
+\ldots{} These properties, with the continuity of the path, are what we
+take as the definition of Brownian motion in the next section.
+\end{draft}
+
+\begin{draft}{Version A}
+Features (a) and (b) hold for every $h$ \new{(for the step path)}: the
+displacement over $(s, t]$ \ldots
+
+\medskip
+\ldots{} These properties, \new{together with continuous paths (a particle
+does not jump)}, are what we take as the definition of Brownian motion in
+the next section.
+\end{draft}
+\why{says which path (a) and (b) are about, and presents continuity as a
+requirement with its physical reason.}
+
+\begin{draft}{Version B}
+No change.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Item 6 (bookkeeping)}
+
+Revision-list item~33 says ``figure files and graphicx removed'', but they
+were kept. Version~A: change it to ``removed from the notes;
+\texttt{figures/} and graphicx kept until scratch.tex drops the figure''.
+(scratch.tex no longer includes the figure, so the Worker can now delete
+\texttt{figures/} and the graphicx line.)
+
+% ---------------------------------------------------------------
+\subsection{Item 7: link the coin tosses to Section 2.4}
+
+The Checker suggested ``the fair coin tosses of
+Section~\ref{sec:martingales}''. You removed this link twice on purpose:
+\emph{user decision: no link}.
+
+% ---------------------------------------------------------------
+\needspace{14\baselineskip}
+\subsection{Your choices}
+\label{wb:ch3-round3-choices}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  Item & Topic & Options \\
+  \hline
+  1 & feature (a) (important) & \textbf{chosen: A$'$} (Markov + independent move) \\
+  2 & rational $s/t$ (important) & A (add sentence) / B (drop device) \\
+  3 & history: Brown & A (particles from pollen) / B (no change) \\
+  4 & feature (c) & A (variance) / B (distribution) / C (no change) \\
+  5 & step path, continuity & A / B (no change) \\
+  6 & revision list, item 33 & A (fix) \\
+  7 & link coin tosses to 2.4 & your decision: no link \\
+  Comments & & \makebox[5cm]{\hrulefill}
+\end{tabular}
+\end{center}
