@@ -621,3 +621,68 @@ $\lfloor t/h\rfloor - \lfloor s/h\rfloor$, "real particle", independent
 increments imply Markov).
 
 Status: done
+
+## 36. §3.2 "Definition and elementary properties" written — [you]
+
+Resolution (2026-11-28): written (Version D from scratch `wb:draft-ch3-2`):
+lead-in, K&S Def 2.1.1 (`def:bm`), filtration paragraph, Prop
+`prop:bm-elementary` (moments, stationary independent increments,
+martingale, with proofs), $d$-dim. Def `def:bm-d`, Gauss kernel
+$p(y \mid x, \Delta t)$ (`eq:gauss-kernel`) and finite-dimensional
+distributions (`eq:bm-fdd`), heat-equation remark. Decisions: the martingale
+property stays in 3.2 (no separate subsection); $d$-dim. in 3.2; proofs kept;
+lead-in A. Note: the heat-equation remark is provisional, to be reviewed when
+Section 8 is written.
+
+Status: done
+
+## 37. Appendix A.2 "Proofs for Section 3" added — [you]
+
+Resolution (2026-11-28): Dynkin's theorem (`thm:dynkin`, cited) and Lemma
+`lem:indep-incr` (proof of K&S Problem 2.1.4); §3.2 cites the lemma instead
+of the problem. The old A.2 "Proofs for Section 5" is now A.3.
+
+Status: done
+
+## 38. Section 3 plan (2026-11-28) — [you]
+
+Resolution (2026-11-28): PLAN stubs in place — 3.3 two constructions
+(`sec:bm-construction`; the Wiener 1923 remark moves there), 3.4 path
+properties (`sec:bm-rough`; move `prop:bm-qv`, `cor:bm-inf-var` from 4.2),
+3.5 weak convergence / Wiener measure (`sec:wiener-measure`), 3.6 Markov
+property and Brownian family, BM from $x$ as $x + W$ (`sec:bm-markov`), 3.7
+Brownian filtration, right-continuity proof with the notes' null sets of
+$\F$ (`sec:bm-filtration`); 3.5–3.7 optional. Also open: when 3.4 exists,
+§5.4 (`sec:qv-bm`) should cite `prop:bm-elementary`(iii) and 3.4 instead of
+"properties recalled in Section 4.2".
+
+Status: open
+
+## 39. Section 3.2, Checker round 1 — [review, minor]
+
+Six fixes: (1) lead-in continuity: the limit gives the increment law, and
+continuous paths are added in the definition; (2) filtration paragraph: the
+hypothesis is independence of the increments over every partition
+$0 = t_0 < \dots < t_n$; (3) the remark after `prop:bm-elementary` reads
+"features (a) and (c) together"; (4) the $d$-dim. converse cites
+`lem:indep-incr`, and the lemma is stated and proved for $\R^d$-valued
+processes; (5) appendix numbering via `\counterwithin{definition}{subsection}`
+after `\appendix` (results now A.2.1, A.2.2, ...); (6) the `eq:bm-fdd` proof
+names $Y_j$, $y_j$ and uses $p(x_j - x_{j-1} \mid 0, \Delta t) =
+p(x_j \mid x_{j-1}, \Delta t)$.
+
+Resolution (2026-11-28): applied.
+
+Status: done
+
+## 40. Section 3.2, Checker round 2 — [review, minor]
+
+Four fixes: the lead-in is shortened to a pointer, since 3.1 already states
+the properties; (ii) of `prop:bm-elementary` is extended to the
+$\R^d$-valued increments in the $d$-dim. paragraph; the closing sentence of
+Appendix A.2 adds continuity; the quantifier "for all $0 \le s < t$" is made
+explicit in the filtration paragraph.
+
+Resolution (2026-11-28): applied.
+
+Status: done

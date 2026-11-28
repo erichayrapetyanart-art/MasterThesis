@@ -37,6 +37,84 @@ If paths of $X$ are of finite $p$-variation, then we could take Young integrals 
 % drafts/A-technical-remarks-original.tex
 
 % ---------------------------------------------------------------
+\subsection{Proofs for Section~\ref{sec:bm}}
+\label{app:proofs-sec3}
+
+Several arguments in Section~\ref{sec:bm} extend a property from a
+convenient class of events to the $\sigma$-field it generates. The tool
+is the Dynkin system theorem (also called the $\pi$--$\lambda$ theorem)
+\cite[Theorem~2.1.3]{KS}, \cite[Theorem~3.2]{Billingsley}.
+
+\begin{theorem}[Dynkin]
+\label{thm:dynkin}
+Let $\mathcal{C}$ be a collection of subsets of $\Omega$ closed under
+pairwise intersection, and let $\mathcal{D} \supseteq \mathcal{C}$ be a
+collection of subsets of $\Omega$ such that
+(i) $\Omega \in \mathcal{D}$;
+(ii) $A, B \in \mathcal{D}$ and $B \subseteq A$ imply
+$A \setminus B \in \mathcal{D}$;
+(iii) $A_1 \subseteq A_2 \subseteq \cdots$ in $\mathcal{D}$ imply
+$\bigcup_n A_n \in \mathcal{D}$.
+Then $\sigma(\mathcal{C}) \subseteq \mathcal{D}$.
+\end{theorem}
+
+\begin{lemma}[{independent increments; \cite[Problem~2.1.4]{KS}}]
+\label{lem:indep-incr}
+Let $X = \{X_t;\ 0 \le t < \infty\}$ be an $\R^d$-valued process such that for every
+$n$ and all $0 = t_0 < t_1 < \dots < t_n$ the random variables
+$X_0,\ X_{t_1} - X_{t_0},\ \ldots,\ X_{t_n} - X_{t_{n-1}}$ are
+independent. Then for every $0 \le s < t$ the increment $X_t - X_s$ is
+independent of $\FX{s} = \sigma(X_u;\ 0 \le u \le s)$.
+\end{lemma}
+
+\begin{proof}
+Fix $0 \le s < t$, a Borel set $B \subseteq \R^d$, and write
+$\Delta \triangleq X_t - X_s$. Let $\mathcal{C}$ be the collection of
+events of the form
+\[
+  A = \{X_{s_1} \in B_1, \ldots, X_{s_k} \in B_k\},
+  \qquad 0 = s_1 < s_2 < \dots < s_k = s,
+  \quad B_1, \ldots, B_k \in \B(\R^d) .
+\]
+(The times $0$ and $s$ can always be included, with $B_i = \R^d$.)
+$\mathcal{C}$ is closed under pairwise intersection: merge the two sets
+of times, and at a time that occurs in both intersect the two Borel
+sets. Every $A \in \mathcal{C}$ lies in $\FX{s}$, and every $X_u$ with
+$u \le s$ is $\sigma(\mathcal{C})$-measurable, so
+$\sigma(\mathcal{C}) = \FX{s}$.
+
+\emph{Step 1: the property holds on $\mathcal{C}$.} For $A \in \mathcal{C}$
+as above, the vector $(X_{s_1}, \ldots, X_{s_k})$ is a function of
+$(X_0,\ X_{s_2} - X_{s_1},\ \ldots,\ X_{s_k} - X_{s_{k-1}})$, namely its
+partial sums. By the hypothesis applied to the times
+$0 = s_1 < \dots < s_k = s < t$, the random variables
+$X_0, X_{s_2} - X_{s_1}, \ldots, X_{s_k} - X_{s_{k-1}}, \Delta$ are
+independent; hence the vector of the first $k$ of them is independent of
+$\Delta$, and so is any function of it. Therefore
+\[
+  \Prob\bigl[A \cap \{\Delta \in B\}\bigr]
+  = \Prob[A]\, \Prob[\Delta \in B] .
+\]
+
+\emph{Step 2: extension to $\FX{s}$.} Let $\mathcal{D}$ be the collection
+of all $A \in \FX{s}$ for which the last display holds. Then
+$\Omega \in \mathcal{D}$; if $A, A' \in \mathcal{D}$ and
+$A' \subseteq A$, subtracting the two identities gives
+$A \setminus A' \in \mathcal{D}$; and if $A_n \uparrow A$ with
+$A_n \in \mathcal{D}$, then $A \in \mathcal{D}$ by continuity of
+$\Prob$ from below on both sides. So $\mathcal{D}$ satisfies (i)--(iii)
+of Theorem~\ref{thm:dynkin} and contains $\mathcal{C}$, hence
+$\mathcal{D} \supseteq \sigma(\mathcal{C}) = \FX{s}$. Since $B$ was
+arbitrary, $\Delta$ is independent of $\FX{s}$.
+\end{proof}
+
+In Section~\ref{sec:bm-def} the lemma is applied to a continuous process
+with $X_0 = 0$ a.s.\ and independent $N(0, t_j - t_{j-1})$ increments;
+together with continuity, it shows that such a process is a Brownian
+motion with respect to its own filtration. The same applies in $\R^d$ with
+$N(0, (t_j - t_{j-1}) I_d)$ increments.
+
+% ---------------------------------------------------------------
 \subsection{Proofs for Section~\ref{sec:sq-int-props}}
 \label{app:proofs-sec5}
 
@@ -137,7 +215,7 @@ $(a - b)^2 \le 2a^2 + 2b^2$,
      + 2\,\E\Bigl[\sum_{k=1}^m (\Delta_k\qv{X})^2\Bigr].
 \]
 The first term tends to zero by Lemma~\ref{lem:qv-fourth-var}. For the
-second, $\qv{X}$ is increasing, so
+second, note that $\qv{X}$ is increasing, so
 $\sum_k (\Delta_k\qv{X})^2 \le \max_k \Delta_k\qv{X} \cdot \sum_k
 \Delta_k\qv{X} \le m_t(\qv{X}; \|\Pi\|)\,\qv{X}_t$. This is bounded by
 $K^2$ and tends to zero because $\qv{X}$ is continuous

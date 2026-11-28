@@ -91,33 +91,215 @@ properties, together with continuous paths (a real particle does not jump),
 are what we take as the definition of Brownian motion in the next
 section.
 
-\subsection{Definition}
-% PLAN (approved 2026-11-26)
-% - K&S Definition 2.1.1 in our notation: continuous adapted
-%   W = {W_t, F_t; 0 <= t < oo}, W_0 = 0 a.s., for s < t the increment
-%   W_t - W_s independent of F_s and N(0, t-s).
-% - Intuition: increment after s is fresh randomness; typical size
-%   \sqrt{\Delta t}.
-% - The filtration is part of the definition; it may be larger than F^W
-%   (the SDE example of Section 2.2 with random X_0).
-% - Existence: one sentence, K&S Sections 2.2-2.4.
-% - d-dimensional: d independent copies (K&S Definition 2.5.1).
-% - After the definition: Wiener (1923) proved existence, hence "Wiener
-%   process" and the letter W; existence discussed directly (K&S 2.2-2.4),
-%   not as the limit of the random walks of 3.1.
-% - Paths continuous but nowhere smooth: forward pointer to 3.4.
-% - K&S Problem 2.1.4: independent increments => independent of F^W_s (a BM
-%   is a BM w.r.t. its own filtration); "may be larger" is supported by the
-%   Section 2.2 example and K&S's remark after Def 2.1.1.
+\subsection{Definition and elementary properties}
+\label{sec:bm-def}
 
-\subsection{Brownian motion as a martingale}
-% PLAN (approved 2026-11-26)
-% - W is in M_2^c; E[(W_t - W_s)^2 | F_s] = t - s, hence W_t^2 - t is a
-%   martingale.
-% - Say that this means <W>_t = t and refer to Section 5.4 (sec:qv-bm),
-%   where the name and the proof are given.
+We now turn the properties found in Section~\ref{sec:rw-to-bm} into a
+definition.
+
+\begin{definition}[{Brownian motion; \cite[Definition~2.1.1]{KS}}]
+\label{def:bm}
+A (standard, one-dimensional) \emph{Brownian motion} is a continuous,
+adapted process $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ on a probability
+space $(\Omega, \F, \Prob)$ such that $W_0 = 0$ a.s.\ and, for every
+$0 \le s < t$, the increment $W_t - W_s$ is independent of $\F_s$ and
+normally distributed with mean $0$ and variance $t - s$.
+\end{definition}
+
+\paragraph{The filtration is part of the definition.}
+Feature (a) speaks of ``everything up to time $s$'', and the filtration
+$\{\F_t\}$ is where we say what ``everything'' is. The smallest choice is
+the natural filtration $\mathcal{F}^W_t = \sigma(W_u;\ 0 \le u \le t)$.
+If we are given only the process $\{W_t\}$, with no filtration, and we know
+that it is continuous, $W_0 = 0$ a.s., and for every
+$0 = t_0 < t_1 < \dots < t_n$ the increments $W_{t_j} - W_{t_{j-1}}$,
+$j = 1, \ldots, n$, are independent, and $W_t - W_s \sim N(0, t - s)$ for
+all $0 \le s < t$, then
+$W_t - W_s$ is independent of $\mathcal{F}^W_s$
+(Lemma~\ref{lem:indep-incr} in Appendix~\ref{app:proofs-sec3}), so
+$\{W_t, \mathcal{F}^W_t\}$ is a Brownian motion. But a larger filtration
+is allowed, and sometimes needed: if $\mathcal{F}^W_t \subseteq \F_t$ for
+all $t$ and $W_t - W_s$ is independent of $\F_s$, then $\{W_t, \F_t\}$ is
+again a Brownian motion \cite[p.~48]{KS}. Karatzas and Shreve give an
+equation that has no solution at all unless $W$ is a Brownian motion with
+respect to a filtration strictly larger than $\{\mathcal{F}^W_t\}$
+\cite[Example~5.3.5]{KS}; this is why the filtration is left free in the
+definition. Finally, our standing assumption is that filtrations satisfy
+the usual conditions (Definition~\ref{def:usual}). The natural filtration
+of $W$ does not, but its augmentation by the null sets does, and $W$ stays
+a Brownian motion for it; we come back to this in
+Section~\ref{sec:bm-filtration} \cite[Section~2.7]{KS}.
+
+\paragraph{Elementary properties.}
+
+\begin{proposition}
+\label{prop:bm-elementary}
+Let $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ be a Brownian motion.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Moments.} For $s, t \ge 0$,
+        $\E W_t = 0$, $\E W_t^2 = t$ and $\E[W_s W_t] = s \wedge t$.
+  \item \emph{Stationary independent increments.} For
+        $0 = t_0 < t_1 < \dots < t_n$ the increments
+        $W_{t_1} - W_{t_0}, \ldots, W_{t_n} - W_{t_{n-1}}$ are independent,
+        and $W_{t_j} - W_{t_{j-1}} \sim N(0, t_j - t_{j-1})$ depends on
+        the interval only through its length.
+  \item \emph{Martingale.} $W \in \mathcal{M}_2^c$,
+        and $W_t^2 - t$ is a martingale. More precisely, for
+        $0 \le s \le t$,
+        \[
+          \E[W_t - W_s \mid \F_s] = 0 ,
+          \qquad
+          \E\bigl[(W_t - W_s)^2 \bigm| \F_s\bigr]
+          = \E\bigl[W_t^2 - W_s^2 \bigm| \F_s\bigr] = t - s .
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $W_0 = 0$ a.s., $W_t = W_t - W_0 \sim N(0, t)$, which gives the
+first two identities. For $s \le t$ write
+$W_s W_t = W_s^2 + W_s (W_t - W_s)$; $W_s$ is $\F_s$-measurable and
+$W_t - W_s$ is independent of $\F_s$, so
+$\E[W_s (W_t - W_s)] = \E W_s\, \E[W_t - W_s] = 0$ and
+$\E[W_s W_t] = \E W_s^2 = s$.
+
+(ii) The law of each increment is given in the definition. For the
+independence, the increments up to time $t_{j-1}$ are
+$\F_{t_{j-1}}$-measurable, because $W$ is adapted, while
+$W_{t_j} - W_{t_{j-1}}$ is independent of $\F_{t_{j-1}}$; so each
+increment is independent of all the earlier ones together, and by
+induction on $n$ the $n$ increments are independent.
+
+(iii) $W$ is continuous and adapted with $W_0 = 0$ and
+$\E W_t^2 = t < \infty$. For $s \le t$, by
+Proposition~\ref{prop:cond-exp}(iv),
+$\E[W_t - W_s \mid \F_s] = \E[W_t - W_s] = 0$, that is
+$\E[W_t \mid \F_s] = W_s$: $W$ is a martingale, hence
+$W \in \mathcal{M}_2^c$. Next,
+$W_t^2 - W_s^2 = (W_t - W_s)^2 + 2 W_s (W_t - W_s)$. Conditioning on
+$\F_s$, we take $W_s$ out (Proposition~\ref{prop:cond-exp}(ii)) and use
+independence for the increment:
+\[
+  \E\bigl[W_t^2 - W_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(W_t - W_s)^2\bigr] + 2 W_s\, \E[W_t - W_s] = t - s .
+\]
+Hence $\E[W_t^2 - t \mid \F_s] = W_s^2 - s$.
+\end{proof}
+
+\begin{remark}
+Property (iii) is the precise form of features (a) and (c) together: the conditional
+variance of the displacement over $(s, t]$, given the past, is $t - s$.
+It says that the quadratic variation of $W$ is $\qv{W}_t = t$
+\cite[p.~48]{KS}; the name and the general statement are in
+Section~\ref{sec:qv-bm}, and this identity is the heart of the It\^o
+isometry in Section~\ref{sec:ito-integral}.
+\end{remark}
+
+\paragraph{Several dimensions.}
+
+\begin{definition}[{\cite[Definition~2.5.1]{KS}}]
+\label{def:bm-d}
+A \emph{$d$-dimensional Brownian motion} is a continuous, adapted
+$\R^d$-valued process $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ with
+$W_0 = 0$ a.s.\ such that, for $0 \le s < t$, the increment $W_t - W_s$
+is independent of $\F_s$ and normally distributed with mean $0$ and
+covariance matrix $(t - s) I_d$.
+\end{definition}
+
+For $d = 1$ this is Definition~\ref{def:bm}. Each component $W^k$ of a
+$d$-dimensional Brownian motion is a one-dimensional Brownian motion with
+respect to $\{\F_t\}$, and the components of an increment are
+independent, being jointly normal with zero covariances. Conversely,
+$d$ independent one-dimensional Brownian motions form a $d$-dimensional
+one with respect to the filtration they generate together
+(Lemma~\ref{lem:indep-incr}; \cite[Section~3.3]{Evans}).
+
+For a $d$-dimensional Brownian motion, (i)--(iii) of
+Proposition~\ref{prop:bm-elementary} apply to each component, and (ii)
+holds for the $\R^d$-valued increments themselves, with the same proof.
+Moreover $\E[W^k_s W^l_t] = (s \wedge t)\,\delta_{kl}$, and
+for $k \ne l$ the product $W^k_t W^l_t$ is a martingale: the same
+computation as in (iii) gives
+$\E[W^k_t W^l_t - W^k_s W^l_s \mid \F_s]
+ = \E[(W^k_t - W^k_s)(W^l_t - W^l_s)] = 0$,
+since increments of different components are independent with mean $0$.
+
+\paragraph{The Gauss kernel.}
+For $\Delta t > 0$ and $x, y \in \R^d$ put
+\begin{equation}
+  p(y \mid x, \Delta t) \triangleq \frac{1}{(2\pi \Delta t)^{d/2}}\,
+  \exp\Bigl(-\frac{|y - x|^2}{2\Delta t}\Bigr) ;
+  \label{eq:gauss-kernel}
+\end{equation}
+in one dimension,
+\[
+  p(y \mid x, \Delta t) = \frac{1}{\sqrt{2\pi \Delta t}}\,
+  \exp\Bigl(-\frac{(y - x)^2}{2\Delta t}\Bigr) .
+\]
+We write it as a conditional density, and this is how it should be read:
+$p(y \mid x, \Delta t)\,\dd y$ is the frequency with which a particle that is at
+$x$ is found near $y$ a time $\Delta t$ later. Indeed, given $\F_t$, the position
+at time $t + \Delta t$ is $W_{t+\Delta t} = W_t + (W_{t+\Delta t} - W_t)$,
+the known position plus an increment independent of $\F_t$ with law
+$N(0, \Delta t\, I_d)$; so, conditionally on $W_t = x$, the position
+$W_{t+\Delta t}$ has density $p(\cdot \mid x, \Delta t)$. This is the
+\emph{transition density} of Brownian motion. It depends on the times
+only through the elapsed time $\Delta t$, and on the points only through
+the displacement $y - x$: the moves of the particle look the same at
+every time and from every position. Applying the transition density at
+successive times gives all the finite-dimensional distributions: for
+$0 < t_1 < \dots < t_n$ and Borel sets $A_1, \ldots, A_n \subseteq \R^d$,
+\begin{multline}
+  \Prob[W_{t_1} \in A_1, \ldots, W_{t_n} \in A_n] \\
+  = \int_{A_1} \!\!\cdots\! \int_{A_n}
+    p(x_1 \mid 0, t_1)\, p(x_2 \mid x_1, t_2 - t_1) \cdots \\
+    \cdots p(x_n \mid x_{n-1}, t_n - t_{n-1})\; \dd x_n \cdots \dd x_1 .
+  \label{eq:bm-fdd}
+\end{multline}
+Indeed, the increments $Y_j \triangleq W_{t_j} - W_{t_{j-1}}$,
+$j = 1, \ldots, n$ (with $t_0 = 0$), are independent
+(Proposition~\ref{prop:bm-elementary}(ii)) with densities
+$p(y_j \mid 0, t_j - t_{j-1})$, so the joint density of
+$(Y_1, \ldots, Y_n)$ at $(y_1, \ldots, y_n)$ is the product of these.
+The change of variables $x_j = y_1 + \dots + y_j$, that is
+$y_j = x_j - x_{j-1}$ with $x_0 = 0$, has Jacobian $1$, and
+$p(x_j - x_{j-1} \mid 0, \Delta t) = p(x_j \mid x_{j-1}, \Delta t)$
+by~\eqref{eq:gauss-kernel}; so the product becomes the integrand
+of~\eqref{eq:bm-fdd} \cite[Section~3.2]{Evans},
+\cite[(2.2.5)--(2.2.6)]{KS}. Conversely, \eqref{eq:bm-fdd} for all $n$
+and all times is equivalent to the increments being independent and
+$N(0, (t_j - t_{j-1}) I_d)$. So \eqref{eq:bm-fdd} describes the law of
+Brownian motion completely, and this law is the same for every Brownian
+motion, whatever the probability space and the filtration. It is this
+law that the constructions of Section~\ref{sec:bm-construction} have to
+produce. (Karatzas and Shreve write the kernel as $p(t; x, y)$, Evans as
+$g(y, t \mid x)$.)
+
+\begin{remark}
+For fixed $x$ the kernel, as a function of the elapsed time $\Delta t$
+and of $y$, solves the heat equation
+$\partial_{\Delta t}\, p = \tfrac12\, \Delta_y p$: the density of $W_t$
+spreads out in time exactly like heat. This is the first sign of the link
+between Brownian motion and partial differential equations, which
+Section~\ref{sec:langevin} takes up for the Langevin equation; Einstein's
+1905 argument went this way, from the heat equation to the Gaussian law
+\cite[Section~3.1]{Evans}.
+\end{remark}
+
+\subsection{Existence: two constructions}
+\label{sec:bm-construction}
+% PLAN (2026-11-28)
+% - Open with: existence first proved by Wiener (1923); hence "Wiener
+%   process" and the letter W (moved here from the 3.2 draft).
+% - Construction 1: Daniell-Kolmogorov consistency theorem (K&S Thm 2.2.2)
+%   gives a process with the law (eq:bm-fdd); Kolmogorov-Centsov
+%   (K&S Thm 2.2.8) gives a continuous modification. By-product: paths
+%   locally Holder of every order < 1/2 (K&S Remark 2.2.12), used in 3.4.
+% - Construction 2: Levy-Ciesielski via Haar functions (K&S Section 2.3,
+%   Evans Section 3.3).
 
 \subsection{How rough are the paths?}
+\label{sec:bm-rough}
 % PLAN (approved 2026-11-26)
 % - Increments over \Delta t have size \sqrt{\Delta t}, much bigger than
 %   \Delta t: paths are nowhere differentiable (heuristic; K&S Thm 2.9.18
@@ -133,9 +315,39 @@ section.
 % - Conclusion: (dW_t)^2 = dt.
 % - (dW)^2 = dt and the Euler-Maruyama/Gaussian-jump remark removed from
 %   3.1; Section 8 may pick up Euler-Maruyama.
+% - Holder continuity of order < 1/2 comes from Construction 1 (3.3).
+% - Nowhere differentiability: Evans Section 3.4 has a short proof; K&S Thm 2.9.18.
+
+\subsection{Weak convergence and Wiener measure}
+\label{sec:wiener-measure}
+% PLAN (2026-11-28) -- OPTIONAL: Sections 3.5-3.7 can be skipped for the
+% Ito integral and the Langevin equation; say so in one sentence at the
+% start of 3.5 and in WHAT TO REMEMBER.
+% - K&S Section 2.4: C[0,oo), Wiener measure, Donsker's theorem
+%   (K&S Thm 2.4.20) makes the limit of Section 3.1 precise (the linearly
+%   interpolated walk).
+
+\subsection{The Markov property and the Brownian family}
+\label{sec:bm-markov}
+% PLAN (2026-11-28) -- OPTIONAL
+% - K&S Section 2.5. Brownian motion starting at x is x + W (W_0 = 0);
+%   the Brownian family {P^x}; definitions of Markov process and Markov
+%   family; the Gauss kernel of 3.2 is the transition density.
+% - Stop before the strong Markov property (needs stopping times).
+
+\subsection{The Brownian filtration}
+\label{sec:bm-filtration}
+% PLAN (2026-11-28) -- OPTIONAL
+% - K&S Section 2.7. The augmentation of F^W by the null sets of F (the
+%   notes' convention, Section 2) is right-continuous and W stays a
+%   Brownian motion for it; proof with the Markov property only, drafted in
+%   scratch.tex (wb:aug-right-cont). Blumenthal's 0-1 law (K&S Thm 2.7.17).
+% - Closes the forward references from 3.2 and from Section 2
+%   (txt:augmentation; revision-list item 24).
 
 % WHAT TO REMEMBER (draft)
 % - Brownian increments over a time step \Delta t have size \sqrt{\Delta t}.
 % - Squared increments add up to elapsed time: (dW_t)^2 = dt.
 % - Paths have infinite length (variation) on every interval, so classical
 %   integration fails.
+% - Sections 3.5-3.7 are optional for the Ito integral and the SDE.

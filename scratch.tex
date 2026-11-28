@@ -72,6 +72,15 @@
 \newcommand{\new}[1]{{\color{titleblue}#1}}
 \newcommand{\why}[1]{\par\noindent{\small\emph{Change:} #1}\par}
 
+% All displays here are \tag'ged, so the equation counter does not move
+% and hyperref would give them all the anchor equation.1; a hidden
+% counter gives each display its own anchor (visible tags unchanged).
+\newcounter{wbHeq}
+\renewcommand{\theHequation}{wb.\arabic{wbHeq}}
+\AddToHook{env/equation/begin}{\stepcounter{wbHeq}}
+\AddToHook{env/multline/begin}{\stepcounter{wbHeq}}
+\AddToHook{env/align/begin}{\stepcounter{wbHeq}}
+
 % Short header of every entry
 \newcommand{\question}[1]{\par\noindent\textbf{Question.} #1\par}
 \newcommand{\answer}[1]{\par\noindent\textbf{Short answer.} #1\par}
@@ -88,163 +97,1001 @@
 \tableofcontents
 
 % ===============================================================
-\section{Section 3.2 (Definition): draft}
+\section{Section 3.2 (Definition): Version D --- new structure}
 \label{wb:draft-ch3-2}
 
-A first draft of Section~3.2 from the Planner, typeset as it would appear
-in the notes. There are two decisions: D1 (how much to say about
-existence) and D2 (whether to keep ``Several dimensions''). The draft
-below shows D1 Version~A and keeps the ``Several dimensions'' paragraph;
-the alternatives follow it. New labels (\texttt{sec:bm-def},
-\texttt{def:bm}, \texttt{sec:bm-mart}, \texttt{sec:bm-rough}) are written
-as plain numbers here. The table in Section~\ref{wb:ch3-2-choices} lists
-the choices.
+\textbf{Order for 3.2:} lead-in (Version A) $\to$ definition with
+filtration $\to$ the filtration $\to$ elementary properties $\to$
+$d$-dimensional definition $\to$ Gauss kernel in $\R^d$ with the case
+$d = 1$ $\to$ heat-equation remark.
 
-\begin{draft}{Draft of 3.2 (with D1 Version A)}
-{\large\bfseries 3.2\quad Definition}
+Below is the Planner's complete proposed text of subsection~3.2, typeset
+as it would appear in the notes; nothing has been changed in the notes.
+Numbers of definitions and propositions are those they would get in the
+notes; the two new equations are tagged (G) and (FD) here, because
+equation~(1) is the Langevin equation of the notes. Forward references to
+Sections~3.3, 3.5, 3.7 and~8 are written as plain numbers. The table in
+Section~\ref{wb:ch3-2-choices} lists the choices.
+
+\begin{draft}{Version D}
+{\large\bfseries 3.2\quad Definition and elementary properties}
 
 \smallskip
+The discrete model of Section~\ref{sec:rw-to-bm} led us, in the limit, to
+a continuous motion whose displacement over any time interval is
+independent of the past and normally distributed with mean zero and
+variance equal to the length of the interval. We take exactly these
+properties as the definition.
+
 \begingroup
-\renewcommand{\thedefinition}{3.1}
-\begin{definition}[{\cite[Definition~2.1.1]{KS}}]
-A (standard, one-dimensional) \emph{Brownian motion} is a continuous
-adapted process $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ with $W_0 = 0$
-a.s.\ such that, for $0 \le s < t$, the increment $W_t - W_s$ is
-independent of $\F_s$ and normally distributed with mean $0$ and
-variance $t - s$.
+\renewcommand{\thedefinition}{3.\arabic{definition}}
+\setcounter{definition}{0}
+\begin{definition}[{Brownian motion; \cite[Definition~2.1.1]{KS}}]
+\label{wb:def-bm}
+A (standard, one-dimensional) \emph{Brownian motion} is a continuous,
+adapted process $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ on a probability
+space $(\Omega, \F, \Prob)$ such that $W_0 = 0$ a.s.\ and, for every
+$0 \le s < t$, the increment $W_t - W_s$ is independent of $\F_s$ and
+normally distributed with mean $0$ and variance $t - s$.
 \end{definition}
-\addtocounter{definition}{-1}
+
+\paragraph{The filtration is part of the definition.}
+Feature (a) speaks of ``everything up to time $s$'', and the filtration
+$\{\F_t\}$ is where we say what ``everything'' is. The smallest choice is
+the natural filtration $\mathcal{F}^W_t = \sigma(W_u;\ 0 \le u \le t)$.
+If we are given only the process $\{W_t\}$, with no filtration, and we know
+that it is continuous, $W_0 = 0$ a.s., and its increments over disjoint
+intervals are independent with $W_t - W_s \sim N(0, t - s)$, then
+$W_t - W_s$ is independent of $\mathcal{F}^W_s$
+\cite[Problem~2.1.4]{KS}, so $\{W_t, \mathcal{F}^W_t\}$ is a Brownian
+motion. But a larger filtration is allowed, and sometimes needed:
+if $\mathcal{F}^W_t \subseteq \F_t$ for all $t$ and $W_t - W_s$ is
+independent of $\F_s$, then $\{W_t, \F_t\}$ is again a Brownian motion
+\cite[p.~48]{KS}. Karatzas and Shreve give an equation that
+has no solution at all unless $W$ is a Brownian motion with respect to a
+filtration strictly larger than $\{\mathcal{F}^W_t\}$
+\cite[Example~5.3.5]{KS}; this is why the filtration is left free in the
+definition. Finally, our standing assumption is that filtrations satisfy
+the usual conditions (Definition~\ref{def:usual}). The natural filtration
+of $W$ does not, but its augmentation by the null sets does, and $W$ stays
+a Brownian motion for it; we come back to this in Section~3.7
+\cite[Section~2.7]{KS}.
+
+\paragraph{Elementary properties.}
+
+\begin{proposition}
+\label{wb:prop-bm-elementary}
+Let $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ be a Brownian motion.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Moments.} For $s, t \ge 0$,
+        $\E W_t = 0$, $\E W_t^2 = t$ and $\E[W_s W_t] = s \wedge t$.
+  \item \emph{Stationary independent increments.} For
+        $0 = t_0 < t_1 < \dots < t_n$ the increments
+        $W_{t_1} - W_{t_0}, \ldots, W_{t_n} - W_{t_{n-1}}$ are independent,
+        and $W_{t_j} - W_{t_{j-1}} \sim N(0, t_j - t_{j-1})$ depends on
+        the interval only through its length.
+  \item \emph{Martingale.} \new{[C1, Version A.]} $W \in \mathcal{M}_2^c$,
+        and $W_t^2 - t$ is a martingale. More precisely, for
+        $0 \le s \le t$,
+        \[
+          \E[W_t - W_s \mid \F_s] = 0 ,
+          \qquad
+          \E\bigl[(W_t - W_s)^2 \bigm| \F_s\bigr]
+          = \E\bigl[W_t^2 - W_s^2 \bigm| \F_s\bigr] = t - s .
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\new{[C4, Version A.]}
+(i) Since $W_0 = 0$ a.s., $W_t = W_t - W_0 \sim N(0, t)$, which gives the
+first two identities. For $s \le t$ write
+$W_s W_t = W_s^2 + W_s (W_t - W_s)$; $W_s$ is $\F_s$-measurable and
+$W_t - W_s$ is independent of $\F_s$, so
+$\E[W_s (W_t - W_s)] = \E W_s\, \E[W_t - W_s] = 0$ and
+$\E[W_s W_t] = \E W_s^2 = s$.
+
+(ii) The law of each increment is given in the definition. For the
+independence, the increments up to time $t_{j-1}$ are
+$\F_{t_{j-1}}$-measurable, because $W$ is adapted, while
+$W_{t_j} - W_{t_{j-1}}$ is independent of $\F_{t_{j-1}}$; so each
+increment is independent of all the earlier ones together, and by
+induction on $n$ the $n$ increments are independent.
+
+(iii) $W$ is continuous and adapted with $W_0 = 0$ and
+$\E W_t^2 = t < \infty$. For $s \le t$, by
+Proposition~\ref{prop:cond-exp}(iv),
+$\E[W_t - W_s \mid \F_s] = \E[W_t - W_s] = 0$, that is
+$\E[W_t \mid \F_s] = W_s$: $W$ is a martingale, hence
+$W \in \mathcal{M}_2^c$. Next,
+$W_t^2 - W_s^2 = (W_t - W_s)^2 + 2 W_s (W_t - W_s)$. Conditioning on
+$\F_s$, we take $W_s$ out (Proposition~\ref{prop:cond-exp}(ii)) and use
+independence for the increment:
+\[
+  \E\bigl[W_t^2 - W_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(W_t - W_s)^2\bigr] + 2 W_s\, \E[W_t - W_s] = t - s .
+\]
+Hence $\E[W_t^2 - t \mid \F_s] = W_s^2 - s$.
+\end{proof}
+
+\begin{remark}
+Property (iii) is the precise form of feature (c): the conditional
+variance of the displacement over $(s, t]$, given the past, is $t - s$.
+It says that the quadratic variation of $W$ is $\qv{W}_t = t$
+\cite[p.~48]{KS}; the name and the general statement are in
+Section~\ref{sec:qv-bm}, and this identity is the heart of the It\^o
+isometry in Section~\ref{sec:ito-integral}.
+\end{remark}
+
+\paragraph{Several dimensions.}
+
+\begin{definition}[{\cite[Definition~2.5.1]{KS}}]
+\label{wb:def-bm-d}
+A \emph{$d$-dimensional Brownian motion} is a continuous, adapted
+$\R^d$-valued process $W = \{W_t, \F_t;\ 0 \le t < \infty\}$ with
+$W_0 = 0$ a.s.\ such that, for $0 \le s < t$, the increment $W_t - W_s$
+is independent of $\F_s$ and normally distributed with mean $0$ and
+covariance matrix $(t - s) I_d$.
+\end{definition}
+
+For $d = 1$ this is Definition~\ref{wb:def-bm}. Each component $W^k$ of a
+$d$-dimensional Brownian motion is a one-dimensional Brownian motion with
+respect to $\{\F_t\}$, and the components of an increment are
+independent, being jointly normal with zero covariances. Conversely,
+$d$ independent one-dimensional Brownian motions form a $d$-dimensional
+one with respect to the filtration they generate together
+\cite[Section~3.3]{Evans}.
+
+For a $d$-dimensional Brownian motion, (i)--(iii) of
+Proposition~\ref{wb:prop-bm-elementary} apply to each
+component. Moreover $\E[W^k_s W^l_t] = (s \wedge t)\,\delta_{kl}$, and
+for $k \ne l$ the product $W^k_t W^l_t$ is a martingale: the same
+computation as in (iii) gives
+$\E[W^k_t W^l_t - W^k_s W^l_s \mid \F_s]
+ = \E[(W^k_t - W^k_s)(W^l_t - W^l_s)] = 0$,
+since increments of different components are independent with mean $0$.
+
+\paragraph{The Gauss kernel.}
+For $\Delta t > 0$ and $x, y \in \R^d$ put
+\begin{equation}
+  p(y \mid x, \Delta t) \triangleq \frac{1}{(2\pi \Delta t)^{d/2}}\,
+  \exp\Bigl(-\frac{|y - x|^2}{2\Delta t}\Bigr) ;
+  \tag{G}\label{wb:eq-gauss-kernel}
+\end{equation}
+in one dimension,
+\[
+  p(y \mid x, \Delta t) = \frac{1}{\sqrt{2\pi \Delta t}}\,
+  \exp\Bigl(-\frac{(y - x)^2}{2\Delta t}\Bigr) .
+\]
+We write it as a conditional density, and this is how it should be read:
+$p(y \mid x, \Delta t)\,\dd y$ is the frequency with which a particle that is at
+$x$ is found near $y$ a time $\Delta t$ later. Indeed, given $\F_t$, the position
+at time $t + \Delta t$ is $W_{t+\Delta t} = W_t + (W_{t+\Delta t} - W_t)$,
+the known position plus an increment independent of $\F_t$ with law
+$N(0, \Delta t\, I_d)$; so, conditionally on $W_t = x$, the position
+$W_{t+\Delta t}$ has density $p(\cdot \mid x, \Delta t)$. This is the \emph{transition density} of Brownian
+motion. It depends on the times only through the elapsed time $\Delta t$, and on
+the points only through the displacement $y - x$: the moves of the
+particle look the same at every time and from every position. Applying
+the transition density at successive times gives all the
+finite-dimensional distributions: for $0 < t_1 < \dots < t_n$ and Borel
+sets $A_1, \ldots, A_n \subseteq \R^d$,
+\begin{multline}
+  \Prob[W_{t_1} \in A_1, \ldots, W_{t_n} \in A_n] \\
+  = \int_{A_1} \!\!\cdots\! \int_{A_n}
+    p(x_1 \mid 0, t_1)\, p(x_2 \mid x_1, t_2 - t_1) \cdots \\
+    \cdots p(x_n \mid x_{n-1}, t_n - t_{n-1})\; \dd x_n \cdots \dd x_1 .
+  \tag{FD}\label{wb:eq-bm-fdd}
+\end{multline}
+Indeed, the increments $W_{t_1}, W_{t_2} - W_{t_1}, \ldots,
+W_{t_n} - W_{t_{n-1}}$ are independent (Proposition~\ref{wb:prop-bm-elementary}(ii)) with densities
+$p(\cdot \mid 0, t_j - t_{j-1})$, so their joint density is the product
+of these; the change of variables $x_j = y_1 + \dots + y_j$ has
+Jacobian $1$ and turns the product into the integrand
+of~\eqref{wb:eq-bm-fdd} \cite[Section~3.2]{Evans},
+\cite[(2.2.5)--(2.2.6)]{KS}. Conversely, \eqref{wb:eq-bm-fdd} for all $n$
+and all times is equivalent to the increments being independent and
+$N(0, (t_j - t_{j-1}) I_d)$. So \eqref{wb:eq-bm-fdd} describes the law of
+Brownian motion completely, and this law is the same for every Brownian
+motion, whatever the probability space and the filtration. It is this
+law that the constructions of Section~3.3 have to produce. (Karatzas and
+Shreve write the kernel as $p(t; x, y)$, Evans as $g(y, t \mid x)$.)
+
+\begin{remark}
+\new{[C3, Version A: keep.]}
+For fixed $x$ the kernel, as a function of the elapsed time $\Delta t$
+and of $y$, solves the heat equation
+$\partial_{\Delta t}\, p = \tfrac12\, \Delta_y p$: the density of $W_t$ spreads
+out in time exactly like heat. This is the first sign of the link between
+Brownian motion and partial differential equations, which Section~8 takes
+up for the Langevin equation; Einstein's 1905 argument went this way, from
+the heat equation to the Gaussian law \cite[Section~3.1]{Evans}.
+\end{remark}
 \endgroup
-
-Each clause is one of the features of the physical picture, in the
-form the discrete model of Section~\ref{sec:rw-to-bm} gave them.
-Independence of $W_t - W_s$ from $\F_s$ is feature (a): the move after
-time $s$ is independent of everything known at time $s$, the present
-position included. Mean $0$ is feature (b). Variance $t - s$ is
-feature (c) with the scale $c = 1$, and the normal law is what the
-central limit theorem produced. Continuity of the paths is the
-remaining requirement, that a real particle does not jump.
-
-\begin{intuition}
-Over a short interval of length $\Delta t$ the increment
-$W_{t + \Delta t} - W_t$ is fresh $N(0, \Delta t)$ noise, independent
-of everything before $t$, of typical size $\sqrt{\Delta t}$. This is
-much larger than $\Delta t$: over a time step of $10^{-4}$ the
-particle moves about $10^{-2}$. Almost everything that follows, from
-the roughness of the paths (Section~3.4) to the rule
-$(\dd W_t)^2 = \dd t$ of the title page, comes from this one fact.
-\end{intuition}
-
-Taking $0 = t_0 < t_1 < \dots < t_n$ and applying the definition to
-each $[t_{j-1}, t_j]$, the increments $W_{t_j} - W_{t_{j-1}}$,
-$j = 1, \ldots, n$, are independent, and each is
-$N(0, t_j - t_{j-1})$: the distribution of an increment depends on the
-interval only through its length. One says that $W$ has
-\emph{stationary independent increments}.
-
-\paragraph{The filtration.}
-The filtration is part of the definition, as it was for martingales.
-If only the process $W$ is given, we may use its natural filtration:
-when the increments over non-overlapping intervals are independent,
-$W_t - W_s$ is automatically independent of $\F^W_s$
-\cite[Problem~2.1.4]{KS}, so $\{W_t, \F^W_t\}$ is a Brownian motion.
-A larger filtration is also allowed, as long as the increments of $W$
-stay independent of it. This is the situation of the example in
-Section~\ref{sec:filtrations}: $\F_t = \sigma(X_0, W_s;\ 0 \le s \le t)$
-with $X_0$ independent of $W$, where $W$ remains a Brownian motion and
-$X_0$ is known from the start. Such larger filtrations are exactly
-what stochastic differential equations need, since the solution has
-to be adapted and its starting point is not a function of $W$. Finally,
-the standing assumptions of Section~\ref{sec:filtrations} ask for the
-usual conditions; for Brownian motion they are met by the augmented
-natural filtration, which is right-continuous
-\cite[Proposition~2.7.7]{KS}, and $W$ is still a Brownian motion with
-respect to it.
-
-\paragraph{Existence.}
-The definition lists properties; it does not say that a process with
-them exists. That it does was first proved by Wiener in 1923, which is
-why Brownian motion is also called the \emph{Wiener process} and
-denoted by $W$. \new{[D1, Version A:]} Karatzas and Shreve give three
-constructions. One writes down the finite-dimensional distributions
-forced by the definition and builds a process with them, then shows it
-has a continuous modification \cite[Section~2.2]{KS}; one expands the
-path in a random series of simple functions \cite[Section~2.3]{KS}; and
-one shows that the random walks of Section~\ref{sec:rw-to-bm} converge,
-as random continuous functions, to a limit with the required properties
-\cite[Section~2.4]{KS}. We take existence for granted and use only the
-properties in the definition. The paths of $W$ are continuous, but they
-are nowhere differentiable; we look at this in Section~3.4.
-
-\paragraph{Several dimensions.} \new{[D2, Version A: keep.]}
-A $d$-dimensional Brownian motion is a continuous adapted process
-$W = (W^1, \ldots, W^d)$ with values in $\R^d$, $W_0 = 0$ a.s., such
-that for $0 \le s < t$ the increment $W_t - W_s$ is independent of
-$\F_s$ and normally distributed with mean $0$ and covariance matrix
-$(t - s)\,I_d$ \cite[Definition~2.5.1]{KS}. Equivalently, the
-components $W^1, \ldots, W^d$ are independent one-dimensional Brownian
-motions with respect to the same filtration. This is the noise in the
-Langevin equation~\eqref{eq:langevin-sde} when $U$ is a function on
-$\R^d$.
+\setcounter{definition}{0}
 \end{draft}
-\why{3.2 follows the approved plan. The ``may be larger'' point is
-supported by the example of Section~\ref{sec:filtrations} and K\&S's remark
-after Definition~2.1.1 (not by Problem~2.1.4, which is used for the
-natural filtration). Wiener, the letter $W$ and the ``nowhere smooth''
-pointer are the facts moved out of the introduction.}
+\why{the order you asked for. Labels in the notes would be
+\texttt{sec:bm-def}, \texttt{def:bm}, \texttt{eq:gauss-kernel},
+\texttt{eq:bm-fdd}, \texttt{prop:bm-elementary}, \texttt{def:bm-d}. The
+blue markers show where the choices C1, C3, C4 below act.}
 
 % ---------------------------------------------------------------
-\subsection{D1: how much to say about existence}
-
-\begin{draft}{D1, Version A (three constructions, as in the draft above)}
-\ldots{} denoted by $W$. Karatzas and Shreve give three constructions.
-One writes down the finite-dimensional distributions forced by the
-definition and builds a process with them, then shows it has a
-continuous modification \cite[Section~2.2]{KS}; one expands the path in a
-random series of simple functions \cite[Section~2.3]{KS}; and one shows
-that the random walks of Section~\ref{sec:rw-to-bm} converge, as random
-continuous functions, to a limit with the required properties
-\cite[Section~2.4]{KS}. We take existence for granted and use only the
-properties in the definition. The paths of $W$ are continuous, but they
-are nowhere differentiable; we look at this in Section~3.4.
-\end{draft}
-\why{names the three routes, so the reader sees how the random walk of
-3.1 fits in.}
-
-\begin{draft}{D1, Version B (one sentence)}
-\ldots{} denoted by $W$. For the constructions see
-\cite[Sections~2.2--2.4]{KS}; one of them makes the convergence of the
-random walks of Section~\ref{sec:rw-to-bm} precise. We take existence for
-granted and use only the properties in the definition. The paths of $W$
-are continuous, but they are nowhere differentiable; we look at this in
-Section~3.4.
-\end{draft}
-\why{shorter; the details stay in K\&S.}
-
-% ---------------------------------------------------------------
-\subsection{D2: the paragraph ``Several dimensions''}
-
-\begin{itemize}
-  \item \textbf{Version A}: keep the paragraph in 3.2, as in the draft.
-  \item \textbf{Version B}: drop ``Several dimensions'' from 3.2, and
-    mention the $d$-dimensional case only in Section~\ref{sec:langevin},
-    where the Langevin equation is in $\R^d$.
-\end{itemize}
-
-% ---------------------------------------------------------------
-\needspace{10\baselineskip}
+\needspace{16\baselineskip}
 \subsection{Your choices}
 \label{wb:ch3-2-choices}
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
-  Decision & Topic & Options \\
+  Choice & Topic & Options \\
   \hline
-  D1 & existence & A (three constructions) / B (one sentence) \\
-  D2 & several dimensions & A (keep in 3.2) / B (only in Section 8) \\
+  C1 & martingale property & A (item (iii), no separate 3.3; Planner's pick) \\
+     &                     & B (separate short subsection) \\
+  C3 & heat-equation remark & A (keep) / B (drop) \\
+  C4 & proofs of the properties & A (short proofs; Planner's pick) \\
+     &                          & B (statements with citations only) \\
   Comments & on the draft & \makebox[5cm]{\hrulefill}
 \end{tabular}
 \end{center}
+% ===============================================================
+\section{Right-continuity of the augmented Brownian filtration (draft for Section 3.7)}
+\label{wb:aug-right-cont}
+
+\question{Why does the augmentation
+$\mathcal{G}_t = \sigma(\mathcal{F}^W_t \cup \mathcal{N})$ of the natural
+filtration of $W$ satisfy the usual conditions, and why is $W$ still a
+Brownian motion for it? (Claim in Section~\ref{wb:draft-ch3-2}; the proof
+is planned as Section~3.7, Brownian filtration.)}
+
+\answer{By the Markov property, the future after $t + \varepsilon$ depends
+on the past only through $W_{t+\varepsilon}$, and $W_{t+\varepsilon} \to
+W_t$ as $\varepsilon \downarrow 0$. So peeking an instant past $t$ tells
+nothing new about the future, and every event of $\mathcal{F}^W_{t+}$
+coincides with an event of $\mathcal{F}^W_t$ up to a null set. Since
+$\mathcal{G}_t$ contains all null sets, it is right-continuous. Null sets
+do not affect independence, so $W$ remains a Brownian motion.}
+
+\subsection*{Setting and plan}
+$W$ is a one-dimensional Brownian motion on $(\Omega, \F, \Prob)$
+(Definition~\ref{wb:def-bm}) with continuous paths. We use only its natural
+filtration $\mathcal{F}^W_t = \sigma(W_u;\ 0 \le u \le t)$, for which $W$ is
+a Brownian motion \cite[Problem~2.1.4]{KS}. Write
+$\mathcal{F}^W_{t+} = \bigcap_{\varepsilon > 0} \mathcal{F}^W_{t+\varepsilon}$
+and $\mathcal{F}^W_\infty = \sigma\bigl(\bigcup_{t} \mathcal{F}^W_t\bigr)$.
+As in Section~\ref{sec:filtrations}, $\mathcal{N} = \{A \in \F;\ \Prob(A) = 0\}$,
+and the augmented filtration is
+\[
+  \mathcal{G}_t \triangleq \sigma(\mathcal{F}^W_t \cup \mathcal{N}),
+  \qquad 0 \le t < \infty .
+\]
+(K\&S \cite[Definition~2.7.2]{KS} augment only with the null sets of
+$\mathcal{F}^W_\infty$. With all null sets of $\F$, as in the notes, every
+step below is the same.)
+
+Plan: Steps~1--2 use the Markov property to show that conditioning on
+$\mathcal{F}^W_{t+}$ and on $\mathcal{F}^W_t$ gives the same result.
+Step~3 deduces $\mathcal{G}_{t+} = \mathcal{G}_t$, Step~4 shows that $W$ is
+a Brownian motion for $\{\mathcal{G}_t\}$, and Step~5 concludes. No stopping
+times are used.
+
+\subsection*{Step 0. A tool: what adding null sets does}
+\begin{lemma}[{\cite[Problem~2.7.3]{KS}}]
+For a sub-$\sigma$-field $\mathcal{H} \subseteq \F$,
+\[
+  \sigma(\mathcal{H} \cup \mathcal{N})
+  = \{A \in \F;\ A \triangle B \in \mathcal{N}
+      \text{ for some } B \in \mathcal{H}\} .
+\]
+\end{lemma}
+\begin{proof}
+Call the right side $\mathcal{H}'$. It contains $\mathcal{H}$ (take $B = A$)
+and $\mathcal{N}$ (take $B = \emptyset$). It is a $\sigma$-field: it
+contains $\Omega$; $A^c \triangle B^c = A \triangle B$; and
+$\bigl(\bigcup_n A_n\bigr) \triangle \bigl(\bigcup_n B_n\bigr) \subseteq
+\bigcup_n (A_n \triangle B_n)$, a countable union of null sets. Hence
+$\sigma(\mathcal{H} \cup \mathcal{N}) \subseteq \mathcal{H}'$. Conversely,
+$A = B \triangle (A \triangle B) \in \sigma(\mathcal{H} \cup \mathcal{N})$.
+\end{proof}
+So every event of $\mathcal{G}_t$ is an event of $\mathcal{F}^W_t$ changed
+on a null set, and it has the same probability. This is the precise form of
+the sentence on augmentation in Section~\ref{sec:filtrations}; in the
+notes the lemma will be stated in Appendix~A and referenced from that
+sentence.
+
+\subsection*{Step 1. The Markov property at time $t+$}
+\begin{lemma}\label{wb:aug-key}
+Fix $t \ge 0$. Let $Z$ be bounded and $\mathcal{F}^W_t$-measurable, let
+$t < t_1 < \dots < t_n$, let $g \colon \R^n \to \R$ be bounded and
+continuous, and put $Y = Z\, g(W_{t_1}, \ldots, W_{t_n})$. Then
+\begin{equation}
+  \E[Y \mid \mathcal{F}^W_{t+}] = \E[Y \mid \mathcal{F}^W_t]
+  \quad \text{a.s.} \tag{$\star$}
+\end{equation}
+\end{lemma}
+
+Two facts are used.
+
+\emph{(F1) The future increments are independent of the past.} For
+$r < t_1 < \dots < t_n$, the vector
+$(W_{t_1} - W_r, \ldots, W_{t_n} - W_r)$ is independent of
+$\mathcal{F}^W_r$. Indeed, put $t_0 = r$ and
+$\Delta_j = W_{t_j} - W_{t_{j-1}}$. For $A \in \mathcal{F}^W_r$, the event
+$A \cap \{\Delta_1 \in \Gamma_1, \ldots, \Delta_{n-1} \in \Gamma_{n-1}\}$
+lies in $\mathcal{F}^W_{t_{n-1}}$, and $\Delta_n$ is independent of
+$\mathcal{F}^W_{t_{n-1}}$, so by induction on $n$
+\[
+  \Prob(A \cap \{\Delta_1 \in \Gamma_1, \ldots, \Delta_n \in \Gamma_n\})
+  = \Prob(A) \prod_{j} \Prob(\Delta_j \in \Gamma_j)
+\]
+(as in Proposition~\ref{wb:prop-bm-elementary}(ii)). The vector is a
+linear function of $(\Delta_1, \ldots, \Delta_n)$.
+
+\emph{(F2) Freezing lemma.} Let $X$ be $\mathcal{H}$-measurable, let $D$ be
+an $\R^n$-valued random vector independent of $\mathcal{H}$, and let
+$\varphi$ be bounded and Borel on $\R \times \R^n$. Then
+$\E[\varphi(X, D) \mid \mathcal{H}] = \Phi(X)$ a.s., where
+$\Phi(x) = \E\, \varphi(x, D)$. For
+$\varphi(x, y) = \mathbf{1}_{A}(x)\mathbf{1}_{B}(y)$ both sides equal
+$\mathbf{1}_A(X)\, \Prob(D \in B)$ by
+Proposition~\ref{prop:cond-exp}(ii),(iv). The Dynkin System Theorem
+\cite[Theorem~2.1.3]{KS} extends this to indicators of all Borel sets, and
+linearity together with bounded limits extends it to all bounded Borel
+$\varphi$.
+
+\begin{proof}[Proof of Lemma~\ref{wb:aug-key}]
+For $0 \le \varepsilon < t_1 - t$ put
+\[
+  D_\varepsilon = (W_{t_1} - W_{t+\varepsilon}, \ldots,
+                   W_{t_n} - W_{t+\varepsilon}),
+  \qquad
+  \varphi_\varepsilon(x) = \E\, g(x + D_\varepsilon) ,
+\]
+where $x + D_\varepsilon$ means adding $x$ to every coordinate. Since
+$W_{t_j} = W_{t+\varepsilon} + (W_{t_j} - W_{t+\varepsilon})$, (F1) with
+$r = t + \varepsilon$ and (F2) with $\mathcal{H} = \mathcal{F}^W_{t+\varepsilon}$,
+$X = W_{t+\varepsilon}$ give the \emph{Markov property}
+\begin{equation}
+  \E[g(W_{t_1}, \ldots, W_{t_n}) \mid \mathcal{F}^W_{t+\varepsilon}]
+  = \varphi_\varepsilon(W_{t+\varepsilon}) .
+  \tag{M}
+\end{equation}
+Given the information at time $t + \varepsilon$, the law of the future
+depends only on the present position. For $\varepsilon = 0$, (M) reads
+$\E[g(\cdots) \mid \mathcal{F}^W_t] = \varphi_0(W_t)$.
+
+\emph{(i) Continuity.} If $\varepsilon_m \to \varepsilon$ and $x_m \to x$,
+then $\varphi_{\varepsilon_m}(x_m) \to \varphi_\varepsilon(x)$. Indeed,
+$x_m + D_{\varepsilon_m} \to x + D_\varepsilon$ at every $\omega$ because
+the paths are continuous. Since $g$ is bounded and continuous, the bounded
+convergence theorem applies. (Equivalently, $\varphi_\varepsilon$ is an
+integral against the Gauss kernel~\eqref{wb:eq-gauss-kernel}, which is
+continuous in time and space.)
+
+\emph{(ii) Let $\varepsilon \downarrow 0$.} Take $\varepsilon_m \downarrow 0$.
+Since $\mathcal{F}^W_{t+} \subseteq \mathcal{F}^W_{t+\varepsilon_m}$, the
+tower property (Proposition~\ref{prop:cond-exp}(iii)) and (M) give, for
+every $m$,
+\[
+  \E[g(\cdots) \mid \mathcal{F}^W_{t+}]
+  = \E[U_m \mid \mathcal{F}^W_{t+}] ,
+  \qquad U_m \triangleq \varphi_{\varepsilon_m}(W_{t+\varepsilon_m}) .
+\]
+By (i) and path continuity, $U_m \to \varphi_0(W_t)$ at every $\omega$, and
+$|U_m| \le \sup |g|$. So $U_m \to \varphi_0(W_t)$ in $L^2$ (bounded
+convergence), and by the $L^2$ contraction
+(Proposition~\ref{prop:cond-exp}(v)) the right side converges in $L^2$ to
+$\E[\varphi_0(W_t) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)$, since $W_t$
+is $\mathcal{F}^W_{t+}$-measurable. The left side does not depend on $m$, so
+\[
+  \E[g(\cdots) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)
+  = \E[g(\cdots) \mid \mathcal{F}^W_t] .
+\]
+
+\emph{(iii)} $Z$ is $\mathcal{F}^W_t$-measurable, hence also
+$\mathcal{F}^W_{t+}$-measurable. Taking it out on both sides
+(Proposition~\ref{prop:cond-exp}(ii)) gives~($\star$).
+\end{proof}
+
+\subsection*{Step 2. From special $Y$ to all events}
+\begin{lemma}\label{wb:aug-all}
+For every $A \in \mathcal{F}^W_\infty$,
+$\Prob[A \mid \mathcal{F}^W_{t+}] = \Prob[A \mid \mathcal{F}^W_t]$ a.s.
+\hfill($\star\star$)
+\end{lemma}
+\begin{proof}
+Let $\mathcal{L}$ be the collection of $A \in \mathcal{F}^W_\infty$ that
+satisfy~($\star\star$), and $\mathcal{P}$ the collection of events
+$\{W_{s_1} \in O_1, \ldots, W_{s_k} \in O_k\}$ with $k \ge 1$,
+$0 \le s_1 < \dots < s_k$ and $O_i \subseteq \R$ open.
+
+\emph{$\mathcal{P}$ is a $\pi$-system generating $\mathcal{F}^W_\infty$.}
+To intersect two such events, merge the lists of times and, at a common
+time, intersect the open sets. Open sets generate $\mathcal{B}(\R)$, so the
+events $\{W_s \in O\}$ generate $\sigma(W_s)$.
+
+\emph{$\mathcal{L}$ is a Dynkin system.} It contains $\Omega$. If
+$A \subseteq B$ are in $\mathcal{L}$, then $B \setminus A \in \mathcal{L}$,
+by linearity since $\mathbf{1}_{B \setminus A} = \mathbf{1}_B - \mathbf{1}_A$.
+If $A_k \uparrow A$ with $A_k \in \mathcal{L}$, then
+$\mathbf{1}_{A_k} \to \mathbf{1}_A$ in $L^2$, and
+Proposition~\ref{prop:cond-exp}(v) passes this to both sides.
+
+\emph{$\mathcal{P} \subseteq \mathcal{L}$.} For open $O$ let
+$h_m(x) = \min\{1, m \operatorname{dist}(x, \R \setminus O)\}$ (with
+$h_m \equiv 1$ if $O = \R$). Each $h_m$ is continuous with values in
+$[0,1]$, and $h_m \uparrow \mathbf{1}_O$. For
+$A = \bigcap_i \{W_{s_i} \in O_i\}$ put $U_m = \prod_i h^{(i)}_m(W_{s_i})$,
+so that $U_m \uparrow \mathbf{1}_A$. The factors with $s_i \le t$ form a
+bounded $\mathcal{F}^W_t$-measurable $Z$. The rest is a bounded continuous
+function of the $W_{s_i}$ with $s_i > t$; if there is none, $U_m$ is
+$\mathcal{F}^W_t$-measurable and ($\star$) is trivial. By
+Lemma~\ref{wb:aug-key},
+$\E[U_m \mid \mathcal{F}^W_{t+}] = \E[U_m \mid \mathcal{F}^W_t]$. Moreover
+$U_m \to \mathbf{1}_A$ in $L^2$ (bounded convergence), so by
+Proposition~\ref{prop:cond-exp}(v) the two sides converge in $L^2$ to the
+two sides of ($\star\star$). $L^2$ limits are a.s.\ unique.
+
+By the Dynkin System Theorem \cite[Theorem~2.1.3]{KS},
+$\mathcal{F}^W_\infty = \sigma(\mathcal{P}) \subseteq \mathcal{L}$.
+\end{proof}
+
+\subsection*{Step 3. The augmented filtration is right-continuous}
+\emph{(3a) $\mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$.} Let
+$A \in \mathcal{F}^W_{t+}$. Then $\Prob[A \mid \mathcal{F}^W_{t+}] = \mathbf{1}_A$,
+so by ($\star\star$) we have $\mathbf{1}_A = Y$ a.s., where $Y$ is an
+$\mathcal{F}^W_t$-measurable version of $\Prob[A \mid \mathcal{F}^W_t]$.
+Put $B = \{Y = 1\} \in \mathcal{F}^W_t$. Then
+$A \triangle B \subseteq \{\mathbf{1}_A \ne Y\}$, so
+$A \triangle B \in \mathcal{N}$, and $A \in \mathcal{G}_t$ by Step~0. In
+words: whatever can be decided an instant after $t$ agrees, up to a null
+set, with something decided at time $t$.
+
+\emph{(3b) $\mathcal{G}_{t+} \subseteq \mathcal{G}_t$.} Let
+$A \in \mathcal{G}_{t+} = \bigcap_n \mathcal{G}_{t+1/n}$. By Step~0 there
+are $B_n \in \mathcal{F}^W_{t+1/n}$ with $A \triangle B_n \in \mathcal{N}$.
+Let
+\[
+  B = \bigcap_{m \ge 1} \bigcup_{n \ge m} B_n
+  \qquad (\omega \in B_n \text{ for infinitely many } n).
+\]
+The unions decrease in $m$, so $B = \bigcap_{m \ge M} \bigcup_{n \ge m} B_n$
+for every $M$. This only uses $B_n$ with $n \ge M$, all in
+$\mathcal{F}^W_{t+1/M}$. Hence $B \in \mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$
+by (3a). Also $A \triangle B \subseteq \bigcup_n (A \triangle B_n) \in \mathcal{N}$:
+a point of $B \setminus A$ lies in some $B_n \setminus A$, and a point of
+$A \setminus B$ lies outside $B_n$ for large $n$, so in $A \setminus B_n$.
+Therefore $A = B \triangle (A \triangle B) \in \mathcal{G}_t$.
+
+Since always $\mathcal{G}_t \subseteq \mathcal{G}_{t+}$, we get
+$\mathcal{G}_{t+} = \mathcal{G}_t$ for every $t \ge 0$
+\cite[Proposition~2.7.7]{KS}.
+
+\subsection*{Step 4. $W$ is a Brownian motion for $\{\mathcal{G}_t\}$}
+Continuity, $W_0 = 0$ a.s.\ and the laws of the increments do not involve
+the filtration. $W$ is adapted, since $\mathcal{F}^W_t \subseteq \mathcal{G}_t$.
+For independence, let $s < t$, $A \in \mathcal{G}_s$ and $\Gamma$ Borel. By
+Step~0 there is $B \in \mathcal{F}^W_s$ with $A \triangle B \in \mathcal{N}$.
+The events $A \cap \{W_t - W_s \in \Gamma\}$ and
+$B \cap \{W_t - W_s \in \Gamma\}$ differ by a subset of $A \triangle B$, so
+\[
+  \Prob(A \cap \{W_t - W_s \in \Gamma\})
+  = \Prob(B \cap \{W_t - W_s \in \Gamma\})
+  = \Prob(B)\, \Prob(W_t - W_s \in \Gamma)
+  = \Prob(A)\, \Prob(W_t - W_s \in \Gamma) .
+\]
+So $W_t - W_s$ is independent of $\mathcal{G}_s$ \cite[Theorem~2.7.9]{KS}.
+
+\subsection*{Step 5. Conclusion}
+$\mathcal{N} \subseteq \mathcal{G}_0$ by construction, and $\{\mathcal{G}_t\}$
+is right-continuous by Step~3. So $\{\mathcal{G}_t\}$ satisfies the usual
+conditions (Definition~\ref{def:usual}), and $\{W_t, \mathcal{G}_t\}$ is a
+Brownian motion on it, as our standing assumptions require.
+
+A consequence is \emph{Blumenthal's zero--one law}
+\cite[Theorem~2.7.17]{KS}: every event of $\mathcal{F}^W_{0+}$ has
+probability $0$ or $1$. It follows from (3a) at $t = 0$, because
+$\mathcal{F}^W_0 = \sigma(W_0)$ and $W_0 = 0$ a.s. One application is that
+Brownian motion changes sign infinitely often in every interval
+$[0, \delta]$ \cite[Problem~2.7.18]{KS}.
+
+\begin{remark}
+K\&S state Proposition~2.7.7 for strong Markov processes, but the proof
+applies the strong Markov property only at a constant time $s$, where it
+is the ordinary Markov property~(M). Of Brownian motion the proof uses only
+(F1) and continuous paths. The same proof works in $\R^d$ with open sets of
+$\R^d$.
+\end{remark}
+
+% ===============================================================
+\section{Appendix A: proof of K\&S Problem 2.1.4 (draft)}
+\label{wb:draft-app-indep-incr}
+
+A new subsection of Appendix~A (\texttt{chapters/A-technical-remarks.tex}),
+to be placed between the $p$-variation subsection and ``Proofs for
+Section~5''. The 3.2 draft will then cite Lemma~\texttt{lem:indep-incr}
+instead of \cite[Problem~2.1.4]{KS}. New labels (\texttt{app:proofs-sec3},
+\texttt{thm:dynkin}, \texttt{lem:indep-incr}) carry the prefix
+\texttt{wb:} here; theorem numbers are those of this page, not of
+Appendix~A.
+
+\begin{draft}{Draft of the new subsection}
+{\large\bfseries A.2\quad Proofs for Section~\ref{sec:bm}}
+
+\smallskip
+Several arguments in Section~\ref{sec:bm} extend a property from a
+convenient class of events to the $\sigma$-field it generates. The tool
+is the Dynkin system theorem (also called the $\pi$--$\lambda$ theorem)
+\cite[Theorem~2.1.3]{KS}, \cite[Theorem~3.2]{Billingsley}.
+
+\begin{theorem}[Dynkin]
+\label{wb:thm-dynkin}
+Let $\mathcal{C}$ be a collection of subsets of $\Omega$ closed under
+pairwise intersection, and let $\mathcal{D} \supseteq \mathcal{C}$ be a
+collection of subsets of $\Omega$ such that
+(i) $\Omega \in \mathcal{D}$;
+(ii) $A, B \in \mathcal{D}$ and $B \subseteq A$ imply
+$A \setminus B \in \mathcal{D}$;
+(iii) $A_1 \subseteq A_2 \subseteq \cdots$ in $\mathcal{D}$ imply
+$\bigcup_n A_n \in \mathcal{D}$.
+Then $\sigma(\mathcal{C}) \subseteq \mathcal{D}$.
+\end{theorem}
+
+\begin{lemma}[{independent increments; \cite[Problem~2.1.4]{KS}}]
+\label{wb:lem-indep-incr}
+Let $X = \{X_t;\ 0 \le t < \infty\}$ be a process such that for every
+$n$ and all $0 = t_0 < t_1 < \dots < t_n$ the random variables
+$X_0,\ X_{t_1} - X_{t_0},\ \ldots,\ X_{t_n} - X_{t_{n-1}}$ are
+independent. Then for every $0 \le s < t$ the increment $X_t - X_s$ is
+independent of $\FX{s} = \sigma(X_u;\ 0 \le u \le s)$.
+\end{lemma}
+
+\begin{proof}
+Fix $0 \le s < t$, a Borel set $B \subseteq \R$, and write
+$\Delta \triangleq X_t - X_s$. Let $\mathcal{C}$ be the collection of
+events of the form
+\[
+  A = \{X_{s_1} \in B_1, \ldots, X_{s_k} \in B_k\},
+  \qquad 0 = s_1 < s_2 < \dots < s_k = s,
+  \quad B_1, \ldots, B_k \in \B(\R) .
+\]
+(The times $0$ and $s$ can always be included, with $B_i = \R$.)
+$\mathcal{C}$ is closed under pairwise intersection: merge the two sets
+of times, and at a time that occurs in both intersect the two Borel
+sets. Every $A \in \mathcal{C}$ lies in $\FX{s}$, and every $X_u$ with
+$u \le s$ is $\sigma(\mathcal{C})$-measurable, so
+$\sigma(\mathcal{C}) = \FX{s}$.
+
+\emph{Step 1: the property holds on $\mathcal{C}$.} For $A \in \mathcal{C}$
+as above, the vector $(X_{s_1}, \ldots, X_{s_k})$ is a function of
+$(X_0,\ X_{s_2} - X_{s_1},\ \ldots,\ X_{s_k} - X_{s_{k-1}})$, namely its
+partial sums. By the hypothesis applied to the times
+$0 = s_1 < \dots < s_k = s < t$, the random variables
+$X_0, X_{s_2} - X_{s_1}, \ldots, X_{s_k} - X_{s_{k-1}}, \Delta$ are
+independent; hence the vector of the first $k$ of them is independent of
+$\Delta$, and so is any function of it. Therefore
+\[
+  \Prob\bigl[A \cap \{\Delta \in B\}\bigr]
+  = \Prob[A]\, \Prob[\Delta \in B] .
+\]
+
+\emph{Step 2: extension to $\FX{s}$.} Let $\mathcal{D}$ be the collection
+of all $A \in \FX{s}$ for which the last display holds. Then
+$\Omega \in \mathcal{D}$; if $A, A' \in \mathcal{D}$ and
+$A' \subseteq A$, subtracting the two identities gives
+$A \setminus A' \in \mathcal{D}$; and if $A_n \uparrow A$ with
+$A_n \in \mathcal{D}$, then $A \in \mathcal{D}$ by continuity of
+$\Prob$ from below on both sides. So $\mathcal{D}$ satisfies (i)--(iii)
+of Theorem~\ref{wb:thm-dynkin} and contains $\mathcal{C}$, hence
+$\mathcal{D} \supseteq \sigma(\mathcal{C}) = \FX{s}$. Since $B$ was
+arbitrary, $\Delta$ is independent of $\FX{s}$.
+\end{proof}
+
+In Section~3.2 the lemma is applied to a process with
+$X_0 = 0$ a.s.\ and independent $N(0, t_j - t_{j-1})$ increments; it
+shows that such a process is a Brownian motion with respect to its own
+filtration.
+\end{draft}
+
+% ===============================================================
+\section{Section 3.2: Checker round 1 --- current vs proposed}
+\label{wb:ch3-2-round1}
+
+Section~\ref{sec:bm-def} and Appendix~\ref{app:proofs-sec3} are now in the
+notes. For each of the Checker's six points: the finding, the
+\textbf{current} text of the chapter file (Section~3:
+\texttt{03-brownian-motion.tex}; Appendix:
+\texttt{A-technical-remarks.tex}), and the Planner's proposal,
+with changed words \new{in blue}. References are to \texttt{main.pdf}. The
+table in Section~\ref{wb:ch3-2-round1-choices} collects the decisions.
+
+% ---------------------------------------------------------------
+\subsection{Point 1: Gauss kernel, the variables \texorpdfstring{$y_j$}{y\_j}}
+
+\emph{Finding:} in the proof of~\eqref{eq:bm-fdd} the variables $y_j$ of
+the change of variables are never introduced.
+
+\begin{draft}{Current}
+Indeed, the increments $W_{t_1}, W_{t_2} - W_{t_1}, \ldots,
+W_{t_n} - W_{t_{n-1}}$ are independent
+(Proposition~\ref{prop:bm-elementary}(ii)) with densities
+$p(\cdot \mid 0, t_j - t_{j-1})$, so their joint density is the product
+of these; the change of variables $x_j = y_1 + \dots + y_j$ has
+Jacobian $1$ and turns the product into the integrand
+of~\eqref{eq:bm-fdd} \cite[Section~3.2]{Evans},
+\cite[(2.2.5)--(2.2.6)]{KS}.
+\end{draft}
+
+\begin{draft}{Proposed}
+Indeed, the increments $W_{t_1}, W_{t_2} - W_{t_1}, \ldots,
+W_{t_n} - W_{t_{n-1}}$ are independent
+(Proposition~\ref{prop:bm-elementary}(ii)), with densities
+\new{$p(y_j \mid 0, t_j - t_{j-1})$ in variables $y_1, \ldots, y_n$}, so
+their joint density is the product of these; the change of variables
+$x_j = y_1 + \dots + y_j$ has Jacobian $1$ and, \new{since
+$p(x_j - x_{j-1} \mid 0, \cdot) = p(x_j \mid x_{j-1}, \cdot)$,} turns the
+product into the integrand of~\eqref{eq:bm-fdd} \cite[Section~3.2]{Evans},
+\cite[(2.2.5)--(2.2.6)]{KS}.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Point 2: lead-in of 3.2}
+
+\emph{Finding:} Section~\ref{sec:rw-to-bm} adds continuity as a separate
+requirement; it is not a result of the limit.
+
+\begin{draft}{Current}
+The discrete model of Section~\ref{sec:rw-to-bm} led us, in the limit, to
+a continuous motion whose displacement over any time interval is
+independent of the past and normally distributed with mean zero and
+variance equal to the length of the interval. We take exactly these
+properties as the definition.
+\end{draft}
+
+\begin{draft}{Proposed}
+The discrete model of Section~\ref{sec:rw-to-bm} led us, in the limit, to
+a motion whose displacement over any time interval is independent of the
+past and normally distributed with mean zero and variance equal to the
+length of the interval. \new{Adding continuous paths,} we take exactly
+these properties as the definition.
+\end{draft}
+\why{``continuous'' removed from ``a continuous motion''.}
+
+% ---------------------------------------------------------------
+\subsection{Point 3: filtration paragraph, hypothesis of the lemma}
+
+\emph{Finding:} ``increments over disjoint intervals are independent'' is
+weaker than the mutual independence that
+Lemma~\ref{lem:indep-incr} needs.
+
+\begin{draft}{Current}
+If we are given only the process $\{W_t\}$, with no filtration, and we know
+that it is continuous, $W_0 = 0$ a.s., and its increments over disjoint
+intervals are independent with $W_t - W_s \sim N(0, t - s)$, then
+$W_t - W_s$ is independent of $\mathcal{F}^W_s$
+(Lemma~\ref{lem:indep-incr} in Appendix~\ref{app:proofs-sec3}), so
+$\{W_t, \mathcal{F}^W_t\}$ is a Brownian motion.
+\end{draft}
+
+\begin{draft}{Proposed}
+If we are given only the process $\{W_t\}$, with no filtration, and we know
+that it is continuous, $W_0 = 0$ a.s., and \new{for
+$0 = t_0 < t_1 < \dots < t_n$ the increments $W_{t_j} - W_{t_{j-1}}$} are
+independent with $W_t - W_s \sim N(0, t - s)$, then $W_t - W_s$ is
+independent of $\mathcal{F}^W_s$ (Lemma~\ref{lem:indep-incr} in
+Appendix~\ref{app:proofs-sec3}), so $\{W_t, \mathcal{F}^W_t\}$ is a
+Brownian motion.
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{Point 4: the \texorpdfstring{$d$}{d}-dimensional converse}
+
+\emph{Finding:} Evans defines $n$-dimensional Brownian motion without a
+filtration, so \cite[Section~3.3]{Evans} does not cover the words ``with
+respect to the filtration they generate together''. What covers them is
+Lemma~\ref{lem:indep-incr}, stated for $\R^d$-valued processes.
+
+\paragraph{(a) In Section 3.2.}
+
+\begin{draft}{Current}
+\ldots{} Conversely, $d$ independent one-dimensional Brownian motions form
+a $d$-dimensional one with respect to the filtration they generate
+together \cite[Section~3.3]{Evans}.
+\end{draft}
+
+\begin{draft}{Proposed}
+\ldots{} Conversely, $d$ independent one-dimensional Brownian motions form
+a $d$-dimensional one with respect to the filtration they generate
+together \new{(Lemma~\ref{lem:indep-incr};} \cite[Section~3.3]{Evans}\new{)}.
+\end{draft}
+
+\paragraph{(b) In Appendix A.2, Lemma~\ref{lem:indep-incr} and its proof.}
+
+\begin{draft}{Current}
+Let $X = \{X_t;\ 0 \le t < \infty\}$ be a process such that \ldots
+
+\smallskip
+\ldots{} Fix $0 \le s < t$, a Borel set $B \subseteq \R$, and write
+\ldots{} $B_1, \ldots, B_k \in \B(\R)$. (The times $0$ and $s$ can always
+be included, with $B_i = \R$.) \ldots
+\end{draft}
+
+\begin{draft}{Proposed}
+Let $X = \{X_t;\ 0 \le t < \infty\}$ be \new{an $\R^d$-valued} process
+such that \ldots
+
+\smallskip
+\ldots{} Fix $0 \le s < t$, a Borel set $B \subseteq \new{\R^d}$, and
+write \ldots{} $B_1, \ldots, B_k \in \B(\new{\R^d})$. (The times $0$ and
+$s$ can always be included, with $B_i = \new{\R^d}$.) \ldots
+\end{draft}
+\why{everything else in the lemma and the proof unchanged.}
+
+% ---------------------------------------------------------------
+\subsection{Point 5: numbering in the appendix}
+
+\emph{Finding:} theorem environments share one counter numbered per
+section, so subsection~A.2 contains ``Theorem~A.1'' and ``Lemma~A.2'', and
+``Lemma~A.2 in Appendix~A.2'' reads like a reference to the subsection.
+
+\emph{Proposed:} in \texttt{main.tex}, right after
+\texttt{\char92 appendix}, add the line
+\begin{center}
+\texttt{\char92 counterwithin\char123 definition\char125\char123 subsection\char125}
+\end{center}
+(the shared counter in \texttt{preamble.tex} is \texttt{definition}).
+All references are by label, so nothing else changes.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  & Current & Proposed \\
+  \hline
+  A.2 (Proofs for Section 3) & Theorem A.1, Lemma A.2 & Theorem A.2.1, Lemma A.2.2 \\
+  A.3 (Proofs for Section 5) & A.3, A.4, \ldots & A.3.1, A.3.2, \ldots
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------
+\subsection{Point 6 (optional): remark after Proposition~\ref{prop:bm-elementary}}
+
+\emph{Finding:} that the conditional variance equals the unconditional one
+is feature (a); feature (c) only gives the value $t - s$.
+
+\begin{draft}{Current}
+Property (iii) is the precise form of feature (c): the conditional
+variance of the displacement over $(s, t]$, given the past, is $t - s$.
+\end{draft}
+
+\begin{draft}{Proposed}
+Property (iii) is the precise form of \new{features (a) and (c)
+together}: the conditional variance of the displacement over $(s, t]$,
+given the past, is $t - s$.
+\end{draft}
+
+% ---------------------------------------------------------------
+\needspace{12\baselineskip}
+\subsection{Your decisions}
+\label{wb:ch3-2-round1-choices}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  Point & Topic & accept / change / drop \\
+  \hline
+  1 & Gauss kernel: variables $y_j$ & \makebox[4cm]{\hrulefill} \\
+  2 & lead-in: continuity added & \makebox[4cm]{\hrulefill} \\
+  3 & filtration: hypothesis of the lemma & \makebox[4cm]{\hrulefill} \\
+  4 & $d$-dim.\ converse: (a) 3.2, (b) A.2 & \makebox[4cm]{\hrulefill} \\
+  5 & appendix numbering A.2.1 & \makebox[4cm]{\hrulefill} \\
+  6 & remark: features (a) and (c) (optional) & \makebox[4cm]{\hrulefill}
+\end{tabular}
+\end{center}
+
+% ===============================================================
+\section{Appendix draft: Proofs for Section 2}
+\label{wb:draft-app-sec2}
+
+A new subsection of Appendix~A (\texttt{chapters/A-technical-remarks.tex}),
+to be inserted \emph{before} ``Proofs for Section~3''. It becomes A.2; the
+proofs for Section~3 move to A.3 and those for Section~5 to A.4. New labels
+(\texttt{app:proofs-sec2}, \texttt{eq:ce-def}, \texttt{lem:ce-basic},
+\texttt{lem:mod-indist}, \texttt{lem:augmentation}) carry the prefix
+\texttt{wb:} here, and the defining equation is tagged (CE). The lemma on
+augmentation is the ``Step~0'' lemma of
+Section~\ref{wb:aug-right-cont}.
+
+\begingroup
+\renewcommand{\thedefinition}{A.2.\arabic{definition}}
+\setcounter{definition}{0}
+\begin{draft}{Draft of the new subsection}
+{\large\bfseries A.2\quad Proofs for Section~\ref{sec:processes}}
+
+\paragraph{Conditional expectation.}
+Throughout, $Y$ is an integrable random variable on $(\Omega, \F, \Prob)$
+and $\mathcal{G} \subseteq \F$ is a sub-$\sigma$-field. Recall that
+$\E[Y \mid \mathcal{G}]$ is an integrable $\mathcal{G}$-measurable random
+variable $V$ with
+\begin{equation}
+  \E[V \mathbf{1}_A] = \E[Y \mathbf{1}_A] \qquad \text{for every } A \in \mathcal{G} .
+  \tag{CE}\label{wb:eq-ce-def}
+\end{equation}
+Existence is the Radon--Nikod\'ym theorem applied to the finite signed
+measure $A \mapsto \E[Y \mathbf{1}_A]$ on $\mathcal{G}$, which vanishes on
+$\Prob$-null sets; we refer to \cite[Section~34]{Billingsley} for this.
+Everything else we prove.
+
+\begin{lemma}
+\label{wb:lem-ce-basic}
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Uniqueness.} If $V$ and $V'$ are integrable,
+  $\mathcal{G}$-measurable, and $\E[V \mathbf{1}_A] = \E[V' \mathbf{1}_A]$
+  for all $A \in \mathcal{G}$, then $V = V'$ a.s.
+  \item \emph{Positivity.} If $Y \ge 0$ a.s., then
+  $\E[Y \mid \mathcal{G}] \ge 0$ a.s.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The event $A = \{V > V'\}$ is in $\mathcal{G}$, and
+$\E[(V - V') \mathbf{1}_A] = 0$ with a nonnegative integrand; so
+$(V - V') \mathbf{1}_A = 0$ a.s., which forces $\Prob(A) = 0$. By symmetry
+$\Prob[V < V'] = 0$.
+
+(b) Let $V = \E[Y \mid \mathcal{G}]$ and
+$A = \{V < 0\} \in \mathcal{G}$. By~\eqref{wb:eq-ce-def},
+$\E[V \mathbf{1}_A] = \E[Y \mathbf{1}_A] \ge 0$, while
+$V \mathbf{1}_A \le 0$; so $V \mathbf{1}_A = 0$ a.s.\ and $\Prob(A) = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cond-exp}]
+Write $V = \E[Y \mid \mathcal{G}]$. In each case we exhibit a
+$\mathcal{G}$-measurable integrable random variable
+satisfying~\eqref{wb:eq-ce-def} for the variable in question; by
+Lemma~\ref{wb:lem-ce-basic}(a) it is then the conditional expectation.
+
+(i) $U = a\,\E[Y \mid \mathcal{G}] + b\,\E[Z \mid \mathcal{G}]$ is
+$\mathcal{G}$-measurable and integrable, and for $A \in \mathcal{G}$, by
+linearity of the expectation,
+$\E[U \mathbf{1}_A] = a\,\E[Y \mathbf{1}_A] + b\,\E[Z \mathbf{1}_A]
+= \E[(aY + bZ) \mathbf{1}_A]$.
+
+(ii) We show $\E[ZY \mid \mathcal{G}] = ZV$ in four steps.
+\emph{Indicators.} Let $Z = \mathbf{1}_B$ with $B \in \mathcal{G}$. Then
+$ZV$ is $\mathcal{G}$-measurable and integrable, and for
+$A \in \mathcal{G}$, since $A \cap B \in \mathcal{G}$,
+\[
+  \E[\mathbf{1}_B V \mathbf{1}_A] = \E[V \mathbf{1}_{A \cap B}]
+  = \E[Y \mathbf{1}_{A \cap B}] = \E[\mathbf{1}_B Y \mathbf{1}_A] .
+\]
+\emph{Simple $Z$.} If $Z = \sum_{k=1}^m c_k \mathbf{1}_{B_k}$ with
+$B_k \in \mathcal{G}$, then $ZY$ is integrable and, by (i) and the first
+step, $\E[ZY \mid \mathcal{G}] = \sum_k c_k \mathbf{1}_{B_k} V = ZV$.
+\emph{Nonnegative $Y$ and $Z$.} Let $Y \ge 0$, $Z \ge 0$ be
+$\mathcal{G}$-measurable with $ZY$ integrable, and choose simple
+$\mathcal{G}$-measurable $0 \le Z_n \uparrow Z$. By
+Lemma~\ref{wb:lem-ce-basic}(b), $V \ge 0$ a.s. For $A \in \mathcal{G}$
+the second step gives $\E[Z_n V \mathbf{1}_A] = \E[Z_n Y \mathbf{1}_A]$,
+and both integrands increase to their limits, so by monotone convergence
+$\E[ZV \mathbf{1}_A] = \E[ZY \mathbf{1}_A]$. With $A = \Omega$ this shows
+$\E[ZV] = \E[ZY] < \infty$, so $ZV$ is integrable; it is
+$\mathcal{G}$-measurable, hence $ZV = \E[ZY \mid \mathcal{G}]$.
+\emph{General case.} Write $Y = Y^+ - Y^-$ and $Z = Z^+ - Z^-$. Each of
+the four products $Z^\pm Y^\pm$ is bounded by $|ZY|$, hence integrable,
+and the third step applies to it. By (i),
+$V = \E[Y^+ \mid \mathcal{G}] - \E[Y^- \mid \mathcal{G}]$ and
+\begin{align*}
+  \E[ZY \mid \mathcal{G}]
+  &= Z^+ \E[Y^+ \mid \mathcal{G}] - Z^+ \E[Y^- \mid \mathcal{G}]
+    - Z^- \E[Y^+ \mid \mathcal{G}] + Z^- \E[Y^- \mid \mathcal{G}] \\
+  &= (Z^+ - Z^-)\, V = ZV .
+\end{align*}
+Taking $Y \equiv 1$ gives $\E[Z \mid \mathcal{G}] = Z$.
+
+(iii) Let $U = \E[Y \mid \mathcal{H}]$. Then $\E[U \mid \mathcal{G}]$ is
+$\mathcal{G}$-measurable and integrable, and for
+$A \in \mathcal{G} \subseteq \mathcal{H}$, applying~\eqref{wb:eq-ce-def}
+first for $\mathcal{G}$ and then for $\mathcal{H}$,
+\[
+  \E\bigl[\E[U \mid \mathcal{G}]\, \mathbf{1}_A\bigr] = \E[U \mathbf{1}_A]
+  = \E[Y \mathbf{1}_A] .
+\]
+So $\E[U \mid \mathcal{G}] = \E[Y \mid \mathcal{G}]$. With
+$\mathcal{G} = \{\emptyset, \Omega\}$, for which
+$\E[Y \mid \mathcal{G}] = \E Y$, this gives
+$\E[\E[Y \mid \mathcal{H}]] = \E Y$.
+
+(iv) The constant $\E Y$ is $\mathcal{G}$-measurable and integrable, so it
+suffices to show $\E[Y \mathbf{1}_A] = \E Y\, \Prob(A)$ for
+$A \in \mathcal{G}$. For $Y = \mathbf{1}_B$, $B \in \sigma(Y)$, this is
+the definition of independence of $\sigma(Y)$ and $\mathcal{G}$; it
+extends to simple $\sigma(Y)$-measurable $Y$ by linearity, to $Y \ge 0$
+by monotone convergence along simple $Y_n \uparrow Y$, and to integrable
+$Y$ by $Y = Y^+ - Y^-$.
+
+(v) Let $\E Y^2 < \infty$. \emph{$V$ is square-integrable.} For
+$n \ge 1$ the variable $U_n = V \mathbf{1}_{\{|V| \le n\}}$ is bounded and
+$\mathcal{G}$-measurable, so $U_n Y$ is integrable and, by (ii) and (iii),
+$\E[U_n Y] = \E[U_n V] = \E[V^2 \mathbf{1}_{\{|V| \le n\}}]$. By the
+Cauchy--Schwarz inequality,
+\begin{align*}
+  \E[V^2 \mathbf{1}_{\{|V| \le n\}}] = \E[U_n Y]
+  &\le \bigl(\E U_n^2\bigr)^{1/2} \bigl(\E Y^2\bigr)^{1/2} \\
+  &= \bigl(\E[V^2 \mathbf{1}_{\{|V| \le n\}}]\bigr)^{1/2}
+     \bigl(\E Y^2\bigr)^{1/2} ,
+\end{align*}
+so $\E[V^2 \mathbf{1}_{\{|V| \le n\}}] \le \E Y^2$, and monotone
+convergence gives $\E V^2 \le \E Y^2$. \emph{Orthogonality.} If $Z'$ is
+$\mathcal{G}$-measurable with $\E Z'^2 < \infty$, then $Z' Y$ is
+integrable, and by (ii) and (iii), $\E[Z' Y] = \E[Z' V]$, that is
+$\E[(Y - V) Z'] = 0$. \emph{Projection.} Hence, for such $Z'$,
+\begin{align*}
+  \E (Y - Z')^2
+  &= \E (Y - V)^2 + 2\,\E[(Y - V)(V - Z')] + \E (V - Z')^2 \\
+  &= \E (Y - V)^2 + \E (V - Z')^2 \ge \E (Y - V)^2 ,
+\end{align*}
+with equality only if $Z' = V$ a.s. This is the projection description of
+Section~\ref{sec:cond-exp}, and the first part is the contraction.
+Finally, if $Y_n \to Y$ in $L^2$, then by (i) and the contraction
+\[
+  \E\bigl(\E[Y_n \mid \mathcal{G}] - \E[Y \mid \mathcal{G}]\bigr)^2
+  = \E\bigl(\E[Y_n - Y \mid \mathcal{G}]\bigr)^2
+  \le \E (Y_n - Y)^2 \to 0 .
+\]
+\end{proof}
+
+\paragraph{Modifications.}
+
+\begin{lemma}[{\cite[Problem~1.1.5]{KS}}]
+\label{wb:lem-mod-indist}
+Let $X$ and $Y$ be processes with right-continuous paths such that $Y$ is
+a modification of $X$. Then $X$ and $Y$ are indistinguishable.
+\end{lemma}
+
+\begin{proof}
+Let $N = \bigcup_{q \in \mathbb{Q} \cap [0, \infty)} \{X_q \ne Y_q\}$, a
+countable union of null sets, hence null. For $\omega \notin N$ and
+$t \ge 0$ pick rationals $q_n \downarrow t$; then
+$X_t(\omega) = \lim_n X_{q_n}(\omega) = \lim_n Y_{q_n}(\omega)
+= Y_t(\omega)$ by right-continuity. So the paths of $X$ and $Y$ coincide
+outside $N$.
+\end{proof}
+
+\paragraph{Augmentation.}
+Let $\mathcal{N} = \{A \in \F;\ \Prob(A) = 0\}$ as in
+Section~\ref{sec:filtrations}.
+
+\begin{lemma}[{\cite[Problem~2.7.3]{KS}}]
+\label{wb:lem-augmentation}
+Let $\mathcal{H} \subseteq \F$ be a sub-$\sigma$-field. Then
+\[
+  \sigma(\mathcal{H} \cup \mathcal{N})
+  = \bigl\{ A \in \F;\ \Prob(A \,\triangle\, B) = 0
+    \text{ for some } B \in \mathcal{H} \bigr\} .
+\]
+In particular every $A \in \sigma(\mathcal{H} \cup \mathcal{N})$ has the
+same probability as some $B \in \mathcal{H}$, and if $Y = Z$ a.s.\ with
+$Y$ $\F$-measurable and $Z$ $\sigma(\mathcal{H} \cup \mathcal{N})$-measurable,
+then $Y$ is $\sigma(\mathcal{H} \cup \mathcal{N})$-measurable.
+\end{lemma}
+
+\begin{proof}
+Call the right-hand side $\mathcal{D}$. It contains $\mathcal{H}$ (take
+$B = A$) and $\mathcal{N}$ (take $B = \emptyset$), and it is a
+$\sigma$-field: $\Omega \in \mathcal{D}$; $A^c \triangle B^c = A \triangle B$
+handles complements; and if $\Prob(A_n \triangle B_n) = 0$ for all $n$,
+then $\bigl(\bigcup_n A_n\bigr) \triangle \bigl(\bigcup_n B_n\bigr)
+\subseteq \bigcup_n (A_n \triangle B_n)$ is null. Hence
+$\sigma(\mathcal{H} \cup \mathcal{N}) \subseteq \mathcal{D}$. Conversely,
+if $A \in \mathcal{D}$ with $B \in \mathcal{H}$ and
+$\Prob(A \triangle B) = 0$, then $A \setminus B$ and $B \setminus A$ are
+in $\mathcal{N}$, and
+$A = (B \cup (A \setminus B)) \setminus (B \setminus A)
+\in \sigma(\mathcal{H} \cup \mathcal{N})$. The two consequences follow:
+$\Prob(A) = \Prob(B)$ because $A$ and $B$ differ by a null set; and for a
+Borel set $C$, $\{Y \in C\} \triangle \{Z \in C\} \subseteq \{Y \ne Z\}$
+is null, so $\{Y \in C\} \in \mathcal{D}$.
+\end{proof}
+\end{draft}
+\endgroup
+\setcounter{definition}{0}
+
 % ===============================================================
 %  New entries go here, one \section each.
 % ===============================================================
