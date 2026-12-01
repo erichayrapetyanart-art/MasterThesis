@@ -686,3 +686,40 @@ explicit in the filtration paragraph.
 Resolution (2026-11-28): applied.
 
 Status: done
+
+## 41. Appendix A.2 "Proofs for Section 2" — [you]
+
+Resolution (2026-11-28): new subsection `app:proofs-sec2` before the
+Section 3 proofs (which become A.3; Section 5 proofs become A.4). Contents:
+`lem:ce-basic` (uniqueness, positivity); proof of `prop:cond-exp` (i)–(v),
+including the projection description; `lem:mod-indist` (K&S Pb 1.1.5);
+`lem:augmentation` (K&S Pb 2.7.3; this resolves where the "Step 0" for
+Section 3.7 goes). Section 2 now points to the appendix in four places.
+Existence of conditional expectation (Radon–Nikodým) stays cited, and so do
+K&S 1.1.12 and 1.3.13.
+
+Status: done
+
+## 42. Appendix "Proofs for Section 3": Dynkin with π/λ-systems — [you]
+
+Resolution (2026-11-28): `def:pi-lambda` added with a short motivation,
+`thm:dynkin` restated as the π–λ theorem, and the proof of `lem:indep-incr`
+now uses the new wording.
+
+Status: done
+
+## 43. Appendix A.2/A.3, Checker round 1 — [review, minor]
+
+Six fixes: in (iii) the special case $\E[\E[Y \mid \mathcal{G}]] = \E Y$
+now comes from $A = \Omega$ in `eq:ce-def`; in (iv) the product formula is
+proved for a separate $\sigma(Y)$-measurable variable $U$; `lem:augmentation`
+is cited as "cf." K&S Pb 2.7.3, with a remark on the completion; the
+measurability consequence is closed via some $B \in \mathcal{H}$; the
+motivation says "probability measures"; and a remark gives Billingsley's
+definition of a λ-system. Follow-up (Planner): the completion remark now
+says that K&S work with sub-σ-fields of $\F^X_\infty$ and the null sets of
+the completion of $(\Omega, \F^X_\infty, \Prob)$.
+
+Resolution (2026-11-28): applied.
+
+Status: done

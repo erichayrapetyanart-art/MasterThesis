@@ -894,8 +894,8 @@ proofs for Section~3 move to A.3 and those for Section~5 to A.4. New labels
 (\texttt{app:proofs-sec2}, \texttt{eq:ce-def}, \texttt{lem:ce-basic},
 \texttt{lem:mod-indist}, \texttt{lem:augmentation}) carry the prefix
 \texttt{wb:} here, and the defining equation is tagged (CE). The lemma on
-augmentation is the ``Step~0'' lemma of
-Section~\ref{wb:aug-right-cont}.
+augmentation is the ``Step~0'' lemma of the right-continuity entry
+(Section~\ref{wb:aug-right-cont} of this file).
 
 \begingroup
 \renewcommand{\thedefinition}{A.2.\arabic{definition}}
@@ -1091,6 +1091,77 @@ is null, so $\{Y \in C\} \in \mathcal{D}$.
 \end{draft}
 \endgroup
 \setcounter{definition}{0}
+
+% ===============================================================
+\section[Appendix A.2 (Proofs for Section 3): Dynkin's theorem with pi- and lambda-systems --- proposed version]{Appendix A.2 (Proofs for Section 3): Dynkin's theorem with \texorpdfstring{$\pi$}{pi}- and \texorpdfstring{$\lambda$}{lambda}-systems --- proposed version}
+\label{wb:dynkin-pi-lambda}
+
+Proposed replacement for the opening paragraph and
+Theorem~\ref{thm:dynkin} of Appendix~\ref{app:proofs-sec3}
+(lines 43--60 of the appendix chapter file). New labels
+(\texttt{def:pi-lambda}, \texttt{thm:dynkin}) carry the prefix
+\texttt{wb:pl-} here; numbers are as they would be in \texttt{main.pdf}.
+
+\begingroup
+\renewcommand{\thedefinition}{A.2.\arabic{definition}}
+\setcounter{definition}{0}
+\begin{draft}{Proposed (replaces lines 43--60)}
+Several arguments in Section~\ref{sec:bm} extend a property from a
+convenient class of events to the $\sigma$-field it generates. The tool
+is Dynkin's theorem, and it is phrased with two kinds of collections of
+events.
+
+\begin{definition}
+\label{wb:pl-def-pi-lambda}
+Let $\mathcal{C}$ and $\mathcal{D}$ be collections of subsets of
+$\Omega$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\mathcal{C}$ is a \emph{$\pi$-system} if it is closed under
+        pairwise intersection: $A, B \in \mathcal{C}$ implies
+        $A \cap B \in \mathcal{C}$.
+  \item $\mathcal{D}$ is a \emph{$\lambda$-system} (or \emph{Dynkin
+        system}) if
+        (i) $\Omega \in \mathcal{D}$;
+        (ii) $A, B \in \mathcal{D}$ and $B \subseteq A$ imply
+        $A \setminus B \in \mathcal{D}$;
+        (iii) $A_1 \subseteq A_2 \subseteq \cdots$ in $\mathcal{D}$ imply
+        $\bigcup_n A_n \in \mathcal{D}$.
+\end{enumerate}
+\end{definition}
+
+A $\sigma$-field is both. The point of the two notions is that they
+split the work: the events that generate a $\sigma$-field (cylinder sets,
+intervals, products) usually form a $\pi$-system, while the events on
+which some identity between probabilities holds (two measures agree, an
+independence relation is satisfied) automatically form a
+$\lambda$-system, because such identities survive complements, proper
+differences and increasing limits. Dynkin's theorem says that this is
+enough.
+
+\begin{theorem}[{Dynkin's $\pi$--$\lambda$ theorem;
+\cite[Theorem~2.1.3]{KS}, \cite[Theorem~3.2]{Billingsley}}]
+\label{wb:pl-thm-dynkin}
+If $\mathcal{C}$ is a $\pi$-system, $\mathcal{D}$ is a $\lambda$-system,
+and $\mathcal{C} \subseteq \mathcal{D}$, then
+$\sigma(\mathcal{C}) \subseteq \mathcal{D}$.
+\end{theorem}
+\end{draft}
+\endgroup
+\setcounter{definition}{0}
+
+\paragraph{In the proof of Lemma~\ref{lem:indep-incr}} (now Lemma A.2.3),
+two phrases change:
+\begin{enumerate}[label=(\arabic*)]
+  \item line 80: ``$\mathcal{C}$ is closed under pairwise intersection:
+  merge the two sets of times, \ldots'' becomes
+  ``$\mathcal{C}$ is \new{a $\pi$-system}: merge the two sets of times,
+  \ldots''
+  \item line 105: ``So $\mathcal{D}$ satisfies (i)--(iii) of
+  Theorem~\ref{thm:dynkin} and contains $\mathcal{C}$, hence'' becomes
+  ``So $\mathcal{D}$ \new{is a $\lambda$-system containing the
+  $\pi$-system $\mathcal{C}$, and} Theorem~\ref{wb:pl-thm-dynkin}
+  \new{gives}''
+\end{enumerate}
 
 % ===============================================================
 %  New entries go here, one \section each.

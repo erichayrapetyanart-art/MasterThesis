@@ -48,7 +48,8 @@ $\Prob[X_t = Y_t] = 1$ for every $t$, and they are
 i.e.\ almost all of their paths coincide. The second is stronger in
 general, but if both processes have right-continuous paths (in
 particular, continuous paths), the two notions agree
-\cite[Problem~1.1.5]{KS}: almost surely the paths coincide at all
+(\cite[Problem~1.1.5]{KS}; Lemma~\ref{lem:mod-indist} in
+Appendix~\ref{app:proofs-sec2}): almost surely the paths coincide at all
 rational times, since these are countably many, and right-continuity
 then forces them to coincide everywhere.
 We call $X$ \emph{continuous} if all its sample paths are continuous,
@@ -135,7 +136,8 @@ $\FX{t}$ usually does not contain them, but we may add them, replacing
 $\FX{t}$ by $\sigma(\FX{t} \cup \mathcal{N})$ (the \emph{augmented}
 filtration). This changes no probability: every event of the augmented
 $\sigma$-field differs from an event of $\FX{t}$ only by a null set, and
-so has the same probability. What changes is what counts as known at
+so has the same probability (Lemma~\ref{lem:augmentation} in
+Appendix~\ref{app:proofs-sec2}). What changes is what counts as known at
 time $t$: if $Y = Z$ almost surely and $Z$ is measurable with respect to
 the augmented $\sigma$-field, then so is $Y$. We need this
 because some processes, the stochastic integral among them, are first
@@ -329,7 +331,7 @@ $\E Y^2 < \infty$ there is a cleaner description: $Z$ minimizes
 $\E(Y - Z')^2$ over all $\mathcal{G}$-measurable $Z'$. It is the best
 guess of $Y$ in the mean-square sense, the orthogonal projection of $Y$
 onto the space of square-integrable $\mathcal{G}$-measurable random
-variables. We write $\E[Y \mid \F_t]$ for the best guess at time $t$.
+variables; this is proved in Appendix~\ref{app:proofs-sec2}. We write $\E[Y \mid \F_t]$ for the best guess at time $t$.
 
 We introduce the basic properties of conditional expectation that we will
 use.
@@ -360,9 +362,9 @@ holding almost surely:
 \end{enumerate}
 \end{proposition}
 
-For proofs of (i)--(iv) see \cite[Section~34]{Billingsley}; (v) follows
-from the projection description above, since a projection does not
-increase the norm.
+Proofs are in Appendix~\ref{app:proofs-sec2}; the existence of the
+conditional expectation is the Radon--Nikod\'ym theorem, for which see
+\cite[Section~34]{Billingsley}.
 
 In words: (ii) once a quantity is known it behaves like a constant.
 (iii) Think of $\mathcal{G} = \F_s$ as the information today and
