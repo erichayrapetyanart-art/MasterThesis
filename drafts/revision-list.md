@@ -723,3 +723,90 @@ the completion of $(\Omega, \F^X_\infty, \Prob)$.
 Resolution (2026-11-28): applied.
 
 Status: done
+
+## 44. Section 3.2: remark after prop:bm-elementary removed — [you]
+
+Resolution (2026-12-01): the remark after `prop:bm-elementary` was deleted
+at the user's request. It linked (iii) to features (a)/(c), $\qv{W}_t = t$
+(K&S p. 48) and the Itô isometry.
+
+Status: done
+
+## 45. Section 3.3 Existence written — [you]
+
+Resolution (2026-12-02): written from scratch `wb:draft-ch3-3` (as edited
+by Scratch). Contents:
+- cylinder sets $C^A_{\mathbf{t}}$ (`eq:cylinder`) and the law $\Prob^X$ of
+  a process (`eq:path-law`, `eq:fdd-from-P`);
+- consistent families (`def:consistent`) and Daniell–Kolmogorov
+  (`thm:daniell-kolmogorov`, stated);
+- $Q_{\mathbf{t}}$ by the Gauss-kernel integral (`eq:bm-fdd-family`), with a
+  consistency proof (`lem:bm-consistent`; (b) by integrating out);
+- Corollary `cor:bm-canonical` (the canonical process) and the
+  non-measurability of $C[0,\infty)$ (K&S Ex. 2.2.7);
+- the Hölder definition (`def:holder`) and Kolmogorov–Čentsov
+  (`thm:kolmogorov-centsov`, stated, pathwise form `eq:kc-holder`);
+- the existence theorem `thm:bm-exists`, with a gluing proof via
+  `eq:bm-moments`;
+- the Hölder remark (exponents below 1/2 yes, above 1/2 no, Evans §3.4 / K&S Ex. 2.9.21).
+
+Appendix A.3 gains `lem:gauss-facts` (kernel form of (a), moments in (b)).
+Open: where the Lévy–Ciesielski construction goes (a PLAN comment sits at
+the end of 3.3).
+
+Status: done
+
+## 46. Section 3.3, Checker round 1 — [review]
+
+Resolution (2026-12-02): accepted
+- 1: the sharpness statement now cites Evans §3.4 and K&S Ex. 2.9.21 and
+  spells out the pointwise meaning (at no $t$ is
+  $|W_{t+h} - W_t| \le K h^\gamma$ for all small $h$);
+- 2: $W$ inherits the Hölder property from the Kolmogorov–Čentsov
+  modification $\tilde W^T$ via `lem:mod-indist`;
+- 4: the Hölder constant is $K$ (was $\delta$) in `def:holder`, the
+  paragraph after it and `thm:kolmogorov-centsov`;
+- 6: "by (a)" dropped in the proof of `lem:bm-consistent`(b);
+- O3: "for each such $\gamma$" added to `thm:kolmogorov-centsov`;
+- O5: the lead-in to `cor:bm-canonical` shortened;
+- O4: `lem:gauss-facts`(a) says "for $d = 1$".
+
+Dropped: 3, 5, O1, O2 (user: obvious / not needed).
+Open: O6 (plural "constructions" in 3.2) until the Lévy–Ciesielski
+placement is decided.
+
+Round 2 (Checker): M1 quantifier on K, M2 index n,T and 'almost all
+paths' — applied 2026-12-02.
+
+Status: done
+
+## 47. Section 3.4 A second construction written — [you]
+
+Resolution (2026-12-05): Section 3.4 A second construction written
+(Lévy's interpolation, K&S §2.3 with the proof of Exercise 2.3.3; Haar
+basis as another view; threshold $2\sqrt{n}$ in the convergence lemma);
+Appendix A.3.4 revised (a), new (c), (d); 3.2 "constructions" now cites
+3.3 and 3.4 (O6 closed) — applied 2026-12-05, from scratch
+`wb:ch3-4-draft`.
+
+Status: done
+
+## 48. Section 3.4, Checker round 1 — [review]
+
+Resolution (2026-12-05): applied
+- M1/M2: the Haar series as an informal derivative, no $L^2$ convergence;
+- M3: Fatou for events, Billingsley 4.1;
+- O1: no $+\varepsilon$ on the limsup side;
+- O2: the figure comments;
+- O3: the orthonormality parenthesis, with K&S cited for completeness;
+- O6: "displacements";
+- O8: parentheses;
+- O10: A.3.4(d) letters $U$, $V$, $\sigma^2$;
+- O9: history (K&S Ch. 2 intro).
+
+Declined: O4, O5, O7.
+
+Round 2 (Checker): O-a lead-in sentence order, O-b 'almost surely
+uniformly' — applied 2026-12-05. Section 3.4 closed.
+
+Status: done

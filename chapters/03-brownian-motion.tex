@@ -186,15 +186,6 @@ independence for the increment:
 Hence $\E[W_t^2 - t \mid \F_s] = W_s^2 - s$.
 \end{proof}
 
-\begin{remark}
-Property (iii) is the precise form of features (a) and (c) together: the conditional
-variance of the displacement over $(s, t]$, given the past, is $t - s$.
-It says that the quadratic variation of $W$ is $\qv{W}_t = t$
-\cite[p.~48]{KS}; the name and the general statement are in
-Section~\ref{sec:qv-bm}, and this identity is the heart of the It\^o
-isometry in Section~\ref{sec:ito-integral}.
-\end{remark}
-
 \paragraph{Several dimensions.}
 
 \begin{definition}[{\cite[Definition~2.5.1]{KS}}]
@@ -271,7 +262,8 @@ and all times is equivalent to the increments being independent and
 $N(0, (t_j - t_{j-1}) I_d)$. So \eqref{eq:bm-fdd} describes the law of
 Brownian motion completely, and this law is the same for every Brownian
 motion, whatever the probability space and the filtration. It is this
-law that the constructions of Section~\ref{sec:bm-construction} have to
+law that the constructions of Sections~\ref{sec:bm-construction}
+and~\ref{sec:bm-levy} have to
 produce. (Karatzas and Shreve write the kernel as $p(t; x, y)$, Evans as
 $g(y, t \mid x)$.)
 
@@ -286,17 +278,811 @@ Section~\ref{sec:langevin} takes up for the Langevin equation; Einstein's
 \cite[Section~3.1]{Evans}.
 \end{remark}
 
-\subsection{Existence: two constructions}
+\subsection{Existence}
 \label{sec:bm-construction}
-% PLAN (2026-11-28)
-% - Open with: existence first proved by Wiener (1923); hence "Wiener
-%   process" and the letter W (moved here from the 3.2 draft).
-% - Construction 1: Daniell-Kolmogorov consistency theorem (K&S Thm 2.2.2)
-%   gives a process with the law (eq:bm-fdd); Kolmogorov-Centsov
-%   (K&S Thm 2.2.8) gives a continuous modification. By-product: paths
-%   locally Holder of every order < 1/2 (K&S Remark 2.2.12), used in 3.4.
-% - Construction 2: Levy-Ciesielski via Haar functions (K&S Section 2.3,
-%   Evans Section 3.3).
+
+Definition~\ref{def:bm} and formula~\eqref{eq:bm-fdd} say what the law of a
+Brownian motion must be; they do not say that a process with this law
+exists. That it does was first proved by Wiener in 1923, which is why
+Brownian motion is also called the \emph{Wiener process} and written $W$.
+We follow the route of \cite[Section~2.2]{KS}, in two steps. First we build
+a process with the finite-dimensional distributions~\eqref{eq:bm-fdd} on a
+very large sample space, the space of all real functions of time; this is
+the consistency theorem of Daniell and Kolmogorov. Its paths are arbitrary
+functions, so in a second step we replace it by a continuous modification;
+this is the theorem of Kolmogorov and \v{C}entsov. We state both theorems
+without proof and use them as they are.
+
+\paragraph{Cylinder sets and finite-dimensional distributions.}
+Let $\R^{[0,\infty)}$ be the set of all functions $\omega\colon [0,\infty)
+\to \R$, and on it the \emph{coordinate process} $B_t(\omega) \triangleq
+\omega(t)$. If a path is to be the outcome of an experiment, the simplest
+events are those that constrain it at finitely many times. For
+$\mathbf{t} = (t_1, \ldots, t_n)$, $n \ge 1$, with distinct times
+$t_i \in [0,\infty)$, and $A \in \B(\R^n)$, the \emph{cylinder set} with
+base $A$ over the times $\mathbf{t}$ is
+\begin{equation}
+  C^{A}_{\mathbf{t}} \triangleq \bigl\{\omega \in \R^{[0,\infty)};\
+  (\omega(t_1), \ldots, \omega(t_n)) \in A\bigr\} .
+  \label{eq:cylinder}
+\end{equation}
+Repeated times would add nothing, and since permuting the times only permutes the
+coordinates of $A$, we may, and usually will, take them in increasing
+order, $0 \le t_1 < t_2 < \dots < t_n$.
+The cylinder sets form a field $\mathcal{C}$ (a union or intersection of two
+cylinders is a cylinder over the union of their time sets), and we write
+$\B(\R^{[0,\infty)}) \triangleq \sigma(\mathcal{C})$. This is the smallest
+$\sigma$-field for which every coordinate $B_t$ is measurable. A set in it
+can constrain only countably many coordinates, a point we come back to
+below.
+
+Now suppose $X = \{X_t;\ 0 \le t < \infty\}$ is a process on some
+probability space $(\Omega, \F, \Prob)$. Each outcome gives a path, and
+this defines the \emph{path map}
+\[
+  \Phi\colon \Omega \to \R^{[0,\infty)}, \qquad
+  \Phi(\omega) \triangleq \bigl(X_t(\omega)\bigr)_{t \ge 0} .
+\]
+It is measurable from $\F$ to $\B(\R^{[0,\infty)})$: the preimage of a
+cylinder is the event
+$\Phi^{-1}(C^{A}_{\mathbf{t}}) = \{(X_{t_1}, \ldots, X_{t_n}) \in A\}
+\in \F$, and the cylinders generate $\B(\R^{[0,\infty)})$. So $X$
+induces a probability measure on the path space,
+\begin{equation}
+  \Prob^X[E] \triangleq \Prob\bigl[\Phi^{-1}(E)\bigr]
+  = \Prob\bigl[\omega;\ X_\cdot(\omega) \in E\bigr],
+  \qquad E \in \B(\R^{[0,\infty)}) ,
+  \label{eq:path-law}
+\end{equation}
+the \emph{law} of $X$. On a cylinder it is
+\begin{equation}
+  \Prob^X\bigl[C^{A}_{\mathbf{t}}\bigr]
+  = \Prob\bigl[(X_{t_1}, \ldots, X_{t_n}) \in A\bigr],
+  \qquad \text{for all } \mathbf{t} \text{ and } A \text{ as in~\eqref{eq:cylinder}} ,
+  \label{eq:fdd-from-P}
+\end{equation}
+the probability that the path of $X$ passes through $A$ at the times
+$\mathbf{t}$. On the path space the same event is
+$\{(B_{t_1}, \ldots, B_{t_n}) \in A\}$, written with the coordinate
+process, and \eqref{eq:fdd-from-P} says that it has the same
+probability under $\Prob^X$. In other words, the vectors
+$(B_{t_1}, \ldots, B_{t_n})$ under $\Prob^X$ and
+$(X_{t_1}, \ldots, X_{t_n})$ under $\Prob$ have the same law for every
+$\mathbf{t}$: the two processes have the same
+\emph{finite-dimensional distributions}, the laws
+$Q_{\mathbf{t}}(A) \triangleq \Prob[(X_{t_1}, \ldots, X_{t_n}) \in A]$ of the
+vectors $(X_{t_1}, \ldots, X_{t_n})$; and since the cylinders generate the
+$\sigma$-field, these distributions determine $\Prob^X$ (Dynkin's
+theorem, Theorem~\ref{thm:dynkin}). In this sense a process is the same
+thing as a probability measure on paths, and it is convenient to think
+of it this way.
+
+The finite-dimensional distributions of a process are not arbitrary:
+permuting the times permutes the coordinates, and adding further time
+points without any constraint on them changes nothing, since
+$C^{A \times \R}_{(\mathbf{t}, t_{n+1})} = C^{A}_{\mathbf{t}}$. This is
+all the structure there is.
+
+\begin{definition}[{\cite[Definition~2.2.1]{KS}}]
+\label{def:consistent}
+Let $\mathcal{T}$ be the set of finite sequences $\mathbf{t} = (t_1, \ldots,
+t_n)$ of distinct times in $[0,\infty)$, $n \ge 1$. A \emph{family of
+finite-dimensional distributions} is a collection $\{Q_{\mathbf{t}}\}_{
+\mathbf{t} \in \mathcal{T}}$, where $Q_{\mathbf{t}}$ is a probability measure
+on $(\R^n, \B(\R^n))$ when $\mathbf{t}$ has length $n$. It is
+\emph{consistent} if
+\begin{enumerate}[label=(\alph*)]
+  \item for every permutation $\mathbf{s} = (t_{i_1}, \ldots, t_{i_n})$ of
+        $\mathbf{t} = (t_1, \ldots, t_n)$ and all $A_1, \ldots, A_n \in
+        \B(\R)$,
+        $Q_{\mathbf{t}}(A_1 \times \cdots \times A_n)
+         = Q_{\mathbf{s}}(A_{i_1} \times \cdots \times A_{i_n})$;
+  \item for $\mathbf{t} = (t_1, \ldots, t_n)$, $\mathbf{s} = (t_1, \ldots,
+        t_{n-1})$ and $A \in \B(\R^{n-1})$,
+        $Q_{\mathbf{t}}(A \times \R) = Q_{\mathbf{s}}(A)$.
+\end{enumerate}
+\end{definition}
+
+The finite-dimensional distributions of any process are consistent. The theorem we need is the converse: the
+finite-dimensional distributions can be prescribed, and they determine a
+probability measure on the whole path space.
+
+\begin{theorem}[{Daniell, Kolmogorov; \cite[Theorem~2.2.2]{KS}}]
+\label{thm:daniell-kolmogorov}
+Let $\{Q_{\mathbf{t}}\}_{\mathbf{t} \in \mathcal{T}}$ be a consistent family
+of finite-dimensional distributions. Then there is a probability measure
+$\Prob$ on $(\R^{[0,\infty)}, \B(\R^{[0,\infty)}))$ such that
+$\Prob[C^{A}_{\mathbf{t}}] = Q_{\mathbf{t}}(A)$ for every
+$\mathbf{t} \in \mathcal{T}$ and $A \in \B(\R^n)$.
+\end{theorem}
+
+We do not prove this. The idea is the one behind every construction of a
+measure: $\Prob$ is first defined on the cylinders by
+$\Prob[C^{A}_{\mathbf{t}}] \triangleq Q_{\mathbf{t}}(A)$,
+consistency makes this well defined and finitely additive, a compactness
+argument in $\R^n$ gives countable additivity on the field $\mathcal{C}$,
+and Carath\'eodory's extension theorem extends $\Prob$ to $\sigma(\mathcal{C})$.
+What matters here is the conclusion: whatever consistent family we write
+down, there is a process on $\R^{[0,\infty)}$, namely the coordinate
+process, whose finite-dimensional distributions are exactly that family.
+
+\paragraph{The finite-dimensional distributions of Brownian motion.}
+In Section~\ref{sec:bm-def} we computed what the finite-dimensional
+distributions of a Brownian motion $W$ must be: for $0 < t_1 < \dots < t_n$
+and $A \in \B(\R^n)$, formula~\eqref{eq:bm-fdd} gives
+$\Prob[(W_{t_1}, \ldots, W_{t_n}) \in A]$ as an integral of products of
+the Gauss kernel over $A$. We now take these integrals as the
+definition of a family: for ordered times $0 < t_1 < \dots < t_n$ let
+\begin{multline}
+  Q_{(t_1, \ldots, t_n)}(A) \triangleq
+  \int_A p(x_1 \mid 0, t_1)\, p(x_2 \mid x_1, t_2 - t_1) \cdots \\
+  \cdots p(x_n \mid x_{n-1}, t_n - t_{n-1})\; \dd x_1 \cdots \dd x_n ,
+  \qquad A \in \B(\R^n) ,
+  \label{eq:bm-fdd-family}
+\end{multline}
+the right side of~\eqref{eq:bm-fdd}. If $t_1 = 0$, the first coordinate
+is fixed at $0$:
+\[
+  Q_{(0, t_2, \ldots, t_n)}(A) \triangleq
+  Q_{(t_2, \ldots, t_n)}\bigl(\{(x_2, \ldots, x_n);\
+  (0, x_2, \ldots, x_n) \in A\}\bigr) ,
+\]
+and $Q_{(0)} \triangleq \delta_0$. For an arbitrary
+$\mathbf{t} = (t_1, \ldots, t_n) \in \mathcal{T}$, let
+$(s_1, \ldots, s_n)$ be its increasing rearrangement and let
+$Q_{\mathbf{t}}$ be the image of $Q_{(s_1, \ldots, s_n)}$ under the
+permutation of coordinates that puts them back into the order of
+$\mathbf{t}$.
+
+\begin{lemma}[{\cite[Problem~2.2.5]{KS}}]
+\label{lem:bm-consistent}
+The family $\{Q_{\mathbf{t}}\}_{\mathbf{t} \in \mathcal{T}}$ just defined
+is consistent.
+\end{lemma}
+
+\begin{proof}
+Condition (a) holds by construction: $\mathbf{t}$ and its permutation
+$\mathbf{s}$ have the same increasing rearrangement, and both
+$Q_{\mathbf{t}}(A_1 \times \cdots \times A_n)$ and
+$Q_{\mathbf{s}}(A_{i_1} \times \cdots \times A_{i_n})$ are, by definition,
+the $Q$-probability for the ordered times of the product set in which
+each $A_i$ sits at the position of $t_i$. Only (b) needs a proof.
+
+For (b), we may assume that $\mathbf{t}$ is ordered,
+$0 \le t_1 < \dots < t_n$, and that the time dropped is some $t_k$;
+the set $A \times \R$ puts no condition on the $k$-th coordinate, so
+in~\eqref{eq:bm-fdd-family} we can integrate $x_k$ out over all of $\R$. If $k = n$,
+the only factor containing $x_n$ is $p(x_n \mid x_{n-1}, t_n - t_{n-1})$,
+and it integrates to $1$, leaving the integrand prescribed for
+$(t_1, \ldots, t_{n-1})$. If $k < n$, the factors containing $x_k$ are
+$p(x_k \mid x_{k-1}, t_k - t_{k-1})\, p(x_{k+1} \mid x_k, t_{k+1} - t_k)$,
+and by Lemma~\ref{lem:gauss-facts}(a) in Appendix~\ref{app:proofs-sec3}
+their integral over $x_k$ is $p(x_{k+1} \mid x_{k-1}, t_{k+1} - t_{k-1})$,
+again the factor prescribed for the times with $t_k$ removed. (If
+$k = 1$ and $t_1 = 0$, the dropped coordinate is the constant $0$, and the
+remaining factor $p(x_2 \mid 0, t_2)$ is the one prescribed.) In both
+cases $Q_{\mathbf{t}}(A \times \R) = Q_{\mathbf{s}}(A)$.
+\end{proof}
+
+The family $\{Q_{\mathbf{t}}\}$ defined in~\eqref{eq:bm-fdd-family} is consistent,
+so Theorem~\ref{thm:daniell-kolmogorov} provides a probability measure on the path
+space whose finite-dimensional distributions are given
+by~\eqref{eq:bm-fdd}.
+
+\begin{corollary}[{\cite[Corollary~2.2.6]{KS}}]
+\label{cor:bm-canonical}
+There is a probability measure $\Prob$ on
+$(\R^{[0,\infty)}, \B(\R^{[0,\infty)}))$ under which the coordinate process
+$B$ satisfies $B_0 = 0$ a.s.\ and, for every $0 = t_0 < t_1 < \dots < t_n$,
+the increments $B_{t_j} - B_{t_{j-1}}$ are independent with
+$B_{t_j} - B_{t_{j-1}} \sim N(0, t_j - t_{j-1})$.
+\end{corollary}
+
+By Lemma~\ref{lem:indep-incr}, each increment $B_t - B_s$ is independent
+of $\mathcal{F}^B_s$, so $B$ has every property of Definition~\ref{def:bm}
+except one: nothing says that its paths are continuous. Nothing can. The
+paths of the coordinate process are all functions
+$\omega\colon [0,\infty) \to \R$, and the set $C[0,\infty)$ of continuous
+ones is not even an event: a set in $\B(\R^{[0,\infty)})$ is determined by
+the values of $\omega$ at countably many times, while continuity is a
+condition at all times, and one can show that the only set of
+$\B(\R^{[0,\infty)})$ contained in $C[0,\infty)$ is the empty set
+\cite[Exercise~2.2.7]{KS}. The way out is not to ask whether $B$ is
+continuous but to change $B$ on a null set, at each time, so that it
+becomes continuous: to find a continuous modification
+(Section~\ref{sec:paths}). The next theorem does this under a moment
+condition on the increments.
+
+\paragraph{The Kolmogorov--\v{C}entsov theorem.}
+The theorem gives continuity in a quantitative form, which we define
+first.
+
+\begin{definition}
+\label{def:holder}
+Let $\gamma \in (0, 1]$ and $T > 0$. A function $f\colon [0, T] \to \R$ is
+\emph{H\"older-continuous with exponent $\gamma$} if there is a constant
+$K > 0$ such that
+\[
+  |f(t) - f(s)| \le K\, |t - s|^\gamma
+  \qquad \text{for all } s, t \in [0, T] ,
+\]
+and \emph{locally H\"older-continuous with exponent $\gamma$} if there is
+$h > 0$ such that this holds whenever $|t - s| < h$.
+\end{definition}
+
+For $\gamma = 1$ this is Lipschitz continuity; the smaller $\gamma$, the
+rougher the function may be, and $\gamma$ measures how fast $f$ can move
+over short intervals. On a compact interval the local and the global
+notion agree, up to the size of the constant: a continuous $f$ is
+bounded, and for $|t - s| \ge h$ one has
+$|f(t) - f(s)| \le 2\sup|f| \le (2 \sup|f|/h^\gamma)\,|t - s|^\gamma$. We
+keep the local form because it is the one in which the theorem is
+stated, with $K$ a constant and $h$ depending on the sample path.
+
+\begin{theorem}[{Kolmogorov, \v{C}entsov; \cite[Theorem~2.2.8]{KS}}]
+\label{thm:kolmogorov-centsov}
+Let $X = \{X_t;\ 0 \le t \le T\}$ be a process on $(\Omega, \F, \Prob)$
+such that, for some constants $\alpha, \beta, C > 0$,
+\begin{equation}
+  \E |X_t - X_s|^\alpha \le C\, |t - s|^{1 + \beta},
+  \qquad 0 \le s, t \le T .
+  \label{eq:kc-condition}
+\end{equation}
+Then $X$ has a continuous modification $\tilde{X} = \{\tilde{X}_t;\ 0 \le t
+\le T\}$ whose paths are a.s.\ locally H\"older-continuous with exponent
+$\gamma$ for every $\gamma \in (0, \beta/\alpha)$
+(Definition~\ref{def:holder}). More precisely, for each such $\gamma$
+there is a constant $K > 0$ and, for almost every $\omega$, a number
+$h(\omega) > 0$ such that
+\begin{equation}
+  |\tilde{X}_t(\omega) - \tilde{X}_s(\omega)| \le K\, |t - s|^\gamma
+  \qquad \text{for all } s, t \in [0, T] \text{ with } |t - s| < h(\omega) .
+  \label{eq:kc-holder}
+\end{equation}
+\end{theorem}
+
+We use the theorem as it stands \cite[pp.~53--55]{KS}. For the coordinate
+process of Corollary~\ref{cor:bm-canonical} the condition is a Gaussian
+moment: $B_t - B_s \sim N(0, |t - s|)$, so by
+Lemma~\ref{lem:gauss-facts}(b)
+\begin{equation}
+  \E |B_t - B_s|^{2n} = (2n - 1)!!\, |t - s|^n ,
+  \qquad n = 1, 2, \ldots
+  \label{eq:bm-moments}
+\end{equation}
+(this is \cite[Problem~2.2.10]{KS}). With $n = 2$ this is
+\eqref{eq:kc-condition} for $\alpha = 4$, $\beta = 1$ on every $[0, T]$.
+
+\begin{theorem}[{existence of Brownian motion; \cite[Corollary~2.2.11]{KS}}]
+\label{thm:bm-exists}
+On $(\R^{[0,\infty)}, \B(\R^{[0,\infty)}), \Prob)$ of
+Corollary~\ref{cor:bm-canonical} there is a process
+$W = \{W_t;\ 0 \le t < \infty\}$ which is a Brownian motion with respect to
+its natural filtration $\{\mathcal{F}^W_t\}$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:kolmogorov-centsov} and~\eqref{eq:bm-moments}, for
+every $T \in \N$ the process $B$ restricted to $[0, T]$ has a continuous
+modification $W^{T}$. These have to be glued together. Let
+\[
+  \Omega_T \triangleq \{\omega;\ W^{T}_t(\omega) = B_t(\omega)
+  \text{ for every rational } t \in [0, T]\} ,
+\]
+a countable intersection of events of probability one, so
+$\Prob[\Omega_T] = 1$, and put $\Omega^* \triangleq \bigcap_{T \in \N}
+\Omega_T$, again of probability one. On $\Omega^*$ the processes $W^{T_1}$
+and $W^{T_2}$ agree at every rational time of $[0, T_1 \wedge T_2]$, hence,
+being continuous, at every time of that interval. So we may define
+$W_t(\omega)$ to be this common value for $\omega \in \Omega^*$ and
+$W_t(\omega) \triangleq 0$ for $\omega \notin \Omega^*$. The paths of $W$
+are continuous, and $W$ is a modification of $B$: for fixed $t$,
+$W_t = W^{T}_t = B_t$ a.s.\ for any $T \ge t$.
+
+A modification has the same finite-dimensional distributions, since
+finitely many a.s.\ equalities hold simultaneously a.s. So $W_0 = 0$ a.s.\
+and the increments of $W$ over $0 = t_0 < \dots < t_n$ are independent and
+$N(0, t_j - t_{j-1})$, by Corollary~\ref{cor:bm-canonical}. With
+continuity, Lemma~\ref{lem:indep-incr} shows that $W_t - W_s$ is
+independent of $\mathcal{F}^W_s$, and $W$ is a Brownian motion for
+$\{\mathcal{F}^W_t\}$ (see the discussion after Definition~\ref{def:bm}).
+\end{proof}
+
+\begin{remark}
+The theorem gives more than continuity. Taking $n$ large
+in~\eqref{eq:bm-moments}, condition~\eqref{eq:kc-condition} holds
+with $\alpha = 2n$ and $\beta = n - 1$, so, for each $T \in \N$,
+Theorem~\ref{thm:kolmogorov-centsov} gives a continuous modification
+$\tilde{W}^{n,T}$ of $B$ on $[0, T]$, almost all of whose paths are locally
+H\"older-continuous with exponent $\gamma$ for every
+$\gamma < (n-1)/(2n)$. The process $W$ of Theorem~\ref{thm:bm-exists} is
+also a continuous modification of $B$ on $[0, T]$, so $W$ and
+$\tilde{W}^{n,T}$ are indistinguishable there (Lemma~\ref{lem:mod-indist}):
+outside a null set their paths coincide on $[0, T]$, and the paths of $W$
+have the same H\"older property. Since countably many $n$ and $T$ are
+involved, almost every path of $W$ is locally H\"older-continuous with
+exponent $\gamma$ for every $\gamma < 1/2$ \cite[Remark~2.2.12]{KS}.
+This is sharp: for every $\gamma > 1/2$, almost every path is nowhere
+H\"older-continuous with exponent $\gamma$, that is, at no time $t$ is there a
+constant $K$ such that $|W_{t+h} - W_t| \le K h^\gamma$ for all small $h > 0$
+\cite[Section~3.4]{Evans}, \cite[Exercise~2.9.21]{KS}.
+Section~\ref{sec:bm-rough} takes this up.
+\end{remark}
+
+\subsection{A second construction}
+\label{sec:bm-levy}
+
+Section~\ref{sec:bm-construction} produced Brownian motion from two
+general theorems that we did not prove. This section builds it by hand,
+from a countable family of independent standard normal random variables
+and nothing else. It goes back to L\'evy (1948) and was simplified by
+Ciesielski (1961); in spirit it is close to Wiener's original
+construction of 1923 \cite[p.~48]{KS}. It is independent of
+Section~\ref{sec:bm-construction} and can be skipped on a first reading,
+since Theorem~\ref{thm:bm-exists} already gives existence. We first
+build the process on the time interval $[0, 1]$; afterwards we glue
+countably many such pieces end to end.
+
+\paragraph{The endpoints.}
+Suppose that $W$ is a Brownian motion. At the two endpoints of $[0, 1]$
+its values are simple: $W_0 = 0$, and $W_1 = W_1 - W_0$ is $N(0, 1)$ by
+Definition~\ref{def:bm}. So we start the construction by setting
+\[
+  W_0 \triangleq 0, \qquad W_1 \triangleq \xi, \qquad \xi \sim N(0, 1) .
+\]
+Every other value will be obtained from two values already known, by the
+midpoint rule below: first $W_{1/2}$ from $W_0$ and $W_1$, then $W_{1/4}$
+and $W_{3/4}$, and so on, the recursion on the dyadic rationals that
+follows it.
+
+\paragraph{The midpoint rule.}
+Fix $0 \le s < t$, and let
+$\theta \triangleq (s + t)/2$ be the midpoint and $h \triangleq (t - s)/2$
+the half-length. By~\eqref{eq:bm-fdd}, for $s > 0$ the vector
+$(W_s, W_\theta, W_t)$ has density $p(x \mid 0, s)\, p(y \mid x, h)\,
+p(z \mid y, h)$, and the identity of Lemma~\ref{lem:gauss-facts}(a) with
+$a = b = h$ gives
+\[
+  p(y \mid x, h)\, p(z \mid y, h)
+  = p(z \mid x, t - s) \cdot \frac{1}{\sigma\sqrt{2\pi}}\,
+    e^{-(y - \mu)^2 / 2\sigma^2},
+  \qquad \mu = \frac{x + z}{2},\quad \sigma^2 = \frac{t - s}{4} .
+\]
+So the density of $(W_s, W_\theta, W_t)$ is the density
+$p(x \mid 0, s)\, p(z \mid x, t - s)$ of $(W_s, W_t)$ times the
+$N(\mu, \sigma^2)$ density in $y$: given $W_s = x$ and $W_t = z$, the
+midpoint value $W_\theta$ is normal with mean $(x + z)/2$ and variance
+$(t - s)/4$ \cite[(2.3.1)]{KS}. (For $s = 0$ the factor
+$p(x \mid 0, s)$ is dropped and $x = 0$; nothing else changes.) In
+constructive form: with the conditional mean and standard deviation
+evaluated at the random endpoints,
+$\mu = \tfrac12 (W_s + W_t)$ and $\sigma = \tfrac12 \sqrt{t - s}$, the
+random variable
+\[
+  \xi \triangleq \frac{W_\theta - \mu}{\sigma}
+  = \frac{W_\theta - \tfrac12 (W_s + W_t)}{\tfrac12 \sqrt{t - s}}
+\]
+is such that, by the change of variables $y = \mu + \sigma u$, the vector
+$(W_s, W_t, \xi)$ has joint density
+\[
+  p(x \mid 0, s)\, p(z \mid x, t - s) \cdot \frac{1}{\sqrt{2\pi}}\, e^{-u^2/2} ,
+\]
+the density of $(W_s, W_t)$ times the standard normal density in $u$.
+Hence $\xi$ is standard normal and independent of $(W_s, W_t)$, and
+\begin{equation}
+  W_\theta = \tfrac12 (W_s + W_t) + \tfrac12 \sqrt{t - s}\; \xi ,
+  \qquad \xi \sim N(0, 1) \text{ independent of } (W_s, W_t) .
+  \label{eq:midpoint}
+\end{equation}
+This is the rule we turn around: knowing the values at $s$ and $t$, we
+\emph{define} the value at the midpoint by~\eqref{eq:midpoint}, with a
+fresh standard normal variable.
+
+\paragraph{The recursion on the dyadic rationals.}
+For $n \ge 0$ let $D_n \triangleq \{k/2^n;\ k = 0, 1, \ldots, 2^n\}$, so
+that $D_0 \subseteq D_1 \subseteq \cdots$, and let $D \triangleq
+\bigcup_n D_n$ be the set of dyadic rationals in $[0, 1]$, which is dense
+in $[0, 1]$. Let $I(0) \triangleq \{1\}$ and, for $n \ge 1$, let $I(n)$ be
+the set of odd integers $k$ with $1 \le k \le 2^n$, so that
+$\{k/2^n;\ k \in I(n)\} = D_n \setminus D_{n-1}$ are the points new at
+level $n$. Let
+\[
+  \{\xi^{(n)}_k;\ k \in I(n),\ n = 0, 1, 2, \ldots\}
+\]
+be a countable family of independent standard normal random variables on
+a probability space $(\Omega, \F, \Prob)$; such a family exists on a
+suitable space \cite[Theorem~20.4]{Billingsley}. We define processes
+$W^{(n)} = \{W^{(n)}_t;\ 0 \le t \le 1\}$ with piecewise linear paths,
+one for each level $n$. At level $0$, as for the endpoints above,
+\[
+  W^{(0)}_0 \triangleq 0, \qquad W^{(0)}_1 \triangleq \xi^{(0)}_1 ,
+\]
+and $W^{(0)}_t \triangleq t\, \xi^{(0)}_1$ in between. At level $n \ge 1$,
+$W^{(n)}$ agrees with $W^{(n-1)}$ on $D_{n-1}$; at a new point $k/2^n$,
+$k \in I(n)$, whose neighbours $s = (k-1)/2^n$ and $t = (k+1)/2^n$ in
+$D_{n-1}$ are at distance $t - s = 2^{-(n-1)}$, we set, in accordance
+with~\eqref{eq:midpoint},
+\begin{equation}
+  W^{(n)}_{k/2^n} \triangleq
+  \tfrac12 \bigl( W^{(n-1)}_{(k-1)/2^n} + W^{(n-1)}_{(k+1)/2^n} \bigr)
+  + 2^{-(n+1)/2}\, \xi^{(n)}_k ,
+  \qquad k \in I(n) ,
+  \label{eq:levy-step}
+\end{equation}
+and we interpolate linearly between consecutive points of $D_n$.
+Figure~\ref{fig:levy} shows the first three levels. Once
+$W^{(n)}$ is defined, the values at the points of $D_n$ never change
+again: $W^{(m)} = W^{(n)}$ on $D_n$ for all $m \ge n$. So the recursion
+fills in, level by level, the values of the process on the dense set
+$D$. A continuous function on $[0, 1]$ is determined by its values on
+$D$; what remains is to show that the values we have assigned do come
+from a continuous function, that is, that $W^{(n)}$ converges uniformly,
+and that the limit has the increments of a Brownian motion.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8cm, y=2.2cm]
+  % sample values: xi0=0.8, xi1_1=0.636, xi2_1=-0.778, xi2_3=0.354
+  % W(1/2) = 0.4 + 0.5*0.636 = 0.718
+  % W(1/4) = 0.359 + 0.3536*(-0.778) = 0.084
+  % W(3/4) = 0.759 + 0.3536*0.354 = 0.884
+  \draw[->] (0,0) -- (1.05,0) node[right] {$t$};
+  \draw[->] (0,-0.15) -- (0,1.1);
+  \foreach \x/\l in {0/0, 0.25/\tfrac14, 0.5/\tfrac12, 0.75/\tfrac34, 1/1}
+    \draw (\x,0.02) -- (\x,-0.02) node[below] {$\l$};
+  \draw[softgray, thick] (0,0) -- (1,0.8);
+  \draw[titleblue, thick] (0,0) -- (0.5,0.718) -- (1,0.8);
+  \draw[accent, very thick] (0,0) -- (0.25,0.084) -- (0.5,0.718)
+        -- (0.75,0.884) -- (1,0.8);
+  \fill (0,0) circle (1pt);
+  \fill (1,0.8) circle (1pt) node[right] {$\xi^{(0)}_1$};
+  \fill (0.5,0.718) circle (1pt);
+  \fill (0.25,0.084) circle (1pt);
+  \fill (0.75,0.884) circle (1pt);
+  \draw[dashed] (0.5,0.4) -- (0.5,0.718);
+  \node[right, font=\small] at (0.5,0.55) {$2^{-1}\xi^{(1)}_1$};
+  \node[softgray, font=\small] at (0.6,0.32) {$W^{(0)}$};
+  \node[titleblue, font=\small] at (0.3,0.5) {$W^{(1)}$};
+  \node[accent, font=\small] at (0.8,1.0) {$W^{(2)}$};
+\end{tikzpicture}
+\caption{The first three levels of the construction, for one $\omega$.
+Level $0$ joins $0$ to $\xi^{(0)}_1$ by a straight line; level $1$ moves
+the midpoint by $2^{-1}\xi^{(1)}_1$ away from the average of the
+endpoints; level $2$ does the same on each half with displacements of size
+$2^{-3/2}\xi^{(2)}_k$, $k = 1, 3$.}
+\label{fig:levy}
+\end{figure}
+
+Let us look at the passage from level $n - 1$ to level $n$ more closely,
+through the difference $W^{(n)} - W^{(n-1)}$. Take one interval
+$[s, t] = [(k-1)/2^n, (k+1)/2^n]$ between consecutive points of
+$D_{n-1}$, so that $k \in I(n)$ and $k/2^n$ is its midpoint. At the
+endpoints $s$ and $t$ the two processes agree, so the difference vanishes
+there. At the midpoint, $W^{(n-1)}_{k/2^n}$ is the linear interpolation
+$\tfrac12 (W^{(n-1)}_s + W^{(n-1)}_t)$, while $W^{(n)}_{k/2^n}$ is this
+average plus $2^{-(n+1)/2}\, \xi^{(n)}_k$ by~\eqref{eq:levy-step}; so
+the difference at the midpoint is $2^{-(n+1)/2}\, \xi^{(n)}_k$. On each
+half of $[s, t]$ both processes are linear, hence so is the difference.
+In other words, on $[s, t]$ the difference $W^{(n)} - W^{(n-1)}$ is a
+``tent'' with base $[s, t]$ and peak $2^{-(n+1)/2}\, \xi^{(n)}_k$ at the
+midpoint, and it is $\xi^{(n)}_k$ times the fixed tent of height
+$2^{-(n+1)/2}$,
+\begin{equation}
+  S^{(n)}_k(t) \triangleq 2^{-(n+1)/2} \bigl( 1 - 2^n \lvert t - k/2^n \rvert
+  \bigr)^+ , \qquad 0 \le t \le 1 ,
+  \label{eq:levy-tent}
+\end{equation}
+which vanishes outside $[(k-1)/2^n, (k+1)/2^n]$ (Figure~\ref{fig:haar}).
+The intervals $[(k-1)/2^n, (k+1)/2^n]$, $k \in I(n)$, cover $[0, 1]$ and
+overlap only at their endpoints, where all the tents vanish; so
+\[
+  W^{(n)} - W^{(n-1)} = \sum_{k \in I(n)} \xi^{(n)}_k\, S^{(n)}_k ,
+  \qquad n \ge 1 ,
+\]
+a sum of non-overlapping tents. Summing over the levels, with
+$S^{(0)}_1(t) \triangleq t$ for the level-$0$ term $W^{(0)}_t = t\,\xi^{(0)}_1$,
+\begin{equation}
+  W^{(n)}_t = \sum_{m=0}^{n} \sum_{k \in I(m)} \xi^{(m)}_k\, S^{(m)}_k(t) ,
+  \qquad 0 \le t \le 1 .
+  \label{eq:levy-series}
+\end{equation}
+
+\paragraph{Another view: the Haar basis.}
+Formula~\eqref{eq:levy-series} is an expansion of the polygonal path
+$W^{(n)}$ in the fixed functions $S^{(m)}_k$, with independent standard
+normal coefficients. The tents have a further structure: each is the
+integral $S^{(n)}_k(t) = \int_0^t H^{(n)}_k(u)\, \dd u$ of the step
+function
+\[
+  H^{(n)}_k(t) \triangleq
+  \begin{cases}
+    2^{(n-1)/2},  & (k-1)/2^n \le t < k/2^n , \\
+    -2^{(n-1)/2}, & k/2^n \le t < (k+1)/2^n , \\
+    0,            & \text{otherwise} ,
+  \end{cases}
+\]
+and $S^{(0)}_1(t) = t = \int_0^t H^{(0)}_1(u)\, \dd u$ with
+$H^{(0)}_1 \triangleq 1$ on $[0, 1]$ (Figure~\ref{fig:haar}). The
+functions $\{H^{(n)}_k;\ k \in I(n),\ n \ge 0\}$ are the \emph{Haar
+functions}: they are orthonormal in $L^2[0, 1]$ (two of them either have
+disjoint supports, or the coarser one is constant on the support of the
+finer one, whose integral is zero), and they form a complete orthonormal
+system of $L^2[0, 1]$, the Haar basis \cite[Section~2.3]{KS}; their
+integrals $S^{(n)}_k$ are called the \emph{Schauder
+functions}. Integrating term by term, \eqref{eq:levy-series} reads
+\[
+  W^{(n)}_t = \int_0^t \Bigl( \sum_{m=0}^{n} \sum_{k \in I(m)}
+  \xi^{(m)}_k\, H^{(m)}_k(u) \Bigr) \dd u ,
+\]
+so $W^{(n)}$ is the integral of a partial sum of the Haar series
+$\sum_{m} \sum_{k \in I(m)} \xi^{(m)}_k\, H^{(m)}_k$. Informally, one may
+think of this series as the derivative of the Brownian path, expanded in
+the Haar basis: the derivative does not exist
+(Section~\ref{sec:bm-rough}), and accordingly the series does not
+converge in $L^2[0, 1]$, its coefficients being independent standard
+normal variables, hence almost surely not square-summable. Its integrals,
+however, do converge, almost surely uniformly, by Lemma~\ref{lem:levy-uniform}.
+Karatzas and Shreve \cite[Section~2.3]{KS} and Evans
+\cite[Section~3.3]{Evans} obtain the law of the limit from the Parseval identity for the Haar basis,
+$\sum_{n} \sum_{k \in I(n)} S^{(n)}_k(s)\, S^{(n)}_k(t) = s \wedge t$. We
+shall not need it: below we argue directly on the dyadic rationals,
+following \cite[Exercise~2.3.3]{KS}, and from~\eqref{eq:levy-series} we
+use only the size of the tents.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.4cm, y=1.1cm, scale=0.94]
+  % Haar function H^{(n)}_k
+  \begin{scope}
+    \draw[->] (-0.4,0) -- (2.4,0) node[right] {$t$};
+    \draw[->] (-0.4,-1.3) -- (-0.4,1.5);
+    \draw (0,0.05) -- (0,-0.05) node[below, font=\small] {$(k-1)/2^n$};
+    \draw (1,0.05) -- (1,-0.05) node[below left, font=\small] {$k/2^n$};
+    \draw (2,-0.05) -- (2,0.05) node[above, font=\small] {$(k+1)/2^n$};
+    \draw[accent, very thick] (-0.4,0) -- (0,0);
+    \draw[accent, very thick] (0,1) -- (1,1);
+    \draw[accent, very thick] (1,-1) -- (2,-1);
+    \draw[accent, very thick] (2,0) -- (2.4,0);
+    \draw[dashed] (0,1) -- (0,0) (1,1) -- (1,-1) (2,-1) -- (2,0);
+    \draw[dashed] (-0.4,1) -- (0,1) (-0.4,-1) -- (1,-1);
+    \node[left, font=\small] at (-0.4,1) {$2^{(n-1)/2}$};
+    \node[left, font=\small] at (-0.4,-1) {$-2^{(n-1)/2}$};
+    \node[font=\small] at (1,1.4) {$H^{(n)}_k$};
+  \end{scope}
+  % Schauder function S^{(n)}_k
+  \begin{scope}[xshift=7.5cm]
+    \draw[->] (-0.4,0) -- (2.4,0) node[right] {$t$};
+    \draw[->] (-0.4,-1.3) -- (-0.4,1.5);
+    \foreach \x/\l in {0/{(k-1)/2^n}, 1/{k/2^n}, 2/{(k+1)/2^n}}
+      \draw (\x,0.05) -- (\x,-0.05) node[below, font=\small] {$\l$};
+    \draw[titleblue, very thick] (-0.4,0) -- (0,0) -- (1,1) -- (2,0) -- (2.4,0);
+    \draw[dashed] (1,1) -- (1,0) (-0.4,1) -- (1,1);
+    \node[left, font=\small] at (-0.4,1) {$2^{-(n+1)/2}$};
+    \node[font=\small] at (1,1.4) {$S^{(n)}_k$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Haar function $H^{(n)}_k$ and its integral, the Schauder
+function (tent) $S^{(n)}_k$, for $n \ge 1$ and $k \in I(n)$. The Haar
+function has $L^2$-norm one; the tent reaches height
+$2^{(n-1)/2} \cdot 2^{-n} = 2^{-(n+1)/2}$ at $k/2^n$.}
+\label{fig:haar}
+\end{figure}
+
+\begin{lemma}[{increments at level $n$}]
+\label{lem:levy-increments}
+For every $n \ge 0$ the $2^n$ increments
+\[
+  \Delta^{(n)}_k \triangleq W^{(n)}_{k/2^n} - W^{(n)}_{(k-1)/2^n} ,
+  \qquad k = 1, \ldots, 2^n ,
+\]
+are independent and $N(0, 2^{-n})$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$. For $n = 0$ the only increment is $\xi^{(0)}_1$. Let
+$n \ge 1$ and suppose the claim holds for $n - 1$. Fix $k \in I(n)$ and
+let $s = (k-1)/2^n$, $t = (k+1)/2^n$. The increment
+$\Delta \triangleq W^{(n-1)}_t - W^{(n-1)}_s$ of level $n - 1$ is
+$N(0, 2^{-(n-1)})$, and by~\eqref{eq:levy-step} the two increments of
+level $n$ that it is split into are
+\[
+  W^{(n)}_{k/2^n} - W^{(n)}_s = \tfrac12 (\Delta + \Gamma), \qquad
+  W^{(n)}_t - W^{(n)}_{k/2^n} = \tfrac12 (\Delta - \Gamma), \qquad
+  \Gamma \triangleq 2^{-(n-1)/2}\, \xi^{(n)}_k \sim N(0, 2^{-(n-1)}) .
+\]
+Now $W^{(n-1)}$ is a function of $\{\xi^{(m)}_j;\ m < n\}$, so the
+$\sigma$-field it generates is independent of
+$\{\xi^{(n)}_j;\ j \in I(n)\}$, and the family consisting of the
+$2^{n-1}$ increments of level $n - 1$ together with the $2^{n-1}$
+variables $\xi^{(n)}_j$ is independent. By Lemma~\ref{lem:gauss-facts}(d),
+$\Delta + \Gamma$ and $\Delta - \Gamma$ are independent $N(0, 2^{-(n-2)})$,
+so the two increments above are independent $N(0, 2^{-n})$. Pairs
+belonging to different $k \in I(n)$ are functions of disjoint groups of
+the independent family just described, hence independent of each other;
+so all $2^n$ increments of level $n$ are independent $N(0, 2^{-n})$.
+\end{proof}
+
+\begin{lemma}[{uniform convergence}]
+\label{lem:levy-uniform}
+For almost every $\omega$ the functions $t \mapsto W^{(n)}_t(\omega)$
+converge uniformly on $[0, 1]$ as $n \to \infty$; the limit is a
+continuous function of $t$.
+\end{lemma}
+
+\begin{proof}
+Let $b_n \triangleq \max_{k \in I(n)} \lvert \xi^{(n)}_k \rvert$ for
+$n \ge 1$. By the tail bound of Lemma~\ref{lem:gauss-facts}(c) and
+$\lvert I(n) \rvert = 2^{n-1}$,
+\[
+  \Prob[b_n > 2\sqrt{n}\,]
+  \le \sum_{k \in I(n)} \Prob[\lvert \xi^{(n)}_k \rvert > 2\sqrt{n}\,]
+  \le 2^{n-1} \cdot \frac{2}{2\sqrt{n}\,\sqrt{2\pi}}\, e^{-2n}
+  = \frac{2^{n-1}}{\sqrt{2\pi n}}\, e^{-2n}
+  \le \Bigl( \frac{2}{e^2} \Bigr)^{n} ,
+\]
+a geometric series with ratio $2/e^2 < 1$. By the Borel--Cantelli lemma
+\cite[Theorem~4.3]{Billingsley} there is an event $\Omega^*$ with
+$\Prob[\Omega^*] = 1$ such that for every $\omega \in \Omega^*$ there is
+an integer $n(\omega)$ with $b_n(\omega) \le 2\sqrt{n}$ for all
+$n \ge n(\omega)$. Since the tents of level $n$ have disjoint interiors
+of support and height $2^{-(n+1)/2}$, \eqref{eq:levy-series} gives
+\[
+  \sup_{0 \le t \le 1} \bigl\lvert W^{(n)}_t(\omega) - W^{(n-1)}_t(\omega)
+  \bigr\rvert = 2^{-(n+1)/2}\, b_n(\omega) \le 2\sqrt{n}\, 2^{-(n+1)/2} ,
+  \qquad n \ge n(\omega) ,
+\]
+and $\sum_n \sqrt{n}\, 2^{-(n+1)/2} < \infty$. So for $\omega \in \Omega^*$ the
+sequence $W^{(n)}_\cdot(\omega)$ is uniformly Cauchy on $[0, 1]$, hence
+converges uniformly, and the limit is continuous as a uniform limit of
+continuous functions.
+\end{proof}
+
+We define $W_t(\omega) \triangleq \lim_n W^{(n)}_t(\omega)$ for
+$\omega \in \Omega^*$ and $W_t(\omega) \triangleq 0$ for
+$\omega \notin \Omega^*$. Each $W_t$ is a random variable, as a limit of
+random variables on the event $\Omega^*$; every path of $W$ is continuous,
+$W_0 = 0$, and
+\[
+  W_t = W^{(n)}_t \qquad \text{for } t \in D_n,\ \omega \in \Omega^* ,
+\]
+since the values on $D_n$ do not change after level $n$.
+
+\begin{theorem}[{L\'evy's construction; \cite[Theorem~2.3.2]{KS}}]
+\label{thm:levy-bm}
+For $0 = t_0 < t_1 < \dots < t_m \le 1$ the increments
+$W_{t_j} - W_{t_{j-1}}$, $j = 1, \ldots, m$, are independent and
+$N(0, t_j - t_{j-1})$. Consequently
+$\{W_t, \mathcal{F}^W_t;\ 0 \le t \le 1\}$ is a Brownian motion on
+$[0, 1]$.
+\end{theorem}
+
+\begin{proof}
+\emph{Dyadic times.} Suppose first that all $t_j$ lie in $D_n$ for some
+$n$. On $\Omega^*$ we have $W = W^{(n)}$ on $D_n$, so, writing
+$t_j = k_j/2^n$,
+\[
+  W_{t_j} - W_{t_{j-1}} = \sum_{k = k_{j-1} + 1}^{k_j} \Delta^{(n)}_k
+  \qquad \text{a.s.},
+\]
+a sum of $k_j - k_{j-1}$ of the increments of
+Lemma~\ref{lem:levy-increments}, over index blocks that are disjoint for
+different $j$. Functions of disjoint groups of independent random
+variables are independent, and a sum of independent centred normal
+variables is centred normal with the variances added
+(Lemma~\ref{lem:gauss-facts}(a)). So the increments are independent and
+$N(0, (k_j - k_{j-1}) 2^{-n}) = N(0, t_j - t_{j-1})$.
+
+\emph{General times.} Let now $0 = t_0 < t_1 < \dots < t_m \le 1$ be
+arbitrary and put $\delta_j \triangleq t_j - t_{j-1} > 0$. For $l$ so
+large that $2^{-l} < \min_j \delta_j$, the dyadic rationals
+$t^{(l)}_j \triangleq 2^{-l} \lfloor 2^l t_j \rfloor$ satisfy
+$0 = t^{(l)}_0 < t^{(l)}_1 < \dots < t^{(l)}_m \le 1$ and
+$t^{(l)}_j \to t_j$ as $l \to \infty$; write
+$\delta^{(l)}_j \triangleq t^{(l)}_j - t^{(l)}_{j-1} \to \delta_j$. By the
+dyadic case, for every $x = (x_1, \ldots, x_m) \in \R^m$,
+\[
+  \Prob\bigl[ W_{t^{(l)}_j} - W_{t^{(l)}_{j-1}} \le x_j,\ j = 1, \ldots, m
+  \bigr] = \prod_{j=1}^m \Phi\Bigl( x_j \big/ \sqrt{\delta^{(l)}_j} \Bigr)
+  \xrightarrow[l \to \infty]{}
+  \prod_{j=1}^m \Phi\Bigl( x_j \big/ \sqrt{\delta_j} \Bigr)
+  \triangleq G(x) ,
+\]
+where $\Phi$ is the standard normal distribution function; $G$ is the
+joint distribution function of $m$ independent $N(0, \delta_j)$
+variables and is continuous. Let $Y_j \triangleq W_{t_j} - W_{t_{j-1}}$
+and $Y^{(l)}_j \triangleq W_{t^{(l)}_j} - W_{t^{(l)}_{j-1}}$. Since every
+path of $W$ is continuous, $Y^{(l)}_j(\omega) \to Y_j(\omega)$ for every
+$\omega$. Fix $x \in \R^m$ and $\varepsilon > 0$, and let
+$A_l \triangleq \{Y^{(l)}_j \le x_j\ \forall j\}$. We look at one path at
+a time. If $Y_j(\omega) < x_j - \varepsilon$ for all $j$, then there is
+$l_0 = l_0(\omega)$ with $\omega \in A_l$ for all $l \ge l_0(\omega)$,
+that is, $\omega \in \liminf_l A_l$. If $\omega \in A_l$ for infinitely
+many $l$, that is, $\omega \in \limsup_l A_l$, then along these $l$ we
+have $Y^{(l)}_j(\omega) \le x_j$, and letting $l \to \infty$ along them
+gives $Y_j(\omega) \le x_j$ for all $j$. So
+\[
+  \{Y_j < x_j - \varepsilon\ \forall j\} \subseteq \liminf_l A_l ,
+  \qquad
+  \limsup_l A_l \subseteq \{Y_j \le x_j\ \forall j\} ,
+\]
+and since $\Prob[\liminf_l A_l] \le \liminf_l \Prob[A_l] \le
+\limsup_l \Prob[A_l] \le \Prob[\limsup_l A_l]$ (Fatou's lemma for
+events, \cite[Theorem~4.1]{Billingsley}), while $\Prob[A_l] \to G(x)$ by
+the dyadic case,
+\[
+  \Prob[Y_j < x_j - \varepsilon\ \forall j]
+  \le \liminf_l \Prob[A_l]
+  = G(x)
+  = \limsup_l \Prob[A_l]
+  \le \Prob[Y_j \le x_j\ \forall j] .
+\]
+Letting $\varepsilon \downarrow 0$ gives
+$\Prob[Y_j < x_j\ \forall j] \le G(x) \le \Prob[Y_j \le x_j\ \forall j]$
+for every $x \in \R^m$. Applying the left inequality at $x + \varepsilon$,
+\[
+  \Prob[Y_j \le x_j\ \forall j]
+  \le \Prob[Y_j < x_j + \varepsilon\ \forall j]
+  \le G(x + \varepsilon) \xrightarrow[\varepsilon \downarrow 0]{} G(x) ,
+\]
+so the joint distribution function of $(Y_1, \ldots, Y_m)$ is $G$. The sets $\{y;\ y_j \le x_j\ \forall j\}$ form
+a $\pi$-system generating $\B(\R^m)$, so by Theorem~\ref{thm:dynkin} the
+law of $(Y_1, \ldots, Y_m)$ is the product of the $N(0, \delta_j)$ laws:
+the increments are independent and $N(0, t_j - t_{j-1})$.
+
+\emph{The filtration.} $W$ is continuous with $W_0 = 0$ and has the
+increments just described, so $W_t - W_s$ is independent of
+$\mathcal{F}^W_s$ for $0 \le s < t \le 1$ by Lemma~\ref{lem:indep-incr},
+whose proof applies unchanged to the time set $[0, 1]$; see the
+discussion after Definition~\ref{def:bm}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary~2.3.4]{KS}}]
+\label{cor:levy-full}
+There is a probability space carrying a Brownian motion
+$\{W_t, \mathcal{F}^W_t;\ 0 \le t < \infty\}$.
+\end{corollary}
+
+\begin{proof}
+Split a countable family of independent standard normal random variables
+into countably many disjoint countable subfamilies, indexed by
+$i = 0, 1, 2, \ldots$ From the $i$-th subfamily build, as above, a
+Brownian motion $W^{[i]} = \{W^{[i]}_t;\ 0 \le t \le 1\}$ on $[0, 1]$.
+Each $W^{[i]}$ is measurable with respect to the $\sigma$-field generated
+by its own subfamily, and these $\sigma$-fields are independent; so the
+processes $W^{[0]}, W^{[1]}, \ldots$ are independent. Put
+\[
+  W_t \triangleq W^{[0]}_1 + \dots + W^{[i-1]}_1 + W^{[i]}_{t - i} ,
+  \qquad i \le t \le i + 1,\ i = 0, 1, 2, \ldots
+\]
+At an integer $t = i$ the two formulas agree because $W^{[i]}_0 = 0$; so
+$W$ is well defined, every path is continuous, and $W_0 = 0$. Given
+$0 = t_0 < t_1 < \dots < t_m$, add to these times the integers
+$1, 2, \ldots, \lceil t_m \rceil$. The increments of $W$ over the refined
+partition that fall into $[i, i + 1]$ are increments of $W^{[i]}$ over
+a partition of a subinterval of $[0, 1]$, hence independent and normal
+with the right variances by Theorem~\ref{thm:levy-bm}; increments in
+different unit intervals are functions of different, independent
+processes $W^{[i]}$. So all increments over the refined partition are
+independent centred normal variables with variance equal to the length of
+the interval, and each original increment $W_{t_j} - W_{t_{j-1}}$ is a
+sum over a block of consecutive refined increments, the blocks being
+disjoint. As in the dyadic case above, the original increments are
+independent and $N(0, t_j - t_{j-1})$. With continuity and $W_0 = 0$,
+Lemma~\ref{lem:indep-incr} makes $\{W_t, \mathcal{F}^W_t\}$ a Brownian
+motion.
+\end{proof}
+
+\begin{remark}
+The two constructions produce different processes on different sample
+spaces (in Section~\ref{sec:bm-construction} the space of all functions
+of time, here a space carrying countably many independent normal
+variables), but both have the law~\eqref{eq:bm-fdd}, and this law is all
+that Definition~\ref{def:bm} fixes. In the first construction the law came
+first and continuity had to be restored by a modification; here
+continuity is built in, since the process is a uniform limit of
+polygonal paths, and the law is read off from the increments at the
+dyadic rationals.
+\end{remark}
 
 \subsection{How rough are the paths?}
 \label{sec:bm-rough}
