@@ -101,54 +101,48 @@
 \tableofcontents
 
 % ===============================================================
-\section{A reading guide page, and the plan for Section 4}
-\label{wb:reading-guide}
+\section{The plan: Section 4 kept, Section 6 general with Brownian examples; the Section 4 edits}
+\label{wb:ch4-finish}
 
-User decisions of 2026-12-09 that this entry turns into a draft and a
-plan: (1)~one page, like the ``Interdependence of the Chapters'' chart
-of K\&S, showing how the notes can be read: Section~2 in full;
-3.1--3.3, then 3.5; 3.4 and 3.6--3.8 optional, for a better
-understanding of Brownian motion; Sections~5 and~6 fully optional, so
-that a reader can go on with Brownian motion alone; (2)~Section~4 is
-to build the It\^o integral with respect to Brownian motion completely,
-instead of leaving the construction to Section~6. Part~A is the page,
-ready to apply; part~B is the plan for Section~4, for discussion before
-any text is drafted.
+User decision of 2026-12-09, replacing the earlier plan: Sections~4
+and~5 keep their content. Section~4 says in a few words what is needed
+of an integrator, that is, its clock $\qv{M}$, and that $\qv{W}_t = t$.
+Section~6 builds the It\^o integral once, for $M \in \mathcal{M}_2^c$,
+with the Brownian case spelled out wherever the general statement needs
+it, and opens with the short list of facts about $\qv{M}$ it uses, each
+verified for $W$ in one line, so that a reader who skips Section~5 can
+read Section~6 with $M = W$. Part~A is the reading-guide page redrawn
+for this; part~B the plan; part~C (the Section~4 edits) is
+applied and archived. \new{Blue} marks new text.
 
 % ---------------------------------------------------------------
-\subsection{A. The page ``How to read these notes''}
+\subsection{A. The page ``How to read these notes'', redrawn}
 
-{\emergencystretch=3em % scratch layout: long \texttt words
-\why{Placement: a new file \texttt{chapters/\allowbreak 00-reading-guide.tex}, input
-in main.tex right after \texttt{\string\tableofcontents} and the \texttt{\string\newpage},
-as an unnumbered section with a contents line. The boxes carry the
-section numbers through \texttt{\string\ref}, so they stay right if sections
-move. Solid boxes form the main line, which uses Brownian motion only;
-dashed boxes are optional. K\&S draw their chart as boxes and arrows
-without comment; here two short remarks on the right say what the side
-branches are for. The TikZ libraries \texttt{positioning} and
-\texttt{arrows.meta} are needed (preamble.tex loads tikz; the Worker
-adds the libraries if they are not loaded).}}
+\why{Section~\ref{sec:ito-integral} moves onto the main line, with the
+note that it can be read with $M = W$; only
+Section~\ref{sec:sq-int-props} is dashed beside it. Section~\ref{sec:why}
+keeps its title. Placement as before: \texttt{chapters/00-reading-guide.tex},
+input after the table of contents.}
 
 \begin{draft}{A. The page, proposed}
-% scratch: \section* + \addcontentsline put a line into scratch's own contents
 \noindent{\large\bfseries How to read these notes}\par\medskip
 
 The notes have one main line, drawn with solid boxes below: it uses
 Brownian motion only and leads from the Langevin equation of
 Section~\ref{sec:motivation} to its meaning in Section~\ref{sec:langevin}.
 Section~\ref{sec:processes} is needed in full. The dashed boxes are
-optional: Sections~\ref{sec:bm-levy} and
+optional. Sections~\ref{sec:bm-levy} and
 \ref{sec:wiener-measure}--\ref{sec:bm-filtration} give a better
-understanding of Brownian motion, and Sections~\ref{sec:sq-int-props}
-and~\ref{sec:ito-integral} extend the stochastic integral from Brownian
-motion to continuous square-integrable martingales; nothing on the main
-line depends on them. Appendix~\ref{app:technical} collects proofs that
-are referenced where they are used.
+understanding of Brownian motion. Section~\ref{sec:sq-int-props} supplies
+the clock $\qv{M}$ of a general continuous square-integrable martingale
+$M$; Section~\ref{sec:ito-integral} builds the stochastic integral for
+such $M$, but lists at its start the few facts about $\qv{M}$ it uses,
+each verified for Brownian motion, so it can be read with $M = W$ and
+$\qv{W}_t = t$ throughout. Appendix~\ref{app:technical} collects proofs
+that are referenced where they are used.
 
 \begin{center}
-\begin{tikzpicture}[
-  scale=0.9, transform shape, % scratch: fit the text width inside the draft box
+\begin{tikzpicture}[scale=0.9, transform shape,
   node distance=5mm and 10mm,
   core/.style={draw, rounded corners=2pt, align=center, text width=58mm,
                inner sep=5pt, font=\small},
@@ -168,8 +162,11 @@ are referenced where they are used.
   {\textbf{\ref{sec:bm-rough}}\ How rough are the paths?\\
    {\footnotesize $(\dd W_t)^2 = \dd t$, infinite variation}};
 \node[core, below=of s35] (s4)
-  {\textbf{\ref{sec:why}}\ The It\^o integral for Brownian motion};
-\node[core, below=of s4] (s7)
+  {\textbf{\ref{sec:why}}\ From Riemann sums to the It\^o integral};
+\node[core, below=of s4] (s6)
+  {\textbf{\ref{sec:ito-integral}}\ The It\^o integral\\
+   {\footnotesize read with $M = W$, $\qv{W}_t = t$, if Section~\ref{sec:sq-int-props} is skipped}};
+\node[core, below=of s6] (s7)
   {\textbf{\ref{sec:ito-formula}}\ The chain rule (It\^o's formula)};
 \node[core, below=of s7] (s8)
   {\textbf{\ref{sec:langevin}}\ Back to Langevin diffusion};
@@ -180,293 +177,259 @@ are referenced where they are used.
   {\textbf{\ref{sec:wiener-measure}--\ref{sec:bm-filtration}}\ Wiener
    measure, Markov property, Brownian filtration};
 \node[opt, right=of s4] (s5)
-  {\textbf{\ref{sec:sq-int-props}}\ Square-integrable martingales};
-\node[opt, right=of s7] (s6)
-  {\textbf{\ref{sec:ito-integral}}\ The It\^o integral for martingales};
+  {\textbf{\ref{sec:sq-int-props}}\ Square-integrable martingales:
+   the clock $\qv{M}$};
 
 \node[note, right=4mm of s34, yshift=-9mm]
   {optional: a better understanding of Brownian motion};
-\node[note, right=4mm of s5, yshift=-9mm]
-  {optional: the general theory, integrators in $\mathcal{M}_2^c$};
+\node[note, right=4mm of s5]
+  {optional: the general integrator $M \in \mathcal{M}_2^c$};
 
 \draw[arr] (s1) -- (s2);
 \draw[arr] (s2) -- (s3);
 \draw[arr] (s3) -- (s35);
 \draw[arr] (s35) -- (s4);
-\draw[arr] (s4) -- (s7);
+\draw[arr] (s4) -- (s6);
+\draw[arr] (s6) -- (s7);
 \draw[arr] (s7) -- (s8);
 \draw[oarr] (s3) -- (s34);
 \draw[oarr] (s35) -- (s36);
 \draw[oarr] (s4) -- (s5);
 \draw[oarr] (s5) -- (s6);
-\draw[oarr] (s6) -- (s7);
 \end{tikzpicture}
 \end{center}
 
 \noindent Solid: the main line, Brownian motion only. Dashed: optional.
 \end{draft}
 
-\why{Open choices in the page: the lower title of the box for
-Section~\ref{sec:why} assumes the retitling proposed in part~B; the
-dashed arrow from Section~\ref{sec:ito-integral} to the chain rule means
-``the chain rule for martingale integrators'', which Section~7 would
-carry as an optional remark. Section~\ref{sec:sq-int-props} currently
-ends with the metric structure of $\mathcal{M}_2$, which Section~4 will
-no longer need (part~B).}
+% ---------------------------------------------------------------
+\subsection{B. The plan}
+
+\begin{enumerate}
+  \item \emph{Section 4, now:} the edits of part~C (one new paragraph on
+        the clock of an integrator; the Checker's six small fixes; one
+        citation). Then a Checker round, then it is finished.
+  \item \emph{Section 6, next:} written once for $M \in \mathcal{M}_2^c$
+        along K\&S Section~3.2.A--C, no stopping times:
+        \begin{enumerate}[label=(\alph*)]
+          \item an opening box ``what we use about $\qv{M}$'': $\qv{M}$ is
+                continuous, increasing, adapted, $\qv{M}_0 = 0$;
+                $M^2 - \qv{M}$ is a martingale, equivalently
+                $\E[(M_t - M_s)^2 \mid \F_s] = \E[\qv{M}_t - \qv{M}_s \mid \F_s]$;
+                the norm $\E\int_0^T X_s^2\,\dd\qv{M}_s$; for $W$ all of
+                this is $\qv{W}_t = t$ and Proposition~\ref{prop:bm-elementary}(iii);
+          \item simple integrands: $I_t(H) = \sum_i \xi_i (M_{t \wedge t_{i+1}}
+                - M_{t \wedge t_i})$, a continuous martingale, linear, the
+                conditional isometry, $I(H)^2 - \int_0^{\cdot} H^2\,\dd\qv{M}$
+                a martingale (K\&S (2.12)--(2.16), (2.18));
+          \item extension: the class of progressively measurable $X$ with
+                $\E\int_0^T X^2\,\dd\qv{M} < \infty$; density of simple
+                processes proved in the text for $\qv{M}$ absolutely
+                continuous in $t$ (K\&S Lemma~3.2.4(a),(b), Prop.~3.2.6; covers
+                $W$), the general case cited (K\&S Prop.~3.2.8) or put in the
+                appendix; the limit is taken in $\mathcal{M}_2$, continuous by
+                Proposition~\ref{prop:m2-complete}; definition, well-posedness,
+                the properties of (b) for the limit (K\&S Prop.~3.2.10 without
+                (2.21)--(2.24));
+          \item the key example $\int_0^t W_s\,\dd W_s = \tfrac12 W_t^2 - \tfrac12 t$;
+          \item the Brownian isometry $\E(\int X\,\dd W)^2 = \E\int X^2\,\dd s$
+                stated beside each general statement where it reads
+                differently; the Riemann-sum identification for continuous
+                $X$ (Lemma~\ref{lem:step-approx}).
+        \end{enumerate}
+  \item \emph{Sections 7 and 8:} the integrand class stays
+        $\E\int_0^T X^2 < \infty$ (no localization, no stopping times), so
+        It\^o's formula is stated for It\^o processes driven by $W$ first,
+        with $f$ of bounded or polynomially bounded derivatives and moment
+        bounds on the Langevin solution. (My recommendation; to be
+        confirmed when Section~7 is planned.)
+  \item \emph{Reading guide:} part~A, applied when you say so, as
+        \texttt{chapters/00-reading-guide.tex}; the Worker adds
+        \verb|\usetikzlibrary{positioning, arrows.meta}| to preamble.tex.
+  \item \emph{Revision list:} item~52 reading-guide page, item~53
+        Section~4 edits, item~54 Section~6 plan.
+\end{enumerate}
 
 % ---------------------------------------------------------------
-\subsection{B. Section 4: what is there, what is missing, proposed outline}
+\subsection{C. Section 4: the edits}
 
-\why{Section~\ref{sec:why} (main.pdf, 351 lines) is a motivation chapter:
-it ends with the isometry for step processes, Lemma~\ref{lem:step-approx}
-(continuous $X$ with $\E\sup X^2 < \infty$) and the Cauchy argument, and
-says twice ``Section~\ref{sec:ito-integral} carries this out in
-general''. To build the integral there, four things are missing; the
-rest is a matter of ordering. The K\&S route for $M = W$ is
-Section~3.2.A--C with $\qv{W}_t = t$: Definition~3.2.3, formula~(2.5),
-Lemma~3.2.4, Proposition~3.2.6(b), Definition~3.2.9, Proposition~3.2.10
-without the stopping-time parts.}
-
-\paragraph{What exists and stays.}
-\begin{enumerate}
-  \item 4.1 path by path (finite variation, Lebesgue--Stieltjes): keep.
-  \item 4.2 recap of Section~\ref{sec:bm-rough}: keep.
-  \item 4.3 the evaluation point ($\E S_\Pi = \lambda t$): keep; the
-        sentence ``the case $\lambda = 0$ is computed in
-        Section~\ref{sec:ito-integral}'' points to the new 4.7 instead.
-  \item 4.4 the It\^o choice: keep the three reasons, the $L^2$ view,
-        the step isometry~\eqref{eq:isometry-step},
-        Lemma~\ref{lem:step-approx} and the Cauchy paragraph as the
-        motivation; the two forward pointers to
-        Section~\ref{sec:ito-integral} become pointers to 4.5--4.6.
-  \item The definition of a simple process $\mathcal{L}_0$ and the
-        good-integrator discussion (current 4.5): the definition moves
-        up to 4.5; the Bichteler--Dellacherie part becomes the closing
-        outlook 4.8.
-\end{enumerate}
-
-\paragraph{What is missing.}
-\begin{enumerate}
-  \item \emph{The integral of a simple process as a process in $t$},
-        $I_t(H) = \sum_i \xi_i (W_{t \wedge t_{i+1}} - W_{t \wedge t_i})$
-        (K\&S (2.5)), with its properties: $I(H) \in \mathcal{M}_2^c$,
-        linear in $H$, $\E I_t(H) = 0$, the conditional isometry
-        $\E[(I_t - I_s)^2 \mid \F_s] = \E[\int_s^t H_u^2\,\dd u \mid \F_s]$
-        (K\&S (2.16)), and $I(H)^2 - \int_0^{\cdot} H_u^2\,\dd u$ a
-        martingale. The current 4.4 proves the unconditional isometry
-        for one $t$ only.
-  \item \emph{The class of integrands and the density of simple
-        processes.} Integrands: progressively measurable $X$ with
-        $\E\int_0^T X_s^2\,\dd s < \infty$ for every $T$; norm
-        $[X]_T^2 = \E\int_0^T X_s^2\,\dd s$. Density (K\&S Lemma~3.2.4
-        and Proposition~3.2.6(b) for $W$): three steps, (a) continuous
-        bounded $X$ by left-endpoint step processes, which is
-        Lemma~\ref{lem:step-approx}; (b) bounded progressively
-        measurable $X$ by the continuous adapted averages
-        $X^{(m)}_t = m \int_{(t - 1/m) \vee 0}^{t} X_s\,\dd s$, which
-        converge to $X$ for a.e.\ $(t, \omega)$ by Lebesgue's
-        differentiation theorem; (c) unbounded $X$ by truncation
-        $X \mathbf{1}_{\{|X| \le n\}}$ and dominated convergence. Since
-        we assume progressive measurability (the notes' standing
-        convention), K\&S step~(c) of Lemma~3.2.4 and their
-        Proposition~1.1.12 are not needed. My proposal: statement in
-        Section~4, steps (b) and (c) proved in a new
-        Appendix~A subsection ``Proofs for Section~4'' (my call), step~(a)
-        cited.
-  \item \emph{Doob's maximal inequality},
-        $\E \sup_{t \le T} M_t^2 \le 4\,\E M_T^2$ for a continuous
-        square-integrable martingale (K\&S Theorem~1.3.8(iv)). It is
-        not in the notes and it is what makes the limit process
-        continuous: with $X^{(n)} \to X$, the maxima
-        $\sup_{t \le T} |I_t(X^{(n)}) - I_t(X^{(m)})|$ tend to $0$ in
-        $L^2$, a subsequence converges uniformly on $[0, T]$ almost
-        surely, and the uniform limit of continuous paths is
-        continuous. Proposal: state it in Section~\ref{sec:processes}
-        after Proposition~\ref{prop:mart-props} (a chapter change, your
-        decision), proof in Appendix~A.2 by the discrete Doob inequality
-        and right-continuity (K\&S's proof, about half a page). The
-        alternative is to cite K\&S without proof, as for the
-        Daniell--Kolmogorov theorem.
-  \item \emph{The definition and properties of $\int_0^t X_s\,\dd W_s$}
-        for the whole class: well defined (two approximating sequences
-        interlaced), $I(X) \in \mathcal{M}_2^c$, linear, mean zero,
-        conditional isometry, $I(X)^2 - \int_0^{\cdot} X_s^2\,\dd s$ a
-        martingale (all pass to the limit from item~1), and the
-        identification with the Riemann sums of 4.4 for continuous $X$.
-        No stopping times, so K\&S (2.21)--(2.24) are left out.
-\end{enumerate}
-
-\paragraph{Proposed outline of Section 4.}
-Title: ``The It\^o integral for Brownian motion'' (now ``From Riemann
-sums to the It\^o integral''; your call).
-\begin{enumerate}
-  \item[4.1] Integrating path by path (as now).
-  \item[4.2] Brownian paths have infinite variation (as now).
-  \item[4.3] The evaluation point matters (as now, pointer changed).
-  \item[4.4] The It\^o choice: left endpoints and $L^2$ limits (as now,
-        pointers changed).
-  \item[4.5] \emph{Simple integrands.} Definition of $\mathcal{L}_0$
-        (moved up), $I(H)$ as a process, Proposition with the
-        properties of item~1 above, proof from
-        Propositions~\ref{prop:cond-exp} and~\ref{prop:mart-props}.
-  \item[4.6] \emph{Extension by approximation.} The class $\mathcal{L}^2_W$
-        and $[X]_T$; the density lemma (item~2); Doob's inequality
-        (item~3, wherever it ends up); the definition of the integral
-        and the Proposition of item~4; a remark that for continuous $X$
-        the integral is the $L^2$ limit of the Riemann sums of 4.4.
-  \item[4.7] \emph{Key example.} $\int_0^t W_s\,\dd W_s = \tfrac12 W_t^2
-        - \tfrac12 t$ (moved from Section~\ref{sec:ito-integral}),
-        computed from the Riemann sums with
-        $a(b - a) = \tfrac12(b^2 - a^2) - \tfrac12(b - a)^2$ and
-        Proposition~\ref{prop:bm-qv}; the $-\tfrac12 t$ is
-        \eqref{eq:dw2-dt} at work.
-  \item[4.8] \emph{Other integrators} (current 4.5 without the
-        definition of $\mathcal{L}_0$): good integrators,
-        Bichteler--Dellacherie, and the closing paragraph rewritten:
-        the main line of the notes uses $W$ only; Sections~5--6
-        (optional) repeat 4.5--4.6 for $M \in \mathcal{M}_2^c$ with
-        $\dd t$ replaced by $\dd\qv{M}_t$.
-\end{enumerate}
-
-\paragraph{Consequences elsewhere.}
-\begin{itemize}
-  \item Section~\ref{sec:ito-integral} becomes optional: ``The It\^o
-        integral for square-integrable martingales'', the same two
-        steps with $\dd\qv{M}$, resting on Section~\ref{sec:sq-int-props}
-        (Doob--Meyer, $\qv{M}$, the metric on $\mathcal{M}_2$); its
-        present subsections on simple integrands, isometry, extension
-        and $\int W\,\dd W$ dissolve into Section~4. To be planned when
-        Section~4 is done.
-  \item Section~\ref{sec:ito-formula} must be written for It\^o
-        processes driven by $W$ on the main line; the martingale
-        version becomes an optional remark (the dashed arrow of the
-        page).
-  \item Section~\ref{sec:sq-int-props}: the completeness of
-        $\mathcal{M}_2$ (its last subsection) is no longer needed by
-        Section~4, which works on $[0, T]$ with Doob's inequality; it
-        stays for Section~6.
-  \item Section~\ref{sec:processes}: Doob's maximal inequality (item~3)
-        and, possibly, one sentence in the martingale subsection that
-        the ``discrete stochastic integral'' is the model for 4.5.
-\end{itemize}
-
-\paragraph{Decisions needed before drafting text.}
-\begin{enumerate}
-  \item The reading-guide page as in part~A (apply, or change the
-        wording or layout).
-  \item The outline 4.1--4.8 and the new title.
-  \item Doob's maximal inequality: stated in Section~2 with proof in
-        the appendix, or cited from K\&S without proof.
-  \item The density lemma: steps (b), (c) in the appendix (my default)
-        or in the text.
-\end{enumerate}
-The Checker is reading the present Section~4 in parallel; its findings
-will be added as a second entry.
+Applied 2026-12-09/10 as revision item 53 (eleven edits, E1--E11); archived.
 
 % ===============================================================
-\section{Section 4 as it stands: the Checker's findings}
-\label{wb:ch4-checker}
+\section{Section 5 (optional): proposed changes}
+\label{wb:ch5-plan}
 
-The Checker read Section~\ref{sec:why} against the plan of
-Section~\ref{wb:reading-guide}, part~B. Nothing is edited. Three
-groups: what to fix in the present text when it is rewritten, what
-ties Section~4 to Sections~5--6, and what the full construction still
-lacks. My comments are in \emph{Change} lines.
+Section~\ref{sec:sq-int-props} is written and, the Checker finds,
+mathematically sound. Under the plan it is optional: it supplies
+Section~6 with the clock $\qv{M}$ (Definition~\ref{def:qv},
+\eqref{eq:qv-cond-var}) and the metric of Section~\ref{sec:m2-metric}
+with Proposition~\ref{prop:m2-complete}. The changes below make it say
+so, fix four small points, and remove what Sections~3.5 and~4.5 now
+state. \new{Blue} marks new text; the 5.6 reminder of
+$\mathcal{M}_2$, $\mathcal{M}_2^c$ asked for by the user is already with
+the Worker. Line numbers refer to chapters/05-square-integrable-martingales.tex.
 
-\subsection*{1. In the present text}
-\begin{enumerate}
-  \item[M1] The Cauchy argument (4.4, last paragraph) proves a limit
-        along one sequence of partitions, not that all sequences give
-        the same limit (one line: interleave two sequences, K\&S
-        p.~139); it gives an $L^2$ class for each $t$, no process, so
-        no continuity and no martingale property; and it covers only
-        continuous $X$ with $\E\sup X^2 < \infty$.
-  \item[m2] 4.4, items 2--3 and \eqref{eq:sum-second-moment}: the class
-        of $X$ (progressively measurable, $\E X_{t_i}^2 < \infty$) is
-        first named after the computation; state it at the start.
-  \item[m3] 4.4, item 2 (``it produces a martingale''): $S_\Pi$ is one
-        random variable; the martingale is
-        $t \mapsto \sum_i X_{t_i}(W_{t \wedge t_{i+1}} - W_{t \wedge t_i})$,
-        and the proof (three cases for the position of $s$) is missing.
-  \item[m4] Lemma~\ref{lem:step-approx} needs ``adapted'' in the
-        hypothesis (it is what makes $X^\Pi_{t_i}$ $\F_{t_i}$-measurable).
-  \item[m5] 4.1: ``$V_t(x) < \infty$ gives a signed measure $\dd x$''
-        needs $x$ right-continuous; ``continuous'' settles it on our
-        path.
-  \item[m6] 4.5, the citation \cite[p.~131]{KS} supports the extension
-        to continuous local martingales by localization, not ``general
-        integrators''; narrow the sentence or cite a semimartingale text.
-\end{enumerate}
-\why{All six are absorbed by the outline 4.4--4.8: M1 and m3 are what
-4.5--4.6 add; m2, m4, m5, m6 are one-line edits in the kept text.}
+% ---------------------------------------------------------------
+% ---------------------------------------------------------------
+\subsection{S0: the 5.6 reminder, refined (lines 512--517, applied today)}
 
-\subsection*{2. Ties to Sections 5 and 6}
-Inside Section~4: the pointer to Section~\ref{sec:ito-integral} for
-$\lambda = 0$ (4.3), two pointers in 4.4, $\qv{M}$ and a pointer in 4.5,
-``local martingale'' and ``semimartingale'' (defined nowhere), and the
-scope sentence ``in these notes we consider only integrators in
-$\mathcal{M}_2^c$''. Incoming: Section~\ref{sec:sq-int-props} cites
-\ref{sec:good-integrators}, \ref{sec:ito-choice},
-\eqref{eq:sum-second-moment}, \eqref{eq:isometry-step}, and says that
-$\mathcal{M}_2$ ``is the space in which the It\^o integral is
-constructed''. On the main line outside Section~4: Section~2 mentions
-$\qv{X}$ and ``the whole construction of Section~\ref{sec:ito-integral}'';
-Section~3.5 cites \ref{sec:sq-int-props} for $\qv{W}_t = t$; Sections~7
-and~8 cite \ref{sec:ito-integral}; Borel--Cantelli is first cited in 3.4,
-which the main line skips.
-\why{A list for the Worker once the outline is accepted; none of it
-needs a decision.}
+\why{A reader who comes to 5.6 from Section~4 has not seen that $X^2$
+is a submartingale, which item~(a) and the proof of
+Proposition~\ref{prop:m2-complete} use; the opening of Section~5 shows
+it. One clause in the reminder closes the gap. Also ``a.s.'' as in
+Definition~\ref{def:sq-int}, and the next sentence no longer repeats the
+reference.}
 
-\subsection*{3. What the construction lacks, and a correction to part B}
+\begin{draft}{S0, proposed}
+Recall (Definition~\ref{def:sq-int}) that $\mathcal{M}_2$ is the set of
+right-continuous square-integrable martingales $X$ with $X_0 = 0$
+\new{a.s.}, and $\mathcal{M}_2^c$ its continuous members; a reader
+arriving here from Section~\ref{sec:why} may keep $X = W$ in mind, which
+belongs to $\mathcal{M}_2^c$ by Proposition~\ref{prop:bm-elementary}(iii).
+\new{For $X \in \mathcal{M}_2$ the process $X^2$ is a submartingale,
+since $\E[X_t^2 - X_s^2 \mid \F_s] = \E[(X_t - X_s)^2 \mid \F_s] \ge 0$
+(Proposition~\ref{prop:mart-props}(iv)). So} every $X \in \mathcal{M}_2$
+satisfies $\E X_t^2 < \infty$, so for each fixed $t$ the random variable
+$X_t$ has a finite $L^2$ norm. \ldots
+\end{draft}
+
+\subsection{S1: the opening (lines 9--17)}
+
+\why{The opening still describes the old plan (``the construction of
+Section~4.4 carries over''), and it does not say that the section is
+optional or what a reader who skips it needs.}
+
+\begin{draft}{S1, proposed}
+Recall from Definition~\ref{def:sq-int} that $\mathcal{M}_2$ (resp.\
+$\mathcal{M}_2^c$) consists of the right-continuous (resp.\ continuous)
+square-integrable martingales starting at $0$. \new{Section~\ref{sec:why}
+ended with what an integrator must bring to the It\^o construction: a
+clock $\qv{M}$, with $\E[(M_t - M_s)^2 \mid \F_s] = \E[\qv{M}_t - \qv{M}_s
+\mid \F_s]$. This section shows that every $M \in \mathcal{M}_2^c$ has
+one, the quadratic variation, and introduces the metric on
+$\mathcal{M}_2$ in which Section~\ref{sec:ito-integral} takes its limits.
+It is optional for the main line of the notes: there the integrator is
+$W$, whose clock is $\qv{W}_t = t$, and Section~\ref{sec:ito-integral}
+can be read with $M = W$ after Section~\ref{sec:m2-metric} alone.}
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S2--S5: the Checker's four points}
+
+\begin{draft}{S2 (lines 153--158), the Doob--Meyer citation}
+This is the special case of these two theorems that we need: Karatzas
+and Shreve \cite{KS} prove the decomposition for a larger class of
+submartingales, which contains all nonnegative ones
+\cite[Problem~1.4.9]{KS}\new{; for the continuity of $A$ when $Y$ is
+continuous see \cite[Theorem~1.4.14 and Problem~1.4.13]{KS}}. The proof
+is long and we do not reproduce it; \ldots
+\end{draft}
+
+\why{User: ``regular'' is not introduced in the notes, so the citation is given without the term.}
+
+\begin{draft}{S3 (lines 304--310), the ``continuous functions'' step}
+\ldots\ Replacing $g$ by $g^{(n)}$ changes the sum by at most
+$\delta_n \sum_k (\Delta_k X)^2$ and the integral by at most
+$\delta_n \qv{X}_t$, both small \new{in probability, uniformly over
+partitions of small mesh, since $\sum_k (\Delta_k X)^2$ converges in
+probability}.
+\end{draft}
+
+\begin{draft}{S4 (line 420), the header of Proposition~\ref{prop:cross-var-props}}
+\verb|\begin{proposition}[{\cite[Problem~1.5.7|{\color{titleblue}\verb| and p.~31|}\verb|]{KS}}]|
+\end{draft}
+\why{K\&S Problem~1.5.7 covers (i), (ii), (v); positivity is K\&S p.~31;
+definiteness is proved in the notes.}
+
+\begin{draft}{S5 (item (c) of 5.6, lines 529--550), the metric}
+\ldots\ Conversely, indistinguishable processes are at distance $0$.
+\new{Symmetry is clear, and the triangle inequality holds because each
+$\|\cdot\|_n$ is the $L^2$ norm of the value at time $n$ and
+$u \mapsto u \wedge 1$ is nondecreasing and subadditive.} So
+$\|X - Y\|$ is a metric on $\mathcal{M}_2$ once indistinguishable
+processes are identified. \ldots
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S6: Section 5.4, what 3.2 and 4.5 already say (lines 338--375)}
+
+\why{The first half of 5.4 re-proves that $W \in \mathcal{M}_2^c$ and
+that $W^2 - t$ is a martingale, which is Proposition~\ref{prop:bm-elementary}(iii);
+bullets 1--3 repeat the clock paragraph of Section~4.5. Keep the one
+new step, uniqueness, and the fourth bullet.}
+
+\begin{draft}{S6, Section 5.4 proposed in full}
+We have in fact been using the quadratic variation of Brownian motion
+since Section~\ref{sec:bm-rough}, where it appeared as
+$\sum_i (\Delta W_i)^2 \to t$. \new{By Proposition~\ref{prop:bm-elementary}(iii),
+a Brownian motion $W$ belongs to $\mathcal{M}_2^c$ and $W_t^2 - t$ is a
+martingale.} The deterministic function $t$ is continuous and
+increasing, hence natural, so by the uniqueness in
+Definition~\ref{def:qv}
+\[
+  \qv{W}_t = t , \qquad 0 \le t < \infty
+\]
+\cite[p.~48]{KS}\new{, as announced in Section~\ref{sec:why}: the
+conditional variance $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$ used
+there is~\eqref{eq:qv-cond-var} with $\qv{W}_t = t$, and
+Proposition~\ref{prop:bm-qv} is Theorem~\ref{thm:qv-limit} for $X = W$,
+where the convergence even holds in $L^2$. The rule $(\dd W_t)^2 = \dd t$
+on the title page is the case $X = W$ of $(\dd X_t)^2 = \dd\qv{X}_t$.}
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S7: the closing paragraph of 5.6 (lines 620--630)}
+
+\begin{draft}{S7, proposed}
+This is the space in which the It\^o integral is constructed. The Cauchy
+argument of Section~\ref{sec:ito-choice} produced, for each fixed $t$
+separately, a limit in $L^2(\Omega)$. The metric of
+Definition~\ref{def:m2-metric} handles all $t$ at once: the integrals of
+simple processes lie in $\mathcal{M}_2^c$, the isometry turns an
+approximating sequence of integrands into a Cauchy sequence in
+$\mathcal{M}_2$, completeness provides a limit, and closedness of
+$\mathcal{M}_2^c$ guarantees that the limit is again a continuous
+martingale. In this way $\int_0^t X_s \dd \new{M}_s$, $t \ge 0$\new{, and
+in particular $\int_0^t X_s \dd W_s$,} becomes a single process in
+$\mathcal{M}_2^c$ (Section~\ref{sec:ito-integral}).
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S8: small pointers}
+
 \begin{itemize}
-  \item \emph{Density of simple processes:} only the write-up of step
-        (b) is new (bounded progressively measurable $X$, averages
-        $X^{(m)}$, Lebesgue differentiation, already cited from
-        Billingsley in 3.5); step (a) is Lemma~\ref{lem:step-approx},
-        truncation is trivial, and taking integrands progressively
-        measurable avoids K\&S Prop.~1.1.12 altogether.
-  \item \emph{Continuity of the limit:} in K\&S it comes from the
-        completeness of $\mathcal{M}_2$ (Prop.~1.5.23), not from
-        Prop.~3.2.10 as part~B said. On the Brownian line it comes from
-        a maximal inequality: $\Prob[\sup_{t \le T} |M_t| \ge \lambda]
-        \le \E M_T^2/\lambda^2$ or $\E \sup_{t \le T} M_t^2 \le 4\,\E M_T^2$
-        for a continuous square-integrable martingale (K\&S
-        Thm.~1.3.8). Its discrete proof can avoid stopping times with
-        the disjoint first-passage events
-        $A_k = \{Y_k \ge \lambda,\ Y_j < \lambda \text{ for } j < k\}$,
-        then dyadic times and continuity. With it: simple integrals are
-        continuous martingales; a fast subsequence converges uniformly
-        on $[0, T]$ a.s.\ (Borel--Cantelli); the limit is adapted by
-        the usual conditions and unique up to indistinguishability
-        (Lemma~\ref{lem:mod-indist}); $T = 1, 2, \ldots$ diagonally.
-        Neither the completeness of $\mathcal{M}_2$ nor K\&S
-        Thm.~1.3.13 is needed.
-  \item \emph{Martingale properties of the limit:} the conditional
-        isometry for simple $X$ follows from
-        Propositions~\ref{prop:cond-exp} and~\ref{prop:bm-elementary}(iii);
-        for the limit, test against $\mathbf{1}_A$, $A \in \F_s$ (K\&S
-        (2.20)), which needs only $L^1$ convergence of $I_t(X^n)^2$ and
-        of $\int_s^t (X^n)^2$; $\int_0^t X^2$ is $\F_t$-measurable by
-        the Fubini remark of Section~2.
-  \item Completeness of $L^2(\Omega)$ (Riesz--Fischer) is used in 4.4 and
-        cited nowhere; cite Billingsley.
+  \item Section~2, martingale subsection, line 471: ``this is the seed of
+        the quadratic variation $\qv{X}$, which we introduce in
+        Section~\ref{sec:sq-int-props}'' $\to$ add \new{``(optional;
+        Section~\ref{sec:why} says what is needed of it)''}.
+  \item ``The second variation is the right one'' (lines 249--271): add
+        the citation \new{\cite[Problem~1.5.11]{KS}} to the paragraph
+        heading sentence; the paragraph otherwise stays, since it is the
+        general form of 3.5.
+  \item Left as they are: the discrete-integral remarks (lines 107--117,
+        194--199), which bridge Section~2 and Definition~\ref{def:qv} in a
+        few lines; the cross-variation subsection (not needed by
+        Section~6 as planned, kept as part of the optional theory).
 \end{itemize}
-\why{So part~B, item~3 is corrected: Doob's inequality is the one new
-theorem, and its proof fits the conventions (no stopping times).}
 
-\subsection*{4. A decision that reaches Sections 7 and 8}
-It\^o's formula needs $\int_0^t f'(X_s)\,\dd W_s$, and
-$\E\int_0^t f'(X_s)^2\,\dd s < \infty$ can fail for a general
-$f \in C^2$. K\&S pass to integrands with
-$\Prob[\int_0^t X_s^2\,\dd s < \infty] = 1$ by localization with
-stopping times (\S3.2.D), which the conventions exclude. The
-alternative, which keeps the conventions: the integrand class of
-Section~4 stays $\E\int_0^T X_s^2\,\dd s < \infty$, and Sections~7
-and~8 assume $f$ with bounded or polynomially bounded derivatives and
-moment bounds on the Langevin solution.
-\why{This is the fifth decision for part~B: keep the $L^2$ class and
-restrict $f$ in Sections~7--8 (my recommendation, it matches ``no
-stopping times''), or admit stopping times for localization later.}
+% ---------------------------------------------------------------
+\subsection{S9: a decision for the main line}
+
+\why{Section~7 will need the weighted rule
+$\sum_k g_{t_{k-1}} (\Delta_k W)^2 \to \int_0^t g_s\,\dd s$ for
+continuous adapted $g$; it is the heart of It\^o's formula. At present
+it is stated only in this optional section (5.3, as a sketch for general
+$X \in \mathcal{M}_2^c$); Section~3.5 proves the unweighted
+Proposition~\ref{prop:bm-qv} only. Two places for a short proof for $W$:}
+\begin{enumerate}
+  \item[(a)] in Section~7, as a lemma right before It\^o's formula, proved
+        by the three-step argument of 5.3 (constants, step functions,
+        uniform approximation), with 5.3 then citing it as the Brownian
+        case (my recommendation: the rule is used there, and 3.5 stays
+        as it is);
+  \item[(b)] in Section~3.5, after Proposition~\ref{prop:bm-qv}, as a
+        corollary.
+\end{enumerate}
 
 % ===============================================================
 %  New entries go here, one \section each.

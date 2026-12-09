@@ -885,3 +885,34 @@ remark on the law of the iterated logarithm. (Scaling lemma and
 magnifying-glass picture moved into 3.5 under item 50; fixed-time
 argument dropped by the user.) PLAN comments 3.6–3.8 would become
 3.7–3.9.
+
+## 53. Section 4 finished (edits E1–E11)
+
+Status: closed 2026-12-10 (Checker round 2 m1 applied)
+
+Content: E1 4.1 links to `eq:total-variation` (new label in 3.5),
+continuity of the integrator, partition notation kept; E2 class of X at
+the start of 4.4; E3 grid-martingale illustration in item 2; E4
+'adapted' in `lem:step-approx`; E5 Riesz–Fischer cite (Billingsley §19),
+interlacing, 'for each t separately', continuous martingale pointer; E6
+localization citation narrowed; E7 the clock ⟨M⟩ paragraph with
+⟨W⟩_t = t and the advice to read Section 6 with M = W; E8 'main line'
+clause; E9 why the Stieltjes integral fails (measure mass, bound
+C Σ|ΔW_i|); E10 X^Π constant on the intervals; E11 proof of
+`lem:step-approx` restructured with displays and the hypothesis named.
+User decision 2026-12-09: Sections 4 and 5 keep their content, Section 6
+to be written for M ∈ M_2^c with Brownian examples (item 54, to be
+planned).
+
+Round 1 (Checker): M1 completeness clause, m1–m4, O1, O3, O5 applied,
+2026-12-10; O2, O4 left.
+
+Round 2 (Checker): m1, the closing sentence of 4.5 reworded to 'skip
+Section 5 except for 5.6', 2026-12-10.
+
+## 55. Section 5 adjustments (optional section)
+
+Status: started 2026-12-10
+
+Content: 5.6 opens with a reminder of M_2 and M_2^c for readers who skip
+Section 5; further changes to follow (Checker report on Section 5).
