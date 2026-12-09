@@ -1,0 +1,231 @@
+% Moved out of scratch.tex 2026-12-09: draft of an optional Section 3.6 on Lévy's modulus of continuity (uniform-bound reading, lower-half proof, every-interval extension, LIL remark, consequential edits). DROPPED by the user the same day ('what we have in 3.5 is fine'); kept for reference only.
+
+% ===============================================================
+\section[New optional Section 3.6: L\'evy's modulus of continuity (draft)]{New optional Section 3.6: L\'evy's modulus of continuity\\ (draft)}
+\label{wb:ch3-6-levy}
+
+The user asked for a new optional section on L\'evy's modulus of
+continuity. Blocks B1--B4 are the section, block~C the consequential
+edits. Each block is decided on its own; \new{blue} marks new text.
+
+% ---------------------------------------------------------------
+\subsection{B. New optional Section 3.6: L\'evy's modulus of continuity}
+
+{\emergencystretch=3em % scratch layout: unbreakable label in the first line
+\why{Where: between Section~\ref{sec:bm-rough} and ``Weak convergence
+and Wiener measure''; label \texttt{sec:\allowbreak levy-modulus}; the planned
+Sections 3.6--3.8 become 3.7--3.9 (PLAN comments only).
+Theorem~\ref{thm:levy-modulus} and its paragraph stay at the end of
+Section~\ref{sec:bm-rough}, where you asked for them; the new section
+goes deeper. It has four parts: the theorem read as a uniform bound
+(B1); a proof of its lower half, which is the half the H\"older picture
+uses, by Borel--Cantelli on a geometric grid (B2, about a page); the
+extension from $[0, 1]$ to every interval, with the scaling lemma of
+block~A and a shift (B3, the material removed from 3.5, now with its
+reasons); a remark contrasting the worst place of the interval with a
+fixed time, via the law of the iterated logarithm, pointer only (B4).
+B2 and B4 are the parts you may want to drop; without them the section
+is one page. The proof in B2 needs the lower Gaussian tail bound, which
+I add to Lemma~A.3.4 as part~(e) (block~C, my call).}}
+
+\begin{draft}{B1. Section 3.6, opening and the theorem as a uniform bound}
+\subsection{L\'evy's modulus of continuity}
+\label{wb:sec-levy-modulus}
+This section is optional: nothing later depends on it.
+Theorem~\ref{thm:levy-modulus} closed Section~\ref{sec:bm-rough}. Here
+we say what it asserts path by path, prove the half of it that the
+H\"older picture uses, and extend it from $[0, 1]$ to every interval.
+
+\paragraph{The theorem as a uniform bound.}
+Write
+\[
+  M(\delta) \triangleq
+  \max_{\substack{0 \le s < t \le 1 \\ t - s \le \delta}}
+  \lvert W_t - W_s \rvert , \qquad 0 < \delta < 1 ,
+\]
+a maximum, since the path is continuous and the set of pairs is compact.
+Theorem~\ref{thm:levy-modulus} says that for almost every path and every
+$\varepsilon \in (0, 1)$,
+\begin{equation}
+  (1 - \varepsilon)\, g(\delta) \le M(\delta) \le (1 + \varepsilon)\, g(\delta)
+  \qquad \text{for all sufficiently small } \delta ,
+  \label{wb:eq-levy-uniform}
+\end{equation}
+where ``sufficiently small'' depends on the path and on $\varepsilon$.
+The right inequality, applied with $\delta = t - s$, says that
+$\lvert W_t - W_s \rvert \le (1 + \varepsilon)\, g(t - s)$ for all pairs
+in $[0, 1]$ closer than some threshold: a modulus of continuity valid
+uniformly over the interval. The left inequality says that somewhere in
+$[0, 1]$ the path makes an increment of nearly that size over every
+small span: $g$ cannot be lowered. The two halves have very different
+proofs. The lower bound uses only that the increments over a grid are
+independent normal variables, and we prove it. The upper bound must
+control all pairs $s < t$ at once, off the grid and across several grid
+steps, by a chaining argument of the kind behind
+Theorem~\ref{thm:kolmogorov-centsov}; for it we refer to
+\cite[Theorem~2.9.25]{KS}.
+\end{draft}
+
+\begin{draft}{B2. The lower half, with proof (optional)}
+\begin{proposition}[the lower half of Theorem~\ref{thm:levy-modulus}]
+\label{wb:prop-levy-lower}
+Almost surely, $\liminf_{\delta \downarrow 0} M(\delta)/g(\delta) \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Fix rational numbers $a \in (1, 2]$ and $\theta \in (0, 1)$, and put
+$\delta_n \triangleq a^{-n}$ and $m_n \triangleq \lfloor a^n \rfloor$
+for $n \ge 1$. The grid increments
+$\Delta_j \triangleq W_{j \delta_n} - W_{(j-1) \delta_n}$,
+$j = 1, \ldots, m_n$, are independent and $N(0, \delta_n)$
+(Proposition~\ref{prop:bm-elementary}(ii)), and they are among the pairs
+over which $M(\delta_n)$ is taken, so
+\[
+  \Prob\bigl[M(\delta_n) \le \sqrt{1 - \theta}\, g(\delta_n)\bigr]
+  \le \Prob\Bigl[\max_{j \le m_n} \lvert \Delta_j \rvert
+      \le \sqrt{1 - \theta}\, g(\delta_n)\Bigr]
+  = (1 - p_n)^{m_n} \le e^{-m_n p_n} ,
+\]
+where $p_n \triangleq \Prob[\lvert \xi \rvert > x_n]$ for
+$\xi \sim N(0, 1)$ and
+$x_n \triangleq \sqrt{1 - \theta}\, g(\delta_n)/\sqrt{\delta_n}
+= \sqrt{2 (1 - \theta)\, n \log a}$. By the lower tail bound of
+Lemma~\ref{lem:gauss-facts}(e), $p_n \ge \varphi(x_n)/x_n
+= (2\pi)^{-1/2} a^{-n(1-\theta)}/x_n$ once $x_n \ge 1$, and
+$m_n \ge a^n/2$ once $a^n \ge 2$; so $m_n p_n \ge C\, a^{n\theta}/\sqrt{n}$
+for all large $n$, with a constant $C = C(a, \theta) > 0$, and
+$\sum_n e^{-m_n p_n} < \infty$. By the Borel--Cantelli lemma
+\cite[Theorem~4.3]{Billingsley} there is, almost surely, an $N$ with
+\[
+  M(\delta_n) > \sqrt{1 - \theta}\, g(\delta_n)
+  \qquad \text{for all } n \ge N .
+\]
+Now let $\delta \in (\delta_{n+1}, \delta_n]$ with $n \ge N$ and
+$\delta_n < 1/e$. Then $M(\delta) \ge M(\delta_{n+1})$, and $g$ is
+increasing on $(0, 1/e)$, so
+\[
+  \frac{M(\delta)}{g(\delta)}
+  \ge \frac{M(\delta_{n+1})}{g(\delta_n)}
+  > \sqrt{1 - \theta}\; \frac{g(\delta_{n+1})}{g(\delta_n)}
+  = \sqrt{1 - \theta}\, \sqrt{\frac{n + 1}{a\, n}} .
+\]
+Letting $\delta \downarrow 0$ gives
+$\liminf_{\delta \downarrow 0} M(\delta)/g(\delta) \ge \sqrt{(1 - \theta)/a}$
+almost surely. The rationals $a \in (1, 2]$ and $\theta \in (0, 1)$ are
+countably many, so one null set serves all of them, and off it the
+$\liminf$ is at least $1$.
+\end{proof}
+
+In particular $(1 - \varepsilon)\, g$ is a modulus of continuity of
+almost no path, and almost no path is H\"older-continuous with exponent
+$1/2$ on $[0, 1]$: a bound $\lvert W_t - W_s \rvert \le K \sqrt{t - s}$
+for all close pairs would give
+$M(\delta)/g(\delta) \le K/\sqrt{2 \log(1/\delta)} \to 0$. So the
+borderline case of the picture closing Section~\ref{sec:bm-rough} rests
+on the half just proved. The upper half adds that the logarithmic factor
+is all that is needed.
+\end{draft}
+
+{\emergencystretch=3em % scratch layout: long inline formula in the first line
+\why{Checks for B2: $g(\delta_{n+1})/g(\delta_n)
+= \sqrt{a^{-1} (n+1) \log a / (n \log a)}$; $m_n p_n \ge
+(a^n/2)\allowbreak(2\pi)^{-1/2}\allowbreak a^{-n(1-\theta)}/x_n = a^{n\theta}/(2\sqrt{2\pi}\,x_n)$
+with $x_n$ of order $\sqrt{n}$; $\exp(-C a^{n\theta}/\sqrt{n}) \le n^{-2}$
+eventually. K\&S prove the same bound along $\delta = 2^{-n}$ only,
+which gives the $\limsup$; the geometric grids with ratio $a \downarrow 1$
+give the $\liminf$, as the theorem states a limit.}}
+
+\begin{draft}{B3. Every interval}
+\paragraph{Every interval.}
+For $0 \le a < b$ let $M_{[a, b]}(\delta)$ denote the maximum of
+$\lvert W_t - W_s \rvert$ over $a \le s < t \le b$ with $t - s \le \delta$,
+so that $M = M_{[0, 1]}$. Theorem~\ref{thm:levy-modulus} speaks of
+$[0, 1]$ only; it holds on every interval, and the interval's length
+leaves no trace in the limit. First, a shift: $W_{a + \cdot} - W_a$ is a
+Brownian motion with respect to $\{\F_{a + t}\}$
+(Definition~\ref{def:bm}), so the theorem holds on $[a, a + 1]$ for each
+$a \ge 0$. Second, scaling: by Lemma~\ref{lem:bm-scaling},
+$X_t = c^{-1/2}\, W_{ct}$ is a Brownian motion, and the pairs
+$0 \le s < t \le 1$ with $t - s \le \delta'$ for $X$ are the pairs
+$0 \le cs < ct \le c$ with $ct - cs \le c\delta'$ for $W$; so the
+theorem for $X$, read on the clock of $W$ with $\delta = c\delta'$,
+says that almost surely
+\[
+  \frac{M_{[0, c]}(\delta)}{\sqrt{c}\, g(\delta/c)} \longrightarrow 1
+  \qquad (\delta \downarrow 0) ,
+  \qquad\text{where}\qquad
+  \sqrt{c}\, g(\delta/c) = \sqrt{2 \delta \log(c/\delta)} .
+\]
+This differs from $g(\delta) = \sqrt{2 \delta \log(1/\delta)}$ only
+inside the logarithm, $\log(c/\delta) = \log c + \log(1/\delta)$, and
+\[
+  \frac{\sqrt{c}\, g(\delta/c)}{g(\delta)}
+  = \sqrt{1 + \frac{\log c}{\log(1/\delta)}} \longrightarrow 1
+  \qquad (\delta \downarrow 0) :
+\]
+the constant $\log c$ is swallowed by $\log(1/\delta) \to \infty$. So
+$M_{[0, c]}(\delta)/g(\delta) \to 1$ almost surely for every $c > 0$,
+and with the shift, $M_{[a, a + c]}(\delta)/g(\delta) \to 1$ almost
+surely for all $a \ge 0$, $c > 0$. The exceptional null set depends on
+$(a, c)$; for rational $a$ and $c$ there are countably many of them, and
+one null set covers all. Off it, an arbitrary interval $I$ lies between
+rational intervals $J' \subseteq I \subseteq J$, and
+$M_{J'} \le M_I \le M_J$ squeezes $M_I(\delta)/g(\delta)$ to $1$ as
+well. Hence, almost surely, $g$ is the exact modulus of continuity of
+the path on every interval, and the path is H\"older-continuous with
+exponent $1/2$ on no interval. The heuristic of
+Section~\ref{sec:bm-rough} predicts the formula: a grid of mesh $\delta$
+on $[0, c]$ has about $c/\delta$ increments of size $\sqrt{\delta}$, and
+the largest of $n$ standard normal variables is about $\sqrt{2 \log n}$;
+with $n = c/\delta$ this is $\sqrt{2 \delta \log(c/\delta)}$. The length
+of the interval enters only through the count, and only inside the
+logarithm.
+\end{draft}
+
+\begin{draft}{B4. Remark: the worst place against a fixed time (optional)}
+\begin{remark}
+At a fixed time the path is less wild than at the worst place of the
+interval. For fixed $t \ge 0$ the process $h \mapsto W_{t + h} - W_t$
+is a Brownian motion, and the law of the iterated logarithm
+\cite[Theorem~2.9.23]{KS} gives, almost surely,
+\[
+  \limsup_{h \downarrow 0}
+  \frac{W_{t + h} - W_t}{\sqrt{2 h \log\log(1/h)}} = 1 .
+\]
+So at a fixed time the increments over small spans $h$ are of size
+$\sqrt{2 h \log\log(1/h)}$, while the worst place in $[0, 1]$ has
+$\sqrt{2 h \log(1/h)}$. Both exceed $K \sqrt{h}$ for every $K$, and
+both are far above $h$. The gap between $\log\log$ and $\log$ is again
+the gap between ``for each $t$, almost surely'' and ``almost surely, for
+every $t$'': the place of the worst increment moves with $h$.
+\end{remark}
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{C. Consequential edits}
+
+\begin{enumerate}
+  \item \emph{End of Section 3.5.} After ``\ldots and almost no path is
+        if $\gamma \ge 1/2$.'' add: \new{Section~\ref{wb:sec-levy-modulus}
+        proves the half of Theorem~\ref{thm:levy-modulus} that this uses
+        and extends it to every interval.} (If B2 is dropped: ``extends
+        Theorem~\ref{thm:levy-modulus} to every interval''.)
+  \item \emph{Appendix, Lemma A.3.4.} New part (e), my decision: for
+        $x > 0$,
+        $\Prob[\lvert \xi \rvert > x] \ge \frac{2x}{1 + x^2}\, \varphi(x)$,
+        hence $\ge \varphi(x)/x$ for $x \ge 1$. Proof: for $u \ge x$,
+        $-\bigl(\varphi(u)/u\bigr)' = \varphi(u)\,(1 + u^{-2})
+        \le \varphi(u)\,(1 + x^{-2})$; integrate over $[x, \infty)$ to get
+        $\varphi(x)/x \le (1 + x^{-2})\, \Prob[\xi > x]$. Needed only if
+        B2 is kept.
+  \item \emph{PLAN comments.} ``Sections 3.6-3.8'' $\to$ ``3.7-3.9''
+        and ``at the start of 3.6'' $\to$ ``3.7'' in the three PLAN
+        comments and in WHAT TO REMEMBER; add there: ``Section 3.6
+        (L\'evy's modulus) is optional.''
+  \item \emph{Revision list.} Block~A joins item~50; blocks B and C
+        become item~51.
+  \item \emph{Alternative, not recommended.} Move the whole L\'evy
+        paragraph (definition of a modulus, $g$, Theorem~3.18 and the
+        heuristic) from 3.5 into 3.6, leaving one sentence in 3.5. It
+        would take the ``complete view'' out of the essential section.
+\end{enumerate}

@@ -1,0 +1,391 @@
+% Moved out of scratch.tex 2026-12-09: Explainer's answers on Lévy's modulus (read; material partly reused in the Section 3.6 draft)
+
+% ===============================================================
+\section{L\'evy's modulus of continuity and the exponent \texorpdfstring{$1/2$}{1/2}}
+\label{wb:levy-modulus-explained}
+
+\question{What does $\sqrt{2h\log(1/h)}$ in the proposed sentence M3
+(Section~3.5 Checker round~1, now archived) mean for us, and why does it imply that
+almost no path is locally H\"older-continuous with exponent $1/2$?}
+
+\answer{$\sqrt{2h\log(1/h)}$ is the size of the \emph{largest} increment
+of $W$ among all pairs of times in $[0,1]$ at distance at most $h$. A
+single step of length $h$ is of size about $\sqrt{h}$, but $[0,1]$
+contains about $1/h$ such steps, and the largest of $1/h$ independent
+Gaussian increments lies about $\sqrt{2\log(1/h)}$ standard deviations
+out. H\"older continuity with exponent $1/2$ would need every increment to
+be at most $K\sqrt{h}$, but the factor $\sqrt{2\log(1/h)}$ is unbounded,
+so this fails. The factor grows so slowly that every exponent
+$\gamma < 1/2$ survives.}
+
+\subsection*{1. The statement}
+\begin{theorem}[{L\'evy (1937); \cite[Theorem~2.9.25]{KS}}]
+Let $g(\delta) = \sqrt{2\delta\log(1/\delta)}$ for $0 < \delta < 1$. Then
+\[
+  \Prob\Bigl[\,\lim_{\delta \downarrow 0}\, \frac{1}{g(\delta)}
+    \max_{\substack{0 \le s < t \le 1 \\ t - s \le \delta}}
+    |W_t - W_s| = 1 \Bigr] = 1 .
+\]
+\end{theorem}
+
+Read it as follows. For one path and a step size $\delta$, look at
+\emph{all} pairs of times in $[0,1]$ at distance at most $\delta$, and
+take the worst increment,
+\[
+  M(\delta) \triangleq \max_{0 \le s < t \le 1,\ t - s \le \delta}
+  |W_t - W_s|
+\]
+(a maximum, since the path is continuous and the set of pairs is compact).
+The theorem says that for almost every path and every $\varepsilon > 0$,
+\[
+  (1 - \varepsilon)\, g(\delta) \le M(\delta) \le (1 + \varepsilon)\, g(\delta)
+  \qquad \text{for all sufficiently small } \delta ,
+\]
+where ``sufficiently small'' depends on the path. Two points matter.
+\begin{itemize}
+  \item It concerns the \emph{worst} pair, uniformly over the whole
+        interval, and not a fixed time. Where the worst increment sits is
+        random, and it moves as $\delta$ shrinks.
+  \item K\&S phrase it as follows: $c\,g$ is a modulus of continuity for
+        almost every path if $c > 1$, and for almost no path if $c < 1$.
+        So $g$ is the \emph{exact} modulus of continuity of Brownian
+        motion \cite[p.~114]{KS}.
+\end{itemize}
+
+\subsection*{2. Where \texorpdfstring{$\sqrt{2\delta\log(1/\delta)}$}{sqrt(2 delta log(1/delta))} comes from}
+Take $\delta = 1/n$ and the grid increments
+$\Delta W_i = W_{i/n} - W_{(i-1)/n}$, $i = 1, \ldots, n$. They are
+independent and $N(0, \delta)$ (Proposition~\ref{prop:bm-elementary}(ii)),
+so $\Delta W_i = \sqrt{\delta}\,\xi_i$ with $\xi_1, \ldots, \xi_n$
+independent standard normal, and
+\[
+  \max_{i \le n} |\Delta W_i| = \sqrt{\delta}\, \max_{i \le n} |\xi_i| .
+\]
+\emph{How far out is the largest of $n$ standard normals?} The Gaussian
+tail \cite[(9.20), Problem~2.9.22]{KS} satisfies, for $x > 0$,
+\[
+  \frac{x}{1 + x^2}\, \frac{e^{-x^2/2}}{\sqrt{2\pi}}
+  \le \Prob[\xi > x] \le
+  \frac{1}{x}\, \frac{e^{-x^2/2}}{\sqrt{2\pi}} ,
+\]
+so up to factors that are powers of $x$, $\Prob[|\xi| > x]$ behaves like
+$e^{-x^2/2}$. Put $x = a\sqrt{2\log n}$, so that $e^{-x^2/2} = n^{-a^2}$.
+The expected number of $i \le n$ with $|\xi_i| > x$ is
+$n\,\Prob[|\xi| > x]$, which is about $n^{1 - a^2}$ up to a power of
+$\log n$.
+\begin{itemize}
+  \item If $a > 1$, this tends to $0$, so
+        $\Prob[\max_i |\xi_i| > x] \le n\, \Prob[|\xi| > x] \to 0$.
+  \item If $a < 1$, it tends to $\infty$, and by independence
+        $\Prob[\max_i |\xi_i| \le x] = (1 - \Prob[|\xi| > x])^n
+        \le \exp(-n\,\Prob[|\xi| > x]) \to 0$.
+\end{itemize}
+Hence $\max_{i \le n} |\xi_i| / \sqrt{2\log n} \to 1$ in probability, and
+\[
+  \max_{i \le n} |\Delta W_i| \approx \sqrt{\delta}\,\sqrt{2\log(1/\delta)}
+  = g(\delta) .
+\]
+In words: $[0,1]$ offers about $1/\delta$ independent chances, and the
+best of them lies $\sqrt{2\log(1/\delta)}$ standard deviations out. The
+logarithm is the price of looking at many places at once.
+
+The grid gives the lower bound $M(\delta) \ge \max_i |\Delta W_i|$.
+K\&S's proof makes it almost sure, using the Borel--Cantelli lemma along
+$\delta = 2^{-n}$. The upper bound is the demanding half: pairs off the
+grid, and pairs spanning several grid steps, must add nothing at leading
+order. K\&S show this with a dyadic chaining argument, related to the
+proof of Theorem~\ref{thm:kolmogorov-centsov}.
+
+\subsection*{3. Why exponent \texorpdfstring{$1/2$}{1/2} fails and every \texorpdfstring{$\gamma < 1/2$}{gamma < 1/2} survives}
+\emph{Exponent $1/2$.} Suppose a path is locally H\"older-continuous with
+exponent $1/2$ on $[0,1]$ (Definition~\ref{def:holder}), i.e.\
+$|W_t - W_s| \le K\sqrt{t - s}$ whenever $t - s < h_0$. Then
+$M(\delta) \le K\sqrt{\delta}$ for $\delta < h_0$, and
+\[
+  \frac{M(\delta)}{g(\delta)} \le \frac{K}{\sqrt{2\log(1/\delta)}}
+  \longrightarrow 0 \qquad (\delta \downarrow 0) ,
+\]
+which contradicts the limit $1$. So the event ``the path is locally
+H\"older-$1/2$ on $[0,1]$'' lies in the null event where L\'evy's theorem
+fails. Almost no path has this property, whatever $K$ and $h_0$ are.
+
+\emph{Every interval.} For rationals $a < b$, the process
+$u \mapsto (W_{a + (b-a)u} - W_a)/\sqrt{b - a}$, $u \in [0,1]$, is again a
+Brownian motion (a shift by a fixed time and Brownian scaling). The
+H\"older-$1/2$ property is unchanged by this affine change of time and
+space; only the constant changes. So for each rational interval, almost
+no path is locally H\"older-$1/2$ on it. There are countably many rational
+intervals, so almost surely this holds for all of them at once. Every
+interval contains a rational one, so almost every path is locally
+H\"older-$1/2$ on no interval at all.
+
+\emph{Exponents $\gamma < 1/2$.} Here
+\[
+  \frac{g(\delta)}{\delta^\gamma}
+  = \sqrt{2}\; \delta^{1/2 - \gamma} \sqrt{\log(1/\delta)}
+  \longrightarrow 0 ,
+\]
+because a positive power of $\delta$ beats any power of the logarithm.
+So for small $\delta$, $M(\delta) \le 2 g(\delta) \le \delta^\gamma$:
+the path is locally H\"older-$\gamma$ with $K = 1$. This recovers the
+remark of Section~\ref{sec:bm-construction}. At $\gamma = 1/2$ the power
+is gone, and only the logarithm is left. Figure~\ref{wb:fig-levy} shows how
+slowly the logarithm grows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.8\linewidth, height=0.55\linewidth,
+  xmin=1, xmax=30, ymin=0, ymax=14,
+  xlabel={$\log_{10}(1/h)$}, ylabel={increment $/\sqrt{h}$},
+  axis lines=left, samples=200, domain=1:30,
+  every axis plot/.append style={no markers},
+  clip mode=individual,
+]
+  % L = x ln 10 = log(1/h)
+  \addplot[softgray, thick] {1};
+  \addplot[softgray!70!black, thick, densely dotted] {sqrt(2*ln(x*ln(10)))};
+  \addplot[titleblue, very thick] {sqrt(2*x*ln(10))};
+  \addplot[accent, thick, dashed] {exp(0.05*x*ln(10))};
+  \fill (axis cs:19.54,9.49) circle (1.6pt);
+  \node[font=\footnotesize, anchor=north west] at (axis cs:19.9,9.3)
+    {$h \approx 3\cdot 10^{-20}$};
+  \node[font=\footnotesize, anchor=south east, softgray!70!black]
+    at (axis cs:29.5,1.1) {one step: $\sqrt h$};
+  \node[font=\footnotesize, anchor=south west, softgray!70!black]
+    at (axis cs:12,3.05) {fixed time (LIL): $\sqrt{2h\log\log(1/h)}$};
+  \node[font=\footnotesize, anchor=south west, titleblue]
+    at (axis cs:1.5,9.8) {worst over $[0,1]$ (L\'evy): $\sqrt{2h\log(1/h)}$};
+  \node[font=\footnotesize, anchor=west, accent, align=left]
+    (hol) at (axis cs:19.6,5.6) {$h^{0.45}$\\(H\"older $\gamma = 0.45$, $K = 1$)};
+  \draw[accent, ->, >=stealth] (hol.north west) -- (axis cs:17.3,7.3);
+\end{axis}
+\end{tikzpicture}
+\caption{Increment sizes divided by $\sqrt{h}$. L\'evy's curve
+$\sqrt{2\log(1/h)}$ is unbounded, so no constant $K$ (a horizontal line)
+stays above it: exponent $1/2$ fails. The bound
+$h^{0.45}/\sqrt{h} = h^{-0.05}$ does overtake it, but only near
+$h \approx 3\cdot10^{-20}$: exponent $0.45$ survives, though only at very
+small scales.}
+\label{wb:fig-levy}
+\end{figure}
+
+\subsection*{4. Local versus pointwise: why Theorem~\ref{thm:bm-nowhere-diff} stops at \texorpdfstring{$\gamma > 1/2$}{gamma > 1/2}}
+Theorem~\ref{thm:bm-nowhere-diff} is \emph{pointwise}: for
+$\gamma > 1/2$, at no time $s$ does $|W_{s+h} - W_s| \le K|h|^\gamma$ hold
+for all small $|h|$. L\'evy's theorem is about the \emph{worst place} in an
+interval. At one \emph{fixed} time $t$, the process $h \mapsto W_{t+h} - W_t$
+is a Brownian motion, and the law of the iterated logarithm
+\cite[Theorem~2.9.23]{KS} gives, almost surely,
+\[
+  \limsup_{h \downarrow 0} \frac{W_{t+h} - W_t}{\sqrt{2h\log\log(1/h)}} = 1 .
+\]
+Since $\log\log(1/h) \ll \log(1/h)$, at a fixed time the path oscillates
+much less than at the worst place of the interval. Still
+$\sqrt{2\log\log(1/h)} \to \infty$, so at each fixed $t$, almost surely,
+the path is not pointwise H\"older-$1/2$ at $t$. By Fubini's theorem,
+almost every path fails at Lebesgue-almost every $t$.
+
+But ``for each $t$, almost surely'' is not ``almost surely, for every
+$t$'': there are uncountably many $t$, and their exceptional null sets
+cannot be combined. In fact, almost every path has exceptional random times
+at which $\limsup_{h \downarrow 0} |W_{t+h} - W_t|/\sqrt{h} < \infty$, so
+the path \emph{is} pointwise H\"older-$1/2$ there. These are the
+\emph{slow points} (Kahane, 1976; they are not in K\&S). So the pointwise
+statement ``at no time'' is false for $\gamma = 1/2$, and
+Theorem~\ref{thm:bm-nowhere-diff} has to stop at $\gamma > 1/2$. What
+fails at $\gamma = 1/2$ is only the local, uniform statement, which is
+exactly what M3 says. (This paragraph is background for you only; slow
+points do not go into the notes.)
+
+\subsection*{5. What it means for us}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \hline
+  increment over time $h$ & size \\
+  \hline
+  one step, fixed $s$ and $t = s + h$ & $\sqrt{h}$ (standard deviation) \\
+  at a fixed time, worst as $h \downarrow 0$ (LIL) & $\sqrt{2h\log\log(1/h)}$ \\
+  over all of $[0,1]$, worst (L\'evy) & $\sqrt{2h\log(1/h)}$ \\
+  \hline
+\end{tabular}
+\end{center}
+At every scale $h$, somewhere in $[0,1]$ the path makes a step of about
+$\sqrt{2\log(1/h)}$ standard deviations. All three sizes are much larger
+than $h$. Increments are not of the order of the time step, so $W$ has
+no derivative, and $\int \cdots \dd W$ needs a meaning of its own.
+
+The worst increment, however, is only a logarithmic factor above the
+typical one. Together with the squared increments this makes
+\eqref{eq:scaling} precise for the third power. For a partition of $[0,1]$
+with mesh $\delta$,
+\[
+  \sum_i |\Delta W_i|^3 \le \Bigl(\max_i |\Delta W_i|\Bigr)
+  \sum_i (\Delta W_i)^2
+  \le 2 g(\delta) \sum_i (\Delta W_i)^2 \longrightarrow 0 \cdot 1 = 0 ,
+\]
+since the sum of squares tends to $1$ (Proposition~\ref{prop:bm-qv}). So
+$(\dd W)^2 = \dd t$, while every higher power is negligible. That is why
+the Taylor expansion behind It\^o's formula stops at second order.
+(Continuity alone already gives $\max_i |\Delta W_i| \to 0$. L\'evy's
+theorem adds how fast: like $g(\delta)$.)
+
+% ===============================================================
+\section{L\'evy's modulus on an interval \texorpdfstring{$[0,c]$}{[0,c]}: where \texorpdfstring{$\sqrt{c}\,g(\delta/c)$}{sqrt(c) g(delta/c)} comes from}
+\label{wb:levy-scaling-explained}
+
+\question{Can you explain more about
+$\sqrt{c}\, g(\delta/c) = \sqrt{2\delta\log(c/\delta)}$? (Last paragraph
+of Section~\ref{sec:bm-rough}.)}
+
+\answer{%
+\begin{itemize}
+  \item $\sqrt{c}\, g(\delta/c)$ is the modulus that
+        Theorem~\ref{thm:levy-modulus}, applied to the rescaled Brownian
+        motion, gives for $W$ on $[0,c]$.
+  \item By plain algebra it equals $\sqrt{2\delta\log(c/\delta)}$.
+  \item Its ratio to $g(\delta)$ is
+        $\sqrt{1 + \log c / \log(1/\delta)}$, which tends to $1$ as
+        $\delta \downarrow 0$. So $g$ itself works on $[0,c]$, for every
+        $c > 0$, both $c < 1$ and $c > 1$.
+\end{itemize}}
+
+\emph{Notation.} In this section $\delta$ is always a time span on $W$'s
+own clock, as in the text. The span on the rescaled clock is written
+$\delta/c$.
+
+\subsection*{1. Scaling}
+For $c > 0$ put $W^{(c)}_t \triangleq c^{-1/2} W_{ct}$, $t \ge 0$. This is
+a Brownian motion for the filtration $\{\F_{ct}\}$
+(Definition~\ref{def:bm}; \cite[Lemma~2.9.4]{KS}). One line each:
+\begin{enumerate}[label=(\roman*)]
+  \item $W^{(c)}_0 = 0$, and the paths are continuous.
+  \item $W^{(c)}_t - W^{(c)}_s = c^{-1/2}(W_{ct} - W_{cs})$ is independent
+        of $\F_{cs}$.
+  \item That increment is $N\bigl(0, c^{-1} \cdot c(t-s)\bigr) = N(0, t-s)$.
+\end{enumerate}
+\emph{Why it works:} speeding up time by $c$ multiplies variances by $c$,
+so the space shrink $c^{-1/2}$ undoes it exactly.
+
+\subsection*{2. Theorem~\ref{thm:levy-modulus} for \texorpdfstring{$W^{(c)}$}{W(c)}, read on \texorpdfstring{$W$}{W}'s clock}
+The theorem applied to $W^{(c)}$, with span $\delta' \downarrow 0$, gives
+almost surely
+\[
+  \frac{1}{g(\delta')}
+  \max_{0 \le s < t \le 1,\ t - s \le \delta'}
+  \lvert W^{(c)}_t - W^{(c)}_s \rvert \longrightarrow 1 .
+\]
+Substitute $u = cs$, $v = ct$. The pairs $(s,t)$ with $0 \le s < t \le 1$
+and $t - s \le \delta'$ become exactly the pairs $(u,v)$ with
+$0 \le u < v \le c$ and $v - u \le c\delta'$. Hence
+\[
+  \max_{0 \le s < t \le 1,\ t - s \le \delta'}
+  \lvert W^{(c)}_t - W^{(c)}_s \rvert
+  = c^{-1/2} \max_{0 \le u < v \le c,\ v - u \le c\delta'}
+  \lvert W_v - W_u \rvert .
+\]
+Put $\delta \triangleq c\delta'$. This is the span on $W$'s clock, and
+$\delta' \downarrow 0$ if and only if $\delta \downarrow 0$. Almost surely,
+\begin{equation}
+  \frac{1}{\sqrt{c}\, g(\delta/c)}
+  \max_{0 \le u < v \le c,\ v - u \le \delta} \lvert W_v - W_u \rvert
+  \longrightarrow 1 \qquad (\delta \downarrow 0) .
+  \tag{$*$}\label{wb:levy-scaled}
+\end{equation}
+So $\sqrt{c}\, g(\delta/c)$ is the modulus of $W$ on $[0,c]$. (Since $g$ is
+defined on $(0,1)$, this needs $\delta < c$, which is harmless as
+$\delta \downarrow 0$.)
+
+\subsection*{3. The algebra}
+This is the displayed identity of the text:
+\[
+  \sqrt{c}\, g(\delta/c)
+  = \sqrt{c}\,\sqrt{2\,\tfrac{\delta}{c}\,\log\tfrac{c}{\delta}}
+  = \sqrt{2\delta\log(c/\delta)} .
+\]
+
+\subsection*{4. Why it is ``asymptotically \texorpdfstring{$g(\delta)$}{g(delta)}''}
+Compare with $g(\delta) = \sqrt{2\delta\log(1/\delta)}$:
+\[
+  \frac{\sqrt{c}\, g(\delta/c)}{g(\delta)}
+  = \sqrt{\frac{\log(c/\delta)}{\log(1/\delta)}}
+  = \sqrt{1 + \frac{\log c}{\log(1/\delta)}}
+  \longrightarrow 1 \qquad (\delta \downarrow 0) ,
+\]
+because $\log c$ is a fixed number and $\log(1/\delta) \to \infty$.
+Multiplying this by~\eqref{wb:levy-scaled}, as a product of two limits,
+\[
+  \frac{1}{g(\delta)}
+  \max_{0 \le u < v \le c,\ v - u \le \delta} \lvert W_v - W_u \rvert
+  \longrightarrow 1 \qquad \text{a.s.}
+\]
+That is Theorem~\ref{thm:levy-modulus} verbatim on $[0,c]$.
+\begin{itemize}
+  \item If $c > 1$, then $\log c > 0$ and the ratio tends to $1$ from above.
+  \item If $c < 1$, it tends to $1$ from below.
+\end{itemize}
+\emph{How slow this is:} take $c = 4$ and $\delta = 10^{-6}$. Then
+$\log(c/\delta)/\log(1/\delta) = 6.60/6 = 1.10$, so the ratio is about
+$1.05$. At any fixed $\delta$ the length of the interval still shows, by a
+few percent. Only the limit forgets it (Figure~\ref{wb:fig-levy-scaling}).
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.8cm, y=6cm]
+  \begin{scope}[yshift=-3.6cm]
+    % axes: x = log10(1/delta) in [1,12], y in [0.6,1.3]
+    \draw[->] (1,0.6) -- (12.6,0.6) node[right] {$\log_{10}(1/\delta)$};
+    \draw[->] (1,0.6) -- (1,1.36)
+      node[above] {$\sqrt{c}\,g(\delta/c)\,/\,g(\delta)$};
+    \foreach \x in {2,4,...,12}
+      \draw (\x,0.6) -- (\x,0.59) node[below, font=\small] {$\x$};
+    \foreach \y in {0.7,0.8,0.9,1.0,1.1,1.2,1.3}
+      \draw (1,\y) -- (0.9,\y) node[left, font=\small] {$\y$};
+    \draw[softgray, dashed] (1,1) -- (12,1);
+    \draw[titleblue, very thick, domain=1:12, samples=80]
+      plot (\x, {sqrt(1 + 0.602/\x)});
+    \draw[accent, very thick, domain=1:12, samples=80]
+      plot (\x, {sqrt(1 - 0.602/\x)});
+    \node[titleblue, font=\small, anchor=south west] at (3,1.12) {$c = 4$};
+    \node[accent, font=\small, anchor=north west] at (3,0.87) {$c = 1/4$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Both curves tend to $1$, but only logarithmically slowly.}
+\label{wb:fig-levy-scaling}
+\end{minipage}
+\end{center}
+
+\subsection*{5. What it means for us}
+The length of the interval enters only through the additive constant
+$\log c$ in $\log(c/\delta) = \log c + \log(1/\delta)$. That constant is
+swallowed as $\log(1/\delta) \to \infty$. So the modulus is a local
+property of the path, not a property of the interval.
+
+The counting heuristic of the text predicts exactly this formula:
+\begin{itemize}
+  \item a grid of mesh $\delta$ on $[0,c]$ has $n \approx c/\delta$
+        increments;
+  \item each increment is $N(0,\delta)$, so of size $\sqrt{\delta}$;
+  \item the largest of $n$ standard normals is about $\sqrt{2\log n}$;
+  \item together: $\sqrt{\delta} \cdot \sqrt{2\log(c/\delta)}
+        = \sqrt{c}\, g(\delta/c)$.
+\end{itemize}
+The interval length matters only through the count $n$, and only inside a
+logarithm. (The $\sqrt{c}$ in front of $g(\delta/c)$ does not mean that
+the increments are bigger on a longer interval. It just undoes the
+rescaling, since $\sqrt{c} \cdot \sqrt{\delta/c} = \sqrt{\delta}$.)
+
+\subsection*{6. Every interval at once}
+The process $W_{a+\cdot} - W_a$ is a Brownian motion for
+$\{\F_{a+t}\}$, so Step~4 holds on $[a, a+c]$ for each fixed $a \ge 0$ and
+$c > 0$, outside a null set that depends on $(a,c)$. Taking $a$ and $c$
+rational gives countably many intervals, so one null set covers all of
+them. Every interval $I = [s,t]$ with $s < t$ lies between rational
+intervals $J' \subseteq I \subseteq J$, and the maximum over $I$ is
+squeezed between the maxima over $J'$ and $J$, both asymptotically
+$g(\delta)$; so $I$ gets the limit $1$ too. In particular, almost no path
+is H\"older-continuous with exponent $1/2$ on any interval: it would be
+on a rational $J' \subseteq I$, and there the limit $1$ of the maximum
+over $g(\delta)$ rules out a bound $K\sqrt{\delta}$. (For the modulus
+itself, see Section~\ref{wb:levy-modulus-explained}.)

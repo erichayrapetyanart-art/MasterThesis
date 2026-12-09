@@ -263,7 +263,7 @@ in probability, because the maximum tends to zero by continuity of the
 paths while $V_t^{(2)}(\Pi)$ converges to $\qv{X}_t$. Only the second
 variation has a finite, nonzero limit, and this limit is $\qv{X}_t$.
 This is exactly the picture we found for Brownian motion in
-Section~\ref{sec:bm-variation}: Proposition~\ref{prop:bm-qv} and
+Section~\ref{sec:bm-rough}: Proposition~\ref{prop:bm-qv} and
 Corollary~\ref{cor:bm-inf-var} are the case $X = W$ of
 Theorem~\ref{thm:qv-limit} and Corollary~\ref{cor:mart-bv}, since
 $\qv{W}_t = t$ (Section~\ref{sec:qv-bm}). In particular, the
@@ -336,8 +336,9 @@ $\tfrac12 f''(X_{t_{k-1}})$ (Section~\ref{sec:ito-formula}).
 \label{sec:qv-bm}
 
 We have in fact been using the quadratic variation of Brownian motion
-since Section~\ref{sec:why}, without the name. A Brownian motion $W$
-(with the properties recalled in Section~\ref{sec:bm-variation}) belongs
+since Section~\ref{sec:bm-rough}, where it appeared as
+$\sum_i (\Delta W_i)^2 \to t$. A Brownian motion $W$
+(with the properties of Section~\ref{sec:bm-def}) belongs
 to $\mathcal{M}_2^c$: it is continuous, $W_0 = 0$,
 $\E W_t^2 = t < \infty$, and it is a martingale because its increments
 are independent of the past and have mean zero. Moreover, for

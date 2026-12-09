@@ -550,8 +550,8 @@ Lemma~\ref{lem:gauss-facts}(b)
   \qquad n = 1, 2, \ldots
   \label{eq:bm-moments}
 \end{equation}
-(this is \cite[Problem~2.2.10]{KS}). With $n = 2$ this is
-\eqref{eq:kc-condition} for $\alpha = 4$, $\beta = 1$ on every $[0, T]$.
+With $n = 2$ this is \eqref{eq:kc-condition} for $\alpha = 4$,
+$\beta = 1$ on every $[0, T]$.
 
 \begin{theorem}[{existence of Brownian motion; \cite[Corollary~2.2.11]{KS}}]
 \label{thm:bm-exists}
@@ -1086,29 +1086,256 @@ dyadic rationals.
 
 \subsection{How rough are the paths?}
 \label{sec:bm-rough}
-% PLAN (approved 2026-11-26)
-% - Increments over \Delta t have size \sqrt{\Delta t}, much bigger than
-%   \Delta t: paths are nowhere differentiable (heuristic; K&S Thm 2.9.18
-%   stated, not proved).
-% - MOVE here from Section 4.2 (sec:bm-variation): prop:bm-qv (sum of
-%   squared increments -> t in L^2, with proof) and cor:bm-inf-var
-%   (infinite variation, with proof) and the scaling intuition; Section 4.2
-%   then only cites them. Keep the labels so Section 5 references stay valid.
-% - Table of variations as \|\Pi\| -> 0:
-%     \sum |\Delta W_i|   -> \infty
-%     \sum (\Delta W_i)^2 -> t
-%     \sum |\Delta W_i|^3 -> 0
-% - Conclusion: (dW_t)^2 = dt.
-% - (dW)^2 = dt and the Euler-Maruyama/Gaussian-jump remark removed from
-%   3.1; Section 8 may pick up Euler-Maruyama.
-% - Holder continuity of order < 1/2 comes from Construction 1 (3.3).
-% - Nowhere differentiability: Evans Section 3.4 has a short proof; K&S Thm 2.9.18.
+
+Sections~\ref{sec:bm-construction} and~\ref{sec:bm-levy} gave us
+continuous paths, and the remark closing Section~\ref{sec:bm-construction}
+gave more: almost every path is locally H\"older-continuous with every
+exponent $\gamma < 1/2$. This section looks in the other direction and
+asks how irregular the paths are. Everything follows from one feature of
+Definition~\ref{def:bm}: the increment over a time step $\Delta t$ is
+$N(0, \Delta t)$, so its typical size is $\sqrt{\Delta t}$, which for
+small $\Delta t$ is far larger than $\Delta t$ itself.
+
+\paragraph{The scaling heuristic.}
+A difference quotient $(W_{t + \Delta t} - W_t)/\Delta t$ is
+$N(0, 1/\Delta t)$, of size $1/\sqrt{\Delta t}$: it blows up as
+$\Delta t \to 0$, so a derivative cannot exist. Next cut $[0, t]$ into
+$n$ pieces of length $\Delta t = t/n$ and write $\Delta W_i$ for the
+increment over the $i$-th piece. Each has size $\sqrt{\Delta t}$, so
+\begin{equation}
+\begin{gathered}
+  \sum_{i} \lvert \Delta W_i \rvert \approx n \sqrt{\Delta t}
+  = \sqrt{n t} \to \infty , \\
+  \sum_{i} (\Delta W_i)^2 \approx n\, \Delta t = t , \\
+  \sum_{i} \lvert \Delta W_i \rvert^3 \approx n\, (\Delta t)^{3/2}
+  = \frac{t^{3/2}}{\sqrt{n}} \to 0 .
+\end{gathered}
+  \label{eq:scaling}
+\end{equation}
+The path has infinite length, its squared increments add up to the
+elapsed time, and every higher power is negligible. The rest of the
+section makes these three statements precise: first the squared
+increments, which is the fact on which the whole of It\^o calculus
+rests, then the length and the higher powers, then the derivative.
+
+\paragraph{Quadratic variation.}
+For a partition $\Pi = \{t_0, t_1, \ldots, t_n\}$ of $[0, t]$,
+$0 = t_0 < t_1 < \dots < t_n = t$, write
+$\Delta W_i \triangleq W_{t_{i+1}} - W_{t_i}$,
+$\Delta t_i \triangleq t_{i+1} - t_i$, and
+$\|\Pi\| \triangleq \max_i \Delta t_i$ for the mesh.
+
+\begin{proposition}
+\label{prop:bm-qv}
+As $\|\Pi\| \to 0$,
+\[
+  \sum_{i=0}^{n-1} (\Delta W_i)^2 \;\longrightarrow\; t
+  \qquad \text{in } L^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:bm-elementary}(ii) the $\Delta W_i$ are
+independent with $\Delta W_i \sim N(0, \Delta t_i)$, so
+$\E (\Delta W_i)^2 = \Delta t_i$ and, since $\E Z^4 = 3\sigma^4$ for
+$Z \sim N(0, \sigma^2)$ (Lemma~\ref{lem:gauss-facts}(b)),
+$\operatorname{Var} (\Delta W_i)^2 = 3 (\Delta t_i)^2 - (\Delta t_i)^2
+= 2 (\Delta t_i)^2$. Hence the sum has mean $\sum_i \Delta t_i = t$ and,
+the summands being independent, variance
+\[
+  \sum_{i=0}^{n-1} 2 (\Delta t_i)^2 \le 2 \|\Pi\| \sum_{i=0}^{n-1} \Delta t_i
+  = 2 t\, \|\Pi\| \longrightarrow 0 ,
+\]
+which is exactly $\E\bigl[\bigl(\sum_i (\Delta W_i)^2 - t\bigr)^2\bigr]
+\to 0$.
+\end{proof}
+
+The \emph{total variation} of a function $f$ on $[0, t]$ is
+\[
+  V_t(f) \triangleq \sup_{\Pi} \sum_{i=0}^{n-1}
+  \bigl\lvert f(t_{i+1}) - f(t_i) \bigr\rvert ,
+\]
+the supremum over all partitions of $[0, t]$: the total distance
+travelled by $f$ up and down.
+
+\begin{corollary}
+\label{cor:bm-inf-var}
+Almost every path of $W$ has infinite total variation on $[0, t]$, for
+every $t > 0$.
+\end{corollary}
+
+\begin{proof}
+For every partition,
+\[
+  \sum_i (\Delta W_i)^2 \le \max_i \lvert \Delta W_i \rvert \cdot
+  \sum_i \lvert \Delta W_i \rvert
+  \le \max_i \lvert \Delta W_i \rvert \cdot V_t\bigl(W_\cdot(\omega)\bigr) .
+\]
+Take partitions $\Pi_k$ with $\|\Pi_k\| \to 0$. By
+Proposition~\ref{prop:bm-qv} the left side converges to $t$ in $L^2$,
+hence in probability, and a sequence converging in probability has a
+subsequence converging almost surely \cite[Theorem~20.5]{Billingsley};
+so along a subsequence the left side tends to $t > 0$ for almost every
+$\omega$. On the right, $\max_i \lvert \Delta W_i \rvert \to 0$ because
+the path is uniformly continuous on $[0, t]$. This is only possible if
+$V_t\bigl(W_\cdot(\omega)\bigr) = \infty$. The times $t = 1/m$,
+$m \in \N$, suffice, since $V_t$ increases with $t$.
+\end{proof}
+
+So the first two lines of~\eqref{eq:scaling} are theorems, and the
+third follows from the second: $\sum_i \lvert \Delta W_i \rvert^3 \le
+\max_i \lvert \Delta W_i \rvert \cdot \sum_i (\Delta W_i)^2 \to 0$ in
+probability, since the maximum tends to $0$ and the sum to $t$. The
+second one is usually written in the shorthand
+\begin{equation}
+  (\dd W_t)^2 = \dd t ,
+  \label{eq:dw2-dt}
+\end{equation}
+to be read as Proposition~\ref{prop:bm-qv}: over a fine partition the
+squared increments of $W$ add up to the elapsed time, not to something
+negligible as they would for a continuously differentiable function,
+or any continuous function of finite variation (by the inequality in
+the proof of Corollary~\ref{cor:bm-inf-var}). Together with
+Corollary~\ref{cor:bm-inf-var}, this is why the classical integral
+cannot handle $\int X\, \dd W$
+(Section~\ref{sec:why}) and, at the same time, what makes the It\^o
+integral work; Section~\ref{sec:sq-int-props} returns to it as the
+quadratic variation $\qv{W}_t = t$ (Section~\ref{sec:qv-bm}).
+
+\paragraph{Nowhere differentiability.}
+The first line of~\eqref{eq:scaling} says that the path is not of
+finite variation; the difference quotient of the scaling heuristic says
+more, that it has no derivative. Behind that heuristic is a symmetry of
+Brownian motion.
+
+\begin{lemma}[{Brownian scaling; \cite[Lemma~2.9.4(i)]{KS}}]
+\label{lem:bm-scaling}
+If $W$ is a Brownian motion and $c > 0$, then
+$X_t \triangleq c^{-1/2}\, W_{ct}$, $0 \le t < \infty$, is a Brownian
+motion with respect to the filtration $\{\F_{ct}\}$.
+\end{lemma}
+
+\begin{proof}
+$X$ is continuous, adapted to $\{\F_{ct}\}$ and $X_0 = 0$ a.s.; the
+filtration $\{\F_{ct}\}$ again satisfies the usual conditions
+($\bigcap_{u > t} \F_{cu} = \bigcap_{v > ct} \F_v = \F_{ct}$). For
+$0 \le s < t$ the increment
+$X_t - X_s = c^{-1/2}\,(W_{ct} - W_{cs})$ is independent of $\F_{cs}$
+and $N\bigl(0, c^{-1} \cdot c\,(t - s)\bigr) = N(0, t - s)$. This is
+Definition~\ref{def:bm}.
+\end{proof}
+
+So a Brownian path has no scale of its own: stretch the time axis by a
+factor $c$ and the space axis by $\sqrt{c}$, and what you see is again a
+Brownian path. A smooth curve, magnified equally in both directions at a
+point, straightens into its tangent; a Brownian path magnified at $0$ in
+the ratio $c : \sqrt{c}$ stays a Brownian path, so magnified equally it
+is $c^{-1/2}$ times a Brownian path and blows up as $c \downarrow 0$: no
+tangent appears. The theorem below makes this precise; we
+state it in the sharp form that matches the H\"older remark of
+Section~\ref{sec:bm-construction}. A function $f$ is
+\emph{H\"older-continuous with exponent $\gamma$ at the point $s$} if
+there are constants $K$ and $h > 0$ such that
+\[
+  \lvert f(t) - f(s) \rvert \le K\, \lvert t - s \rvert^{\gamma}
+  \qquad \text{for all } t \text{ with } \lvert t - s \rvert < h .
+\]
+If $f$ is differentiable at $s$, it is
+H\"older-continuous with exponent $1$ at $s$: by the definition of the
+derivative, $|f(t) - f(s)| \le (|f'(s)| + 1)\, |t - s|$ for $t$ close
+to $s$.
+
+\begin{theorem}[{\cite[Theorem~2.9.18, Exercise~2.9.21]{KS}}]
+\label{thm:bm-nowhere-diff}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For every $\gamma \in (1/2, 1]$, almost every path of $W$ is at
+        no time $s \ge 0$ H\"older-continuous with exponent $\gamma$.
+  \item In particular (Paley, Wiener and Zygmund, 1933), almost every
+        path of $W$ is nowhere differentiable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(ii) follows from (i) with $\gamma = 1$, since differentiability at $s$
+implies the H\"older condition with exponent $1$ at $s$. For (i) see
+\cite[Section~3.4.2]{Evans} or \cite[Exercise~2.9.21]{KS}; (ii) is also
+\cite[Theorem~2.9.18]{KS}.
+\end{proof}
+
+\begin{remark}
+Together with the remark of Section~\ref{sec:bm-construction} we
+now have the following: almost every path is locally
+H\"older-continuous with every exponent $\gamma < 1/2$, and at no time
+with any exponent $\gamma \in (1/2, 1]$. So an increment over a
+time step $\Delta t$ is of size $\sqrt{\Delta t}$ and of no smaller
+order, exactly the scale on which~\eqref{eq:scaling} was computed;
+L\'evy's theorem below completes the picture. For us this means two
+things. First, almost no path of $W$ is an indefinite integral
+$t \mapsto \int_0^t v(s)\,\dd s$ of an integrable function
+$v$: such a function has variation at most
+$\int_0^t \lvert v(s) \rvert\,\dd s$ on $[0, t]$, which
+Corollary~\ref{cor:bm-inf-var} rules out. So there is no process $W'$
+with $W_t = \int_0^t W'_s \,\dd s$, and $\dd W_t$ cannot be read as
+$W'_t\,\dd t$. Second,
+Theorem~\ref{thm:bm-nowhere-diff} yields Corollary~\ref{cor:bm-inf-var}
+a second time, since a function of finite variation on an interval is
+differentiable at almost every point of it \cite[Section~31]{Billingsley};
+but the direct proof of the corollary is the one that matters for us,
+because it isolates what survives when the variation blows up: the sum
+of the squared increments, that is, \eqref{eq:dw2-dt}.
+\end{remark}
+
+\paragraph{L\'evy's modulus of continuity.}
+The remark leaves the borderline $\gamma = 1/2$ open. L\'evy's
+theorem settles it, and describes best how rough the paths are: it gives
+the exact size of the largest increments. A function
+$g\colon (0, 1) \to (0, \infty)$ is a \emph{modulus of continuity}
+of $f\colon [0, 1] \to \R$ if $\lvert f(t) - f(s) \rvert \le g(\delta)$
+whenever $0 \le s < t \le 1$ and $t - s \le \delta$, for all
+sufficiently small $\delta > 0$ \cite[Section~2.9.F]{KS}; local
+H\"older continuity with exponent $\gamma$
+(Definition~\ref{def:holder}) is the case
+$g(\delta) = K \delta^{\gamma}$. Put
+\[
+  g(\delta) \triangleq \sqrt{2 \delta \log(1/\delta)} ,
+  \qquad 0 < \delta < 1 .
+\]
+
+\begin{theorem}[{L\'evy (1937); \cite[Theorem~2.9.25]{KS}}]
+\label{thm:levy-modulus}
+\[
+  \Prob\Bigl[\, \lim_{\delta \downarrow 0}\ \frac{1}{g(\delta)}
+  \max_{\substack{0 \le s < t \le 1 \\ t - s \le \delta}}
+  \lvert W_t - W_s \rvert = 1 \Bigr] = 1 .
+\]
+\end{theorem}
+
+The maximum is the largest increment of the path anywhere in $[0, 1]$
+over a time span of at most $\delta$, and the theorem says that it is
+asymptotically $g(\delta)$: for every $\varepsilon \in (0, 1)$,
+$(1 + \varepsilon)\,g$ is a modulus of continuity of almost every path,
+and $(1 - \varepsilon)\,g$ of almost no path. The size is easy
+to guess. A grid of mesh $\delta$ has about $1/\delta$ increments, each
+$N(0, \delta)$ and so of size $\sqrt{\delta}$; the largest of $n$
+independent standard normal variables is about $\sqrt{2 \log n}$, and
+$\sqrt{\delta} \cdot \sqrt{2 \log(1/\delta)} = g(\delta)$. The content
+of the theorem is that the pairs $s < t$ off the grid add nothing more.
+On the H\"older scale, $g(\delta)$ sits between $\sqrt{\delta}$ and
+$\delta^{\gamma}$, $\gamma < 1/2$: it exceeds $K \sqrt{\delta}$ for
+every $K$ as $\delta \downarrow 0$, so almost no path is locally
+H\"older-continuous with exponent $1/2$, and it is below
+$\delta^{\gamma}$ for small $\delta$ whenever $\gamma < 1/2$, in line
+with the remark of Section~\ref{sec:bm-construction}. The picture is now
+complete: for each $\gamma$, almost every path of $W$ is locally
+H\"older-continuous with exponent $\gamma$ if $\gamma < 1/2$, and almost
+no path is if $\gamma \ge 1/2$.
 
 \subsection{Weak convergence and Wiener measure}
 \label{sec:wiener-measure}
-% PLAN (2026-11-28) -- OPTIONAL: Sections 3.5-3.7 can be skipped for the
+% PLAN (2026-11-28) -- OPTIONAL: Sections 3.6-3.8 can be skipped for the
 % Ito integral and the Langevin equation; say so in one sentence at the
-% start of 3.5 and in WHAT TO REMEMBER.
+% start of 3.6 and in WHAT TO REMEMBER.
 % - K&S Section 2.4: C[0,oo), Wiener measure, Donsker's theorem
 %   (K&S Thm 2.4.20) makes the limit of Section 3.1 precise (the linearly
 %   interpolated walk).
@@ -1127,7 +1354,9 @@ dyadic rationals.
 % - K&S Section 2.7. The augmentation of F^W by the null sets of F (the
 %   notes' convention, Section 2) is right-continuous and W stays a
 %   Brownian motion for it; proof with the Markov property only, drafted in
-%   scratch.tex (wb:aug-right-cont). Blumenthal's 0-1 law (K&S Thm 2.7.17).
+%   drafts/scratch-pending-3-8-aug-right-cont.tex (label wb:aug-right-cont,
+%   moved out of scratch.tex 2026-12-09). Blumenthal's 0-1 law (K&S Thm
+%   2.7.17).
 % - Closes the forward references from 3.2 and from Section 2
 %   (txt:augmentation; revision-list item 24).
 
@@ -1136,4 +1365,4 @@ dyadic rationals.
 % - Squared increments add up to elapsed time: (dW_t)^2 = dt.
 % - Paths have infinite length (variation) on every interval, so classical
 %   integration fails.
-% - Sections 3.5-3.7 are optional for the Ito integral and the SDE.
+% - Sections 3.6-3.8 are optional for the Ito integral and the SDE.

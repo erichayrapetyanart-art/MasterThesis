@@ -1,0 +1,270 @@
+% Moved out of scratch.tex 2026-12-09: pending draft for Section 3.8 (augmented filtration is right-continuous), NOT applied; bring back into scratch.tex when Section 3.8 is taken up.
+
+% ===============================================================
+\section{Right-continuity of the augmented Brownian filtration (draft for Section 3.7)}
+\label{wb:aug-right-cont}
+
+\question{Why does the augmentation
+$\mathcal{G}_t = \sigma(\mathcal{F}^W_t \cup \mathcal{N})$ of the natural
+filtration of $W$ satisfy the usual conditions, and why is $W$ still a
+Brownian motion for it? (Claim in Section~\ref{sec:bm-def}; the proof
+is planned as Section~3.7, Brownian filtration.)}
+
+\answer{By the Markov property, the future after $t + \varepsilon$ depends
+on the past only through $W_{t+\varepsilon}$, and $W_{t+\varepsilon} \to
+W_t$ as $\varepsilon \downarrow 0$. So peeking an instant past $t$ tells
+nothing new about the future, and every event of $\mathcal{F}^W_{t+}$
+coincides with an event of $\mathcal{F}^W_t$ up to a null set. Since
+$\mathcal{G}_t$ contains all null sets, it is right-continuous. Null sets
+do not affect independence, so $W$ remains a Brownian motion.}
+
+\subsection*{Setting and plan}
+$W$ is a one-dimensional Brownian motion on $(\Omega, \F, \Prob)$
+(Definition~\ref{def:bm}) with continuous paths. We use only its natural
+filtration $\mathcal{F}^W_t = \sigma(W_u;\ 0 \le u \le t)$, for which $W$ is
+a Brownian motion \cite[Problem~2.1.4]{KS}. Write
+$\mathcal{F}^W_{t+} = \bigcap_{\varepsilon > 0} \mathcal{F}^W_{t+\varepsilon}$
+and $\mathcal{F}^W_\infty = \sigma\bigl(\bigcup_{t} \mathcal{F}^W_t\bigr)$.
+As in Section~\ref{sec:filtrations}, $\mathcal{N} = \{A \in \F;\ \Prob(A) = 0\}$,
+and the augmented filtration is
+\[
+  \mathcal{G}_t \triangleq \sigma(\mathcal{F}^W_t \cup \mathcal{N}),
+  \qquad 0 \le t < \infty .
+\]
+(K\&S \cite[Definition~2.7.2]{KS} augment only with the null sets of
+$\mathcal{F}^W_\infty$. With all null sets of $\F$, as in the notes, every
+step below is the same.)
+
+Plan: Steps~1--2 use the Markov property to show that conditioning on
+$\mathcal{F}^W_{t+}$ and on $\mathcal{F}^W_t$ gives the same result.
+Step~3 deduces $\mathcal{G}_{t+} = \mathcal{G}_t$, Step~4 shows that $W$ is
+a Brownian motion for $\{\mathcal{G}_t\}$, and Step~5 concludes. No stopping
+times are used.
+
+\subsection*{Step 0. A tool: what adding null sets does}
+\begin{lemma}[{\cite[Problem~2.7.3]{KS}}]
+For a sub-$\sigma$-field $\mathcal{H} \subseteq \F$,
+\[
+  \sigma(\mathcal{H} \cup \mathcal{N})
+  = \{A \in \F;\ A \triangle B \in \mathcal{N}
+      \text{ for some } B \in \mathcal{H}\} .
+\]
+\end{lemma}
+\begin{proof}
+Call the right side $\mathcal{H}'$. It contains $\mathcal{H}$ (take $B = A$)
+and $\mathcal{N}$ (take $B = \emptyset$). It is a $\sigma$-field: it
+contains $\Omega$; $A^c \triangle B^c = A \triangle B$; and
+$\bigl(\bigcup_n A_n\bigr) \triangle \bigl(\bigcup_n B_n\bigr) \subseteq
+\bigcup_n (A_n \triangle B_n)$, a countable union of null sets. Hence
+$\sigma(\mathcal{H} \cup \mathcal{N}) \subseteq \mathcal{H}'$. Conversely,
+$A = B \triangle (A \triangle B) \in \sigma(\mathcal{H} \cup \mathcal{N})$.
+\end{proof}
+So every event of $\mathcal{G}_t$ is an event of $\mathcal{F}^W_t$ changed
+on a null set, and it has the same probability. This is the precise form of
+the sentence on augmentation in Section~\ref{sec:filtrations}; in the
+notes the lemma will be stated in Appendix~A and referenced from that
+sentence.
+
+\subsection*{Step 1. The Markov property at time $t+$}
+\begin{lemma}\label{wb:aug-key}
+Fix $t \ge 0$. Let $Z$ be bounded and $\mathcal{F}^W_t$-measurable, let
+$t < t_1 < \dots < t_n$, let $g \colon \R^n \to \R$ be bounded and
+continuous, and put $Y = Z\, g(W_{t_1}, \ldots, W_{t_n})$. Then
+\begin{equation}
+  \E[Y \mid \mathcal{F}^W_{t+}] = \E[Y \mid \mathcal{F}^W_t]
+  \quad \text{a.s.} \tag{$\star$}
+\end{equation}
+\end{lemma}
+
+Two facts are used.
+
+\emph{(F1) The future increments are independent of the past.} For
+$r < t_1 < \dots < t_n$, the vector
+$(W_{t_1} - W_r, \ldots, W_{t_n} - W_r)$ is independent of
+$\mathcal{F}^W_r$. Indeed, put $t_0 = r$ and
+$\Delta_j = W_{t_j} - W_{t_{j-1}}$. For $A \in \mathcal{F}^W_r$, the event
+$A \cap \{\Delta_1 \in \Gamma_1, \ldots, \Delta_{n-1} \in \Gamma_{n-1}\}$
+lies in $\mathcal{F}^W_{t_{n-1}}$, and $\Delta_n$ is independent of
+$\mathcal{F}^W_{t_{n-1}}$, so by induction on $n$
+\[
+  \Prob(A \cap \{\Delta_1 \in \Gamma_1, \ldots, \Delta_n \in \Gamma_n\})
+  = \Prob(A) \prod_{j} \Prob(\Delta_j \in \Gamma_j)
+\]
+(as in Proposition~\ref{prop:bm-elementary}(ii)). The vector is a
+linear function of $(\Delta_1, \ldots, \Delta_n)$.
+
+\emph{(F2) Freezing lemma.} Let $X$ be $\mathcal{H}$-measurable, let $D$ be
+an $\R^n$-valued random vector independent of $\mathcal{H}$, and let
+$\varphi$ be bounded and Borel on $\R \times \R^n$. Then
+$\E[\varphi(X, D) \mid \mathcal{H}] = \Phi(X)$ a.s., where
+$\Phi(x) = \E\, \varphi(x, D)$. For
+$\varphi(x, y) = \mathbf{1}_{A}(x)\mathbf{1}_{B}(y)$ both sides equal
+$\mathbf{1}_A(X)\, \Prob(D \in B)$ by
+Proposition~\ref{prop:cond-exp}(ii),(iv). The Dynkin System Theorem
+\cite[Theorem~2.1.3]{KS} extends this to indicators of all Borel sets, and
+linearity together with bounded limits extends it to all bounded Borel
+$\varphi$.
+
+\begin{proof}[Proof of Lemma~\ref{wb:aug-key}]
+For $0 \le \varepsilon < t_1 - t$ put
+\[
+  D_\varepsilon = (W_{t_1} - W_{t+\varepsilon}, \ldots,
+                   W_{t_n} - W_{t+\varepsilon}),
+  \qquad
+  \varphi_\varepsilon(x) = \E\, g(x + D_\varepsilon) ,
+\]
+where $x + D_\varepsilon$ means adding $x$ to every coordinate. Since
+$W_{t_j} = W_{t+\varepsilon} + (W_{t_j} - W_{t+\varepsilon})$, (F1) with
+$r = t + \varepsilon$ and (F2) with $\mathcal{H} = \mathcal{F}^W_{t+\varepsilon}$,
+$X = W_{t+\varepsilon}$ give the \emph{Markov property}
+\begin{equation}
+  \E[g(W_{t_1}, \ldots, W_{t_n}) \mid \mathcal{F}^W_{t+\varepsilon}]
+  = \varphi_\varepsilon(W_{t+\varepsilon}) .
+  \tag{M}
+\end{equation}
+Given the information at time $t + \varepsilon$, the law of the future
+depends only on the present position. For $\varepsilon = 0$, (M) reads
+$\E[g(\cdots) \mid \mathcal{F}^W_t] = \varphi_0(W_t)$.
+
+\emph{(i) Continuity.} If $\varepsilon_m \to \varepsilon$ and $x_m \to x$,
+then $\varphi_{\varepsilon_m}(x_m) \to \varphi_\varepsilon(x)$. Indeed,
+$x_m + D_{\varepsilon_m} \to x + D_\varepsilon$ at every $\omega$ because
+the paths are continuous. Since $g$ is bounded and continuous, the bounded
+convergence theorem applies. (Equivalently, $\varphi_\varepsilon$ is an
+integral against the Gauss kernel~\eqref{eq:gauss-kernel}, which is
+continuous in time and space.)
+
+\emph{(ii) Let $\varepsilon \downarrow 0$.} Take $\varepsilon_m \downarrow 0$.
+Since $\mathcal{F}^W_{t+} \subseteq \mathcal{F}^W_{t+\varepsilon_m}$, the
+tower property (Proposition~\ref{prop:cond-exp}(iii)) and (M) give, for
+every $m$,
+\[
+  \E[g(\cdots) \mid \mathcal{F}^W_{t+}]
+  = \E[U_m \mid \mathcal{F}^W_{t+}] ,
+  \qquad U_m \triangleq \varphi_{\varepsilon_m}(W_{t+\varepsilon_m}) .
+\]
+By (i) and path continuity, $U_m \to \varphi_0(W_t)$ at every $\omega$, and
+$|U_m| \le \sup |g|$. So $U_m \to \varphi_0(W_t)$ in $L^2$ (bounded
+convergence), and by the $L^2$ contraction
+(Proposition~\ref{prop:cond-exp}(v)) the right side converges in $L^2$ to
+$\E[\varphi_0(W_t) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)$, since $W_t$
+is $\mathcal{F}^W_{t+}$-measurable. The left side does not depend on $m$, so
+\[
+  \E[g(\cdots) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)
+  = \E[g(\cdots) \mid \mathcal{F}^W_t] .
+\]
+
+\emph{(iii)} $Z$ is $\mathcal{F}^W_t$-measurable, hence also
+$\mathcal{F}^W_{t+}$-measurable. Taking it out on both sides
+(Proposition~\ref{prop:cond-exp}(ii)) gives~($\star$).
+\end{proof}
+
+\subsection*{Step 2. From special $Y$ to all events}
+\begin{lemma}\label{wb:aug-all}
+For every $A \in \mathcal{F}^W_\infty$,
+$\Prob[A \mid \mathcal{F}^W_{t+}] = \Prob[A \mid \mathcal{F}^W_t]$ a.s.
+\hfill($\star\star$)
+\end{lemma}
+\begin{proof}
+Let $\mathcal{L}$ be the collection of $A \in \mathcal{F}^W_\infty$ that
+satisfy~($\star\star$), and $\mathcal{P}$ the collection of events
+$\{W_{s_1} \in O_1, \ldots, W_{s_k} \in O_k\}$ with $k \ge 1$,
+$0 \le s_1 < \dots < s_k$ and $O_i \subseteq \R$ open.
+
+\emph{$\mathcal{P}$ is a $\pi$-system generating $\mathcal{F}^W_\infty$.}
+To intersect two such events, merge the lists of times and, at a common
+time, intersect the open sets. Open sets generate $\mathcal{B}(\R)$, so the
+events $\{W_s \in O\}$ generate $\sigma(W_s)$.
+
+\emph{$\mathcal{L}$ is a Dynkin system.} It contains $\Omega$. If
+$A \subseteq B$ are in $\mathcal{L}$, then $B \setminus A \in \mathcal{L}$,
+by linearity since $\mathbf{1}_{B \setminus A} = \mathbf{1}_B - \mathbf{1}_A$.
+If $A_k \uparrow A$ with $A_k \in \mathcal{L}$, then
+$\mathbf{1}_{A_k} \to \mathbf{1}_A$ in $L^2$, and
+Proposition~\ref{prop:cond-exp}(v) passes this to both sides.
+
+\emph{$\mathcal{P} \subseteq \mathcal{L}$.} For open $O$ let
+$h_m(x) = \min\{1, m \operatorname{dist}(x, \R \setminus O)\}$ (with
+$h_m \equiv 1$ if $O = \R$). Each $h_m$ is continuous with values in
+$[0,1]$, and $h_m \uparrow \mathbf{1}_O$. For
+$A = \bigcap_i \{W_{s_i} \in O_i\}$ put $U_m = \prod_i h^{(i)}_m(W_{s_i})$,
+so that $U_m \uparrow \mathbf{1}_A$. The factors with $s_i \le t$ form a
+bounded $\mathcal{F}^W_t$-measurable $Z$. The rest is a bounded continuous
+function of the $W_{s_i}$ with $s_i > t$; if there is none, $U_m$ is
+$\mathcal{F}^W_t$-measurable and ($\star$) is trivial. By
+Lemma~\ref{wb:aug-key},
+$\E[U_m \mid \mathcal{F}^W_{t+}] = \E[U_m \mid \mathcal{F}^W_t]$. Moreover
+$U_m \to \mathbf{1}_A$ in $L^2$ (bounded convergence), so by
+Proposition~\ref{prop:cond-exp}(v) the two sides converge in $L^2$ to the
+two sides of ($\star\star$). $L^2$ limits are a.s.\ unique.
+
+By the Dynkin System Theorem \cite[Theorem~2.1.3]{KS},
+$\mathcal{F}^W_\infty = \sigma(\mathcal{P}) \subseteq \mathcal{L}$.
+\end{proof}
+
+\subsection*{Step 3. The augmented filtration is right-continuous}
+\emph{(3a) $\mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$.} Let
+$A \in \mathcal{F}^W_{t+}$. Then $\Prob[A \mid \mathcal{F}^W_{t+}] = \mathbf{1}_A$,
+so by ($\star\star$) we have $\mathbf{1}_A = Y$ a.s., where $Y$ is an
+$\mathcal{F}^W_t$-measurable version of $\Prob[A \mid \mathcal{F}^W_t]$.
+Put $B = \{Y = 1\} \in \mathcal{F}^W_t$. Then
+$A \triangle B \subseteq \{\mathbf{1}_A \ne Y\}$, so
+$A \triangle B \in \mathcal{N}$, and $A \in \mathcal{G}_t$ by Step~0. In
+words: whatever can be decided an instant after $t$ agrees, up to a null
+set, with something decided at time $t$.
+
+\emph{(3b) $\mathcal{G}_{t+} \subseteq \mathcal{G}_t$.} Let
+$A \in \mathcal{G}_{t+} = \bigcap_n \mathcal{G}_{t+1/n}$. By Step~0 there
+are $B_n \in \mathcal{F}^W_{t+1/n}$ with $A \triangle B_n \in \mathcal{N}$.
+Let
+\[
+  B = \bigcap_{m \ge 1} \bigcup_{n \ge m} B_n
+  \qquad (\omega \in B_n \text{ for infinitely many } n).
+\]
+The unions decrease in $m$, so $B = \bigcap_{m \ge M} \bigcup_{n \ge m} B_n$
+for every $M$. This only uses $B_n$ with $n \ge M$, all in
+$\mathcal{F}^W_{t+1/M}$. Hence $B \in \mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$
+by (3a). Also $A \triangle B \subseteq \bigcup_n (A \triangle B_n) \in \mathcal{N}$:
+a point of $B \setminus A$ lies in some $B_n \setminus A$, and a point of
+$A \setminus B$ lies outside $B_n$ for large $n$, so in $A \setminus B_n$.
+Therefore $A = B \triangle (A \triangle B) \in \mathcal{G}_t$.
+
+Since always $\mathcal{G}_t \subseteq \mathcal{G}_{t+}$, we get
+$\mathcal{G}_{t+} = \mathcal{G}_t$ for every $t \ge 0$
+\cite[Proposition~2.7.7]{KS}.
+
+\subsection*{Step 4. $W$ is a Brownian motion for $\{\mathcal{G}_t\}$}
+Continuity, $W_0 = 0$ a.s.\ and the laws of the increments do not involve
+the filtration. $W$ is adapted, since $\mathcal{F}^W_t \subseteq \mathcal{G}_t$.
+For independence, let $s < t$, $A \in \mathcal{G}_s$ and $\Gamma$ Borel. By
+Step~0 there is $B \in \mathcal{F}^W_s$ with $A \triangle B \in \mathcal{N}$.
+The events $A \cap \{W_t - W_s \in \Gamma\}$ and
+$B \cap \{W_t - W_s \in \Gamma\}$ differ by a subset of $A \triangle B$, so
+\[
+  \Prob(A \cap \{W_t - W_s \in \Gamma\})
+  = \Prob(B \cap \{W_t - W_s \in \Gamma\})
+  = \Prob(B)\, \Prob(W_t - W_s \in \Gamma)
+  = \Prob(A)\, \Prob(W_t - W_s \in \Gamma) .
+\]
+So $W_t - W_s$ is independent of $\mathcal{G}_s$ \cite[Theorem~2.7.9]{KS}.
+
+\subsection*{Step 5. Conclusion}
+$\mathcal{N} \subseteq \mathcal{G}_0$ by construction, and $\{\mathcal{G}_t\}$
+is right-continuous by Step~3. So $\{\mathcal{G}_t\}$ satisfies the usual
+conditions (Definition~\ref{def:usual}), and $\{W_t, \mathcal{G}_t\}$ is a
+Brownian motion on it, as our standing assumptions require.
+
+A consequence is \emph{Blumenthal's zero--one law}
+\cite[Theorem~2.7.17]{KS}: every event of $\mathcal{F}^W_{0+}$ has
+probability $0$ or $1$. It follows from (3a) at $t = 0$, because
+$\mathcal{F}^W_0 = \sigma(W_0)$ and $W_0 = 0$ a.s. One application is that
+Brownian motion changes sign infinitely often in every interval
+$[0, \delta]$ \cite[Problem~2.7.18]{KS}.
+
+\begin{remark}
+K\&S state Proposition~2.7.7 for strong Markov processes, but the proof
+applies the strong Markov property only at a constant time $s$, where it
+is the ordinary Markov property~(M). Of Brownian motion the proof uses only
+(F1) and continuous paths. The same proof works in $\R^d$ with open sets of
+$\R^d$.
+\end{remark}

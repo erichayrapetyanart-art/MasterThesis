@@ -15,6 +15,7 @@
 \input{preamble}               % same packages, environments, notation
 \externaldocument{main}[main.pdf]
 \usepackage{capt-of}           % \captionof: figures inside draft boxes
+\raggedbottom                  % scratch only: no stretched pages around split draft boxes
 
 \usepackage{parskip}
 \usepackage{tikz}
@@ -100,273 +101,372 @@
 \tableofcontents
 
 % ===============================================================
-\section{Right-continuity of the augmented Brownian filtration (draft for Section 3.7)}
-\label{wb:aug-right-cont}
+\section{A reading guide page, and the plan for Section 4}
+\label{wb:reading-guide}
 
-\question{Why does the augmentation
-$\mathcal{G}_t = \sigma(\mathcal{F}^W_t \cup \mathcal{N})$ of the natural
-filtration of $W$ satisfy the usual conditions, and why is $W$ still a
-Brownian motion for it? (Claim in Section~\ref{sec:bm-def}; the proof
-is planned as Section~3.7, Brownian filtration.)}
+User decisions of 2026-12-09 that this entry turns into a draft and a
+plan: (1)~one page, like the ``Interdependence of the Chapters'' chart
+of K\&S, showing how the notes can be read: Section~2 in full;
+3.1--3.3, then 3.5; 3.4 and 3.6--3.8 optional, for a better
+understanding of Brownian motion; Sections~5 and~6 fully optional, so
+that a reader can go on with Brownian motion alone; (2)~Section~4 is
+to build the It\^o integral with respect to Brownian motion completely,
+instead of leaving the construction to Section~6. Part~A is the page,
+ready to apply; part~B is the plan for Section~4, for discussion before
+any text is drafted.
 
-\answer{By the Markov property, the future after $t + \varepsilon$ depends
-on the past only through $W_{t+\varepsilon}$, and $W_{t+\varepsilon} \to
-W_t$ as $\varepsilon \downarrow 0$. So peeking an instant past $t$ tells
-nothing new about the future, and every event of $\mathcal{F}^W_{t+}$
-coincides with an event of $\mathcal{F}^W_t$ up to a null set. Since
-$\mathcal{G}_t$ contains all null sets, it is right-continuous. Null sets
-do not affect independence, so $W$ remains a Brownian motion.}
+% ---------------------------------------------------------------
+\subsection{A. The page ``How to read these notes''}
 
-\subsection*{Setting and plan}
-$W$ is a one-dimensional Brownian motion on $(\Omega, \F, \Prob)$
-(Definition~\ref{def:bm}) with continuous paths. We use only its natural
-filtration $\mathcal{F}^W_t = \sigma(W_u;\ 0 \le u \le t)$, for which $W$ is
-a Brownian motion \cite[Problem~2.1.4]{KS}. Write
-$\mathcal{F}^W_{t+} = \bigcap_{\varepsilon > 0} \mathcal{F}^W_{t+\varepsilon}$
-and $\mathcal{F}^W_\infty = \sigma\bigl(\bigcup_{t} \mathcal{F}^W_t\bigr)$.
-As in Section~\ref{sec:filtrations}, $\mathcal{N} = \{A \in \F;\ \Prob(A) = 0\}$,
-and the augmented filtration is
-\[
-  \mathcal{G}_t \triangleq \sigma(\mathcal{F}^W_t \cup \mathcal{N}),
-  \qquad 0 \le t < \infty .
-\]
-(K\&S \cite[Definition~2.7.2]{KS} augment only with the null sets of
-$\mathcal{F}^W_\infty$. With all null sets of $\F$, as in the notes, every
-step below is the same.)
+{\emergencystretch=3em % scratch layout: long \texttt words
+\why{Placement: a new file \texttt{chapters/\allowbreak 00-reading-guide.tex}, input
+in main.tex right after \texttt{\string\tableofcontents} and the \texttt{\string\newpage},
+as an unnumbered section with a contents line. The boxes carry the
+section numbers through \texttt{\string\ref}, so they stay right if sections
+move. Solid boxes form the main line, which uses Brownian motion only;
+dashed boxes are optional. K\&S draw their chart as boxes and arrows
+without comment; here two short remarks on the right say what the side
+branches are for. The TikZ libraries \texttt{positioning} and
+\texttt{arrows.meta} are needed (preamble.tex loads tikz; the Worker
+adds the libraries if they are not loaded).}}
 
-Plan: Steps~1--2 use the Markov property to show that conditioning on
-$\mathcal{F}^W_{t+}$ and on $\mathcal{F}^W_t$ gives the same result.
-Step~3 deduces $\mathcal{G}_{t+} = \mathcal{G}_t$, Step~4 shows that $W$ is
-a Brownian motion for $\{\mathcal{G}_t\}$, and Step~5 concludes. No stopping
-times are used.
+\begin{draft}{A. The page, proposed}
+% scratch: \section* + \addcontentsline put a line into scratch's own contents
+\noindent{\large\bfseries How to read these notes}\par\medskip
 
-\subsection*{Step 0. A tool: what adding null sets does}
-\begin{lemma}[{\cite[Problem~2.7.3]{KS}}]
-For a sub-$\sigma$-field $\mathcal{H} \subseteq \F$,
-\[
-  \sigma(\mathcal{H} \cup \mathcal{N})
-  = \{A \in \F;\ A \triangle B \in \mathcal{N}
-      \text{ for some } B \in \mathcal{H}\} .
-\]
-\end{lemma}
-\begin{proof}
-Call the right side $\mathcal{H}'$. It contains $\mathcal{H}$ (take $B = A$)
-and $\mathcal{N}$ (take $B = \emptyset$). It is a $\sigma$-field: it
-contains $\Omega$; $A^c \triangle B^c = A \triangle B$; and
-$\bigl(\bigcup_n A_n\bigr) \triangle \bigl(\bigcup_n B_n\bigr) \subseteq
-\bigcup_n (A_n \triangle B_n)$, a countable union of null sets. Hence
-$\sigma(\mathcal{H} \cup \mathcal{N}) \subseteq \mathcal{H}'$. Conversely,
-$A = B \triangle (A \triangle B) \in \sigma(\mathcal{H} \cup \mathcal{N})$.
-\end{proof}
-So every event of $\mathcal{G}_t$ is an event of $\mathcal{F}^W_t$ changed
-on a null set, and it has the same probability. This is the precise form of
-the sentence on augmentation in Section~\ref{sec:filtrations}; in the
-notes the lemma will be stated in Appendix~A and referenced from that
-sentence.
+The notes have one main line, drawn with solid boxes below: it uses
+Brownian motion only and leads from the Langevin equation of
+Section~\ref{sec:motivation} to its meaning in Section~\ref{sec:langevin}.
+Section~\ref{sec:processes} is needed in full. The dashed boxes are
+optional: Sections~\ref{sec:bm-levy} and
+\ref{sec:wiener-measure}--\ref{sec:bm-filtration} give a better
+understanding of Brownian motion, and Sections~\ref{sec:sq-int-props}
+and~\ref{sec:ito-integral} extend the stochastic integral from Brownian
+motion to continuous square-integrable martingales; nothing on the main
+line depends on them. Appendix~\ref{app:technical} collects proofs that
+are referenced where they are used.
 
-\subsection*{Step 1. The Markov property at time $t+$}
-\begin{lemma}\label{wb:aug-key}
-Fix $t \ge 0$. Let $Z$ be bounded and $\mathcal{F}^W_t$-measurable, let
-$t < t_1 < \dots < t_n$, let $g \colon \R^n \to \R$ be bounded and
-continuous, and put $Y = Z\, g(W_{t_1}, \ldots, W_{t_n})$. Then
-\begin{equation}
-  \E[Y \mid \mathcal{F}^W_{t+}] = \E[Y \mid \mathcal{F}^W_t]
-  \quad \text{a.s.} \tag{$\star$}
-\end{equation}
-\end{lemma}
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.9, transform shape, % scratch: fit the text width inside the draft box
+  node distance=5mm and 10mm,
+  core/.style={draw, rounded corners=2pt, align=center, text width=58mm,
+               inner sep=5pt, font=\small},
+  opt/.style={core, dashed, text width=50mm, fill=gray!8},
+  note/.style={font=\footnotesize\itshape, text width=38mm, align=left},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  oarr/.style={-{Stealth[length=2mm]}, dashed},
+]
+\node[core] (s1) {\textbf{\ref{sec:motivation}}\ Motivation: Langevin diffusion};
+\node[core, below=of s1] (s2)
+  {\textbf{\ref{sec:processes}}\ Random processes and information\\
+   {\footnotesize read in full}};
+\node[core, below=of s2] (s3)
+  {\textbf{\ref{sec:rw-to-bm}--\ref{sec:bm-construction}}\ Brownian motion:
+   from the random walk, definition, existence};
+\node[core, below=of s3] (s35)
+  {\textbf{\ref{sec:bm-rough}}\ How rough are the paths?\\
+   {\footnotesize $(\dd W_t)^2 = \dd t$, infinite variation}};
+\node[core, below=of s35] (s4)
+  {\textbf{\ref{sec:why}}\ The It\^o integral for Brownian motion};
+\node[core, below=of s4] (s7)
+  {\textbf{\ref{sec:ito-formula}}\ The chain rule (It\^o's formula)};
+\node[core, below=of s7] (s8)
+  {\textbf{\ref{sec:langevin}}\ Back to Langevin diffusion};
 
-Two facts are used.
+\node[opt, right=of s3] (s34)
+  {\textbf{\ref{sec:bm-levy}}\ A second construction};
+\node[opt, right=of s35] (s36)
+  {\textbf{\ref{sec:wiener-measure}--\ref{sec:bm-filtration}}\ Wiener
+   measure, Markov property, Brownian filtration};
+\node[opt, right=of s4] (s5)
+  {\textbf{\ref{sec:sq-int-props}}\ Square-integrable martingales};
+\node[opt, right=of s7] (s6)
+  {\textbf{\ref{sec:ito-integral}}\ The It\^o integral for martingales};
 
-\emph{(F1) The future increments are independent of the past.} For
-$r < t_1 < \dots < t_n$, the vector
-$(W_{t_1} - W_r, \ldots, W_{t_n} - W_r)$ is independent of
-$\mathcal{F}^W_r$. Indeed, put $t_0 = r$ and
-$\Delta_j = W_{t_j} - W_{t_{j-1}}$. For $A \in \mathcal{F}^W_r$, the event
-$A \cap \{\Delta_1 \in \Gamma_1, \ldots, \Delta_{n-1} \in \Gamma_{n-1}\}$
-lies in $\mathcal{F}^W_{t_{n-1}}$, and $\Delta_n$ is independent of
-$\mathcal{F}^W_{t_{n-1}}$, so by induction on $n$
-\[
-  \Prob(A \cap \{\Delta_1 \in \Gamma_1, \ldots, \Delta_n \in \Gamma_n\})
-  = \Prob(A) \prod_{j} \Prob(\Delta_j \in \Gamma_j)
-\]
-(as in Proposition~\ref{prop:bm-elementary}(ii)). The vector is a
-linear function of $(\Delta_1, \ldots, \Delta_n)$.
+\node[note, right=4mm of s34, yshift=-9mm]
+  {optional: a better understanding of Brownian motion};
+\node[note, right=4mm of s5, yshift=-9mm]
+  {optional: the general theory, integrators in $\mathcal{M}_2^c$};
 
-\emph{(F2) Freezing lemma.} Let $X$ be $\mathcal{H}$-measurable, let $D$ be
-an $\R^n$-valued random vector independent of $\mathcal{H}$, and let
-$\varphi$ be bounded and Borel on $\R \times \R^n$. Then
-$\E[\varphi(X, D) \mid \mathcal{H}] = \Phi(X)$ a.s., where
-$\Phi(x) = \E\, \varphi(x, D)$. For
-$\varphi(x, y) = \mathbf{1}_{A}(x)\mathbf{1}_{B}(y)$ both sides equal
-$\mathbf{1}_A(X)\, \Prob(D \in B)$ by
-Proposition~\ref{prop:cond-exp}(ii),(iv). The Dynkin System Theorem
-\cite[Theorem~2.1.3]{KS} extends this to indicators of all Borel sets, and
-linearity together with bounded limits extends it to all bounded Borel
-$\varphi$.
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s35);
+\draw[arr] (s35) -- (s4);
+\draw[arr] (s4) -- (s7);
+\draw[arr] (s7) -- (s8);
+\draw[oarr] (s3) -- (s34);
+\draw[oarr] (s35) -- (s36);
+\draw[oarr] (s4) -- (s5);
+\draw[oarr] (s5) -- (s6);
+\draw[oarr] (s6) -- (s7);
+\end{tikzpicture}
+\end{center}
 
-\begin{proof}[Proof of Lemma~\ref{wb:aug-key}]
-For $0 \le \varepsilon < t_1 - t$ put
-\[
-  D_\varepsilon = (W_{t_1} - W_{t+\varepsilon}, \ldots,
-                   W_{t_n} - W_{t+\varepsilon}),
-  \qquad
-  \varphi_\varepsilon(x) = \E\, g(x + D_\varepsilon) ,
-\]
-where $x + D_\varepsilon$ means adding $x$ to every coordinate. Since
-$W_{t_j} = W_{t+\varepsilon} + (W_{t_j} - W_{t+\varepsilon})$, (F1) with
-$r = t + \varepsilon$ and (F2) with $\mathcal{H} = \mathcal{F}^W_{t+\varepsilon}$,
-$X = W_{t+\varepsilon}$ give the \emph{Markov property}
-\begin{equation}
-  \E[g(W_{t_1}, \ldots, W_{t_n}) \mid \mathcal{F}^W_{t+\varepsilon}]
-  = \varphi_\varepsilon(W_{t+\varepsilon}) .
-  \tag{M}
-\end{equation}
-Given the information at time $t + \varepsilon$, the law of the future
-depends only on the present position. For $\varepsilon = 0$, (M) reads
-$\E[g(\cdots) \mid \mathcal{F}^W_t] = \varphi_0(W_t)$.
+\noindent Solid: the main line, Brownian motion only. Dashed: optional.
+\end{draft}
 
-\emph{(i) Continuity.} If $\varepsilon_m \to \varepsilon$ and $x_m \to x$,
-then $\varphi_{\varepsilon_m}(x_m) \to \varphi_\varepsilon(x)$. Indeed,
-$x_m + D_{\varepsilon_m} \to x + D_\varepsilon$ at every $\omega$ because
-the paths are continuous. Since $g$ is bounded and continuous, the bounded
-convergence theorem applies. (Equivalently, $\varphi_\varepsilon$ is an
-integral against the Gauss kernel~\eqref{eq:gauss-kernel}, which is
-continuous in time and space.)
+\why{Open choices in the page: the lower title of the box for
+Section~\ref{sec:why} assumes the retitling proposed in part~B; the
+dashed arrow from Section~\ref{sec:ito-integral} to the chain rule means
+``the chain rule for martingale integrators'', which Section~7 would
+carry as an optional remark. Section~\ref{sec:sq-int-props} currently
+ends with the metric structure of $\mathcal{M}_2$, which Section~4 will
+no longer need (part~B).}
 
-\emph{(ii) Let $\varepsilon \downarrow 0$.} Take $\varepsilon_m \downarrow 0$.
-Since $\mathcal{F}^W_{t+} \subseteq \mathcal{F}^W_{t+\varepsilon_m}$, the
-tower property (Proposition~\ref{prop:cond-exp}(iii)) and (M) give, for
-every $m$,
-\[
-  \E[g(\cdots) \mid \mathcal{F}^W_{t+}]
-  = \E[U_m \mid \mathcal{F}^W_{t+}] ,
-  \qquad U_m \triangleq \varphi_{\varepsilon_m}(W_{t+\varepsilon_m}) .
-\]
-By (i) and path continuity, $U_m \to \varphi_0(W_t)$ at every $\omega$, and
-$|U_m| \le \sup |g|$. So $U_m \to \varphi_0(W_t)$ in $L^2$ (bounded
-convergence), and by the $L^2$ contraction
-(Proposition~\ref{prop:cond-exp}(v)) the right side converges in $L^2$ to
-$\E[\varphi_0(W_t) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)$, since $W_t$
-is $\mathcal{F}^W_{t+}$-measurable. The left side does not depend on $m$, so
-\[
-  \E[g(\cdots) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)
-  = \E[g(\cdots) \mid \mathcal{F}^W_t] .
-\]
+% ---------------------------------------------------------------
+\subsection{B. Section 4: what is there, what is missing, proposed outline}
 
-\emph{(iii)} $Z$ is $\mathcal{F}^W_t$-measurable, hence also
-$\mathcal{F}^W_{t+}$-measurable. Taking it out on both sides
-(Proposition~\ref{prop:cond-exp}(ii)) gives~($\star$).
-\end{proof}
+\why{Section~\ref{sec:why} (main.pdf, 351 lines) is a motivation chapter:
+it ends with the isometry for step processes, Lemma~\ref{lem:step-approx}
+(continuous $X$ with $\E\sup X^2 < \infty$) and the Cauchy argument, and
+says twice ``Section~\ref{sec:ito-integral} carries this out in
+general''. To build the integral there, four things are missing; the
+rest is a matter of ordering. The K\&S route for $M = W$ is
+Section~3.2.A--C with $\qv{W}_t = t$: Definition~3.2.3, formula~(2.5),
+Lemma~3.2.4, Proposition~3.2.6(b), Definition~3.2.9, Proposition~3.2.10
+without the stopping-time parts.}
 
-\subsection*{Step 2. From special $Y$ to all events}
-\begin{lemma}\label{wb:aug-all}
-For every $A \in \mathcal{F}^W_\infty$,
-$\Prob[A \mid \mathcal{F}^W_{t+}] = \Prob[A \mid \mathcal{F}^W_t]$ a.s.
-\hfill($\star\star$)
-\end{lemma}
-\begin{proof}
-Let $\mathcal{L}$ be the collection of $A \in \mathcal{F}^W_\infty$ that
-satisfy~($\star\star$), and $\mathcal{P}$ the collection of events
-$\{W_{s_1} \in O_1, \ldots, W_{s_k} \in O_k\}$ with $k \ge 1$,
-$0 \le s_1 < \dots < s_k$ and $O_i \subseteq \R$ open.
+\paragraph{What exists and stays.}
+\begin{enumerate}
+  \item 4.1 path by path (finite variation, Lebesgue--Stieltjes): keep.
+  \item 4.2 recap of Section~\ref{sec:bm-rough}: keep.
+  \item 4.3 the evaluation point ($\E S_\Pi = \lambda t$): keep; the
+        sentence ``the case $\lambda = 0$ is computed in
+        Section~\ref{sec:ito-integral}'' points to the new 4.7 instead.
+  \item 4.4 the It\^o choice: keep the three reasons, the $L^2$ view,
+        the step isometry~\eqref{eq:isometry-step},
+        Lemma~\ref{lem:step-approx} and the Cauchy paragraph as the
+        motivation; the two forward pointers to
+        Section~\ref{sec:ito-integral} become pointers to 4.5--4.6.
+  \item The definition of a simple process $\mathcal{L}_0$ and the
+        good-integrator discussion (current 4.5): the definition moves
+        up to 4.5; the Bichteler--Dellacherie part becomes the closing
+        outlook 4.8.
+\end{enumerate}
 
-\emph{$\mathcal{P}$ is a $\pi$-system generating $\mathcal{F}^W_\infty$.}
-To intersect two such events, merge the lists of times and, at a common
-time, intersect the open sets. Open sets generate $\mathcal{B}(\R)$, so the
-events $\{W_s \in O\}$ generate $\sigma(W_s)$.
+\paragraph{What is missing.}
+\begin{enumerate}
+  \item \emph{The integral of a simple process as a process in $t$},
+        $I_t(H) = \sum_i \xi_i (W_{t \wedge t_{i+1}} - W_{t \wedge t_i})$
+        (K\&S (2.5)), with its properties: $I(H) \in \mathcal{M}_2^c$,
+        linear in $H$, $\E I_t(H) = 0$, the conditional isometry
+        $\E[(I_t - I_s)^2 \mid \F_s] = \E[\int_s^t H_u^2\,\dd u \mid \F_s]$
+        (K\&S (2.16)), and $I(H)^2 - \int_0^{\cdot} H_u^2\,\dd u$ a
+        martingale. The current 4.4 proves the unconditional isometry
+        for one $t$ only.
+  \item \emph{The class of integrands and the density of simple
+        processes.} Integrands: progressively measurable $X$ with
+        $\E\int_0^T X_s^2\,\dd s < \infty$ for every $T$; norm
+        $[X]_T^2 = \E\int_0^T X_s^2\,\dd s$. Density (K\&S Lemma~3.2.4
+        and Proposition~3.2.6(b) for $W$): three steps, (a) continuous
+        bounded $X$ by left-endpoint step processes, which is
+        Lemma~\ref{lem:step-approx}; (b) bounded progressively
+        measurable $X$ by the continuous adapted averages
+        $X^{(m)}_t = m \int_{(t - 1/m) \vee 0}^{t} X_s\,\dd s$, which
+        converge to $X$ for a.e.\ $(t, \omega)$ by Lebesgue's
+        differentiation theorem; (c) unbounded $X$ by truncation
+        $X \mathbf{1}_{\{|X| \le n\}}$ and dominated convergence. Since
+        we assume progressive measurability (the notes' standing
+        convention), K\&S step~(c) of Lemma~3.2.4 and their
+        Proposition~1.1.12 are not needed. My proposal: statement in
+        Section~4, steps (b) and (c) proved in a new
+        Appendix~A subsection ``Proofs for Section~4'' (my call), step~(a)
+        cited.
+  \item \emph{Doob's maximal inequality},
+        $\E \sup_{t \le T} M_t^2 \le 4\,\E M_T^2$ for a continuous
+        square-integrable martingale (K\&S Theorem~1.3.8(iv)). It is
+        not in the notes and it is what makes the limit process
+        continuous: with $X^{(n)} \to X$, the maxima
+        $\sup_{t \le T} |I_t(X^{(n)}) - I_t(X^{(m)})|$ tend to $0$ in
+        $L^2$, a subsequence converges uniformly on $[0, T]$ almost
+        surely, and the uniform limit of continuous paths is
+        continuous. Proposal: state it in Section~\ref{sec:processes}
+        after Proposition~\ref{prop:mart-props} (a chapter change, your
+        decision), proof in Appendix~A.2 by the discrete Doob inequality
+        and right-continuity (K\&S's proof, about half a page). The
+        alternative is to cite K\&S without proof, as for the
+        Daniell--Kolmogorov theorem.
+  \item \emph{The definition and properties of $\int_0^t X_s\,\dd W_s$}
+        for the whole class: well defined (two approximating sequences
+        interlaced), $I(X) \in \mathcal{M}_2^c$, linear, mean zero,
+        conditional isometry, $I(X)^2 - \int_0^{\cdot} X_s^2\,\dd s$ a
+        martingale (all pass to the limit from item~1), and the
+        identification with the Riemann sums of 4.4 for continuous $X$.
+        No stopping times, so K\&S (2.21)--(2.24) are left out.
+\end{enumerate}
 
-\emph{$\mathcal{L}$ is a Dynkin system.} It contains $\Omega$. If
-$A \subseteq B$ are in $\mathcal{L}$, then $B \setminus A \in \mathcal{L}$,
-by linearity since $\mathbf{1}_{B \setminus A} = \mathbf{1}_B - \mathbf{1}_A$.
-If $A_k \uparrow A$ with $A_k \in \mathcal{L}$, then
-$\mathbf{1}_{A_k} \to \mathbf{1}_A$ in $L^2$, and
-Proposition~\ref{prop:cond-exp}(v) passes this to both sides.
+\paragraph{Proposed outline of Section 4.}
+Title: ``The It\^o integral for Brownian motion'' (now ``From Riemann
+sums to the It\^o integral''; your call).
+\begin{enumerate}
+  \item[4.1] Integrating path by path (as now).
+  \item[4.2] Brownian paths have infinite variation (as now).
+  \item[4.3] The evaluation point matters (as now, pointer changed).
+  \item[4.4] The It\^o choice: left endpoints and $L^2$ limits (as now,
+        pointers changed).
+  \item[4.5] \emph{Simple integrands.} Definition of $\mathcal{L}_0$
+        (moved up), $I(H)$ as a process, Proposition with the
+        properties of item~1 above, proof from
+        Propositions~\ref{prop:cond-exp} and~\ref{prop:mart-props}.
+  \item[4.6] \emph{Extension by approximation.} The class $\mathcal{L}^2_W$
+        and $[X]_T$; the density lemma (item~2); Doob's inequality
+        (item~3, wherever it ends up); the definition of the integral
+        and the Proposition of item~4; a remark that for continuous $X$
+        the integral is the $L^2$ limit of the Riemann sums of 4.4.
+  \item[4.7] \emph{Key example.} $\int_0^t W_s\,\dd W_s = \tfrac12 W_t^2
+        - \tfrac12 t$ (moved from Section~\ref{sec:ito-integral}),
+        computed from the Riemann sums with
+        $a(b - a) = \tfrac12(b^2 - a^2) - \tfrac12(b - a)^2$ and
+        Proposition~\ref{prop:bm-qv}; the $-\tfrac12 t$ is
+        \eqref{eq:dw2-dt} at work.
+  \item[4.8] \emph{Other integrators} (current 4.5 without the
+        definition of $\mathcal{L}_0$): good integrators,
+        Bichteler--Dellacherie, and the closing paragraph rewritten:
+        the main line of the notes uses $W$ only; Sections~5--6
+        (optional) repeat 4.5--4.6 for $M \in \mathcal{M}_2^c$ with
+        $\dd t$ replaced by $\dd\qv{M}_t$.
+\end{enumerate}
 
-\emph{$\mathcal{P} \subseteq \mathcal{L}$.} For open $O$ let
-$h_m(x) = \min\{1, m \operatorname{dist}(x, \R \setminus O)\}$ (with
-$h_m \equiv 1$ if $O = \R$). Each $h_m$ is continuous with values in
-$[0,1]$, and $h_m \uparrow \mathbf{1}_O$. For
-$A = \bigcap_i \{W_{s_i} \in O_i\}$ put $U_m = \prod_i h^{(i)}_m(W_{s_i})$,
-so that $U_m \uparrow \mathbf{1}_A$. The factors with $s_i \le t$ form a
-bounded $\mathcal{F}^W_t$-measurable $Z$. The rest is a bounded continuous
-function of the $W_{s_i}$ with $s_i > t$; if there is none, $U_m$ is
-$\mathcal{F}^W_t$-measurable and ($\star$) is trivial. By
-Lemma~\ref{wb:aug-key},
-$\E[U_m \mid \mathcal{F}^W_{t+}] = \E[U_m \mid \mathcal{F}^W_t]$. Moreover
-$U_m \to \mathbf{1}_A$ in $L^2$ (bounded convergence), so by
-Proposition~\ref{prop:cond-exp}(v) the two sides converge in $L^2$ to the
-two sides of ($\star\star$). $L^2$ limits are a.s.\ unique.
+\paragraph{Consequences elsewhere.}
+\begin{itemize}
+  \item Section~\ref{sec:ito-integral} becomes optional: ``The It\^o
+        integral for square-integrable martingales'', the same two
+        steps with $\dd\qv{M}$, resting on Section~\ref{sec:sq-int-props}
+        (Doob--Meyer, $\qv{M}$, the metric on $\mathcal{M}_2$); its
+        present subsections on simple integrands, isometry, extension
+        and $\int W\,\dd W$ dissolve into Section~4. To be planned when
+        Section~4 is done.
+  \item Section~\ref{sec:ito-formula} must be written for It\^o
+        processes driven by $W$ on the main line; the martingale
+        version becomes an optional remark (the dashed arrow of the
+        page).
+  \item Section~\ref{sec:sq-int-props}: the completeness of
+        $\mathcal{M}_2$ (its last subsection) is no longer needed by
+        Section~4, which works on $[0, T]$ with Doob's inequality; it
+        stays for Section~6.
+  \item Section~\ref{sec:processes}: Doob's maximal inequality (item~3)
+        and, possibly, one sentence in the martingale subsection that
+        the ``discrete stochastic integral'' is the model for 4.5.
+\end{itemize}
 
-By the Dynkin System Theorem \cite[Theorem~2.1.3]{KS},
-$\mathcal{F}^W_\infty = \sigma(\mathcal{P}) \subseteq \mathcal{L}$.
-\end{proof}
+\paragraph{Decisions needed before drafting text.}
+\begin{enumerate}
+  \item The reading-guide page as in part~A (apply, or change the
+        wording or layout).
+  \item The outline 4.1--4.8 and the new title.
+  \item Doob's maximal inequality: stated in Section~2 with proof in
+        the appendix, or cited from K\&S without proof.
+  \item The density lemma: steps (b), (c) in the appendix (my default)
+        or in the text.
+\end{enumerate}
+The Checker is reading the present Section~4 in parallel; its findings
+will be added as a second entry.
 
-\subsection*{Step 3. The augmented filtration is right-continuous}
-\emph{(3a) $\mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$.} Let
-$A \in \mathcal{F}^W_{t+}$. Then $\Prob[A \mid \mathcal{F}^W_{t+}] = \mathbf{1}_A$,
-so by ($\star\star$) we have $\mathbf{1}_A = Y$ a.s., where $Y$ is an
-$\mathcal{F}^W_t$-measurable version of $\Prob[A \mid \mathcal{F}^W_t]$.
-Put $B = \{Y = 1\} \in \mathcal{F}^W_t$. Then
-$A \triangle B \subseteq \{\mathbf{1}_A \ne Y\}$, so
-$A \triangle B \in \mathcal{N}$, and $A \in \mathcal{G}_t$ by Step~0. In
-words: whatever can be decided an instant after $t$ agrees, up to a null
-set, with something decided at time $t$.
+% ===============================================================
+\section{Section 4 as it stands: the Checker's findings}
+\label{wb:ch4-checker}
 
-\emph{(3b) $\mathcal{G}_{t+} \subseteq \mathcal{G}_t$.} Let
-$A \in \mathcal{G}_{t+} = \bigcap_n \mathcal{G}_{t+1/n}$. By Step~0 there
-are $B_n \in \mathcal{F}^W_{t+1/n}$ with $A \triangle B_n \in \mathcal{N}$.
-Let
-\[
-  B = \bigcap_{m \ge 1} \bigcup_{n \ge m} B_n
-  \qquad (\omega \in B_n \text{ for infinitely many } n).
-\]
-The unions decrease in $m$, so $B = \bigcap_{m \ge M} \bigcup_{n \ge m} B_n$
-for every $M$. This only uses $B_n$ with $n \ge M$, all in
-$\mathcal{F}^W_{t+1/M}$. Hence $B \in \mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$
-by (3a). Also $A \triangle B \subseteq \bigcup_n (A \triangle B_n) \in \mathcal{N}$:
-a point of $B \setminus A$ lies in some $B_n \setminus A$, and a point of
-$A \setminus B$ lies outside $B_n$ for large $n$, so in $A \setminus B_n$.
-Therefore $A = B \triangle (A \triangle B) \in \mathcal{G}_t$.
+The Checker read Section~\ref{sec:why} against the plan of
+Section~\ref{wb:reading-guide}, part~B. Nothing is edited. Three
+groups: what to fix in the present text when it is rewritten, what
+ties Section~4 to Sections~5--6, and what the full construction still
+lacks. My comments are in \emph{Change} lines.
 
-Since always $\mathcal{G}_t \subseteq \mathcal{G}_{t+}$, we get
-$\mathcal{G}_{t+} = \mathcal{G}_t$ for every $t \ge 0$
-\cite[Proposition~2.7.7]{KS}.
+\subsection*{1. In the present text}
+\begin{enumerate}
+  \item[M1] The Cauchy argument (4.4, last paragraph) proves a limit
+        along one sequence of partitions, not that all sequences give
+        the same limit (one line: interleave two sequences, K\&S
+        p.~139); it gives an $L^2$ class for each $t$, no process, so
+        no continuity and no martingale property; and it covers only
+        continuous $X$ with $\E\sup X^2 < \infty$.
+  \item[m2] 4.4, items 2--3 and \eqref{eq:sum-second-moment}: the class
+        of $X$ (progressively measurable, $\E X_{t_i}^2 < \infty$) is
+        first named after the computation; state it at the start.
+  \item[m3] 4.4, item 2 (``it produces a martingale''): $S_\Pi$ is one
+        random variable; the martingale is
+        $t \mapsto \sum_i X_{t_i}(W_{t \wedge t_{i+1}} - W_{t \wedge t_i})$,
+        and the proof (three cases for the position of $s$) is missing.
+  \item[m4] Lemma~\ref{lem:step-approx} needs ``adapted'' in the
+        hypothesis (it is what makes $X^\Pi_{t_i}$ $\F_{t_i}$-measurable).
+  \item[m5] 4.1: ``$V_t(x) < \infty$ gives a signed measure $\dd x$''
+        needs $x$ right-continuous; ``continuous'' settles it on our
+        path.
+  \item[m6] 4.5, the citation \cite[p.~131]{KS} supports the extension
+        to continuous local martingales by localization, not ``general
+        integrators''; narrow the sentence or cite a semimartingale text.
+\end{enumerate}
+\why{All six are absorbed by the outline 4.4--4.8: M1 and m3 are what
+4.5--4.6 add; m2, m4, m5, m6 are one-line edits in the kept text.}
 
-\subsection*{Step 4. $W$ is a Brownian motion for $\{\mathcal{G}_t\}$}
-Continuity, $W_0 = 0$ a.s.\ and the laws of the increments do not involve
-the filtration. $W$ is adapted, since $\mathcal{F}^W_t \subseteq \mathcal{G}_t$.
-For independence, let $s < t$, $A \in \mathcal{G}_s$ and $\Gamma$ Borel. By
-Step~0 there is $B \in \mathcal{F}^W_s$ with $A \triangle B \in \mathcal{N}$.
-The events $A \cap \{W_t - W_s \in \Gamma\}$ and
-$B \cap \{W_t - W_s \in \Gamma\}$ differ by a subset of $A \triangle B$, so
-\[
-  \Prob(A \cap \{W_t - W_s \in \Gamma\})
-  = \Prob(B \cap \{W_t - W_s \in \Gamma\})
-  = \Prob(B)\, \Prob(W_t - W_s \in \Gamma)
-  = \Prob(A)\, \Prob(W_t - W_s \in \Gamma) .
-\]
-So $W_t - W_s$ is independent of $\mathcal{G}_s$ \cite[Theorem~2.7.9]{KS}.
+\subsection*{2. Ties to Sections 5 and 6}
+Inside Section~4: the pointer to Section~\ref{sec:ito-integral} for
+$\lambda = 0$ (4.3), two pointers in 4.4, $\qv{M}$ and a pointer in 4.5,
+``local martingale'' and ``semimartingale'' (defined nowhere), and the
+scope sentence ``in these notes we consider only integrators in
+$\mathcal{M}_2^c$''. Incoming: Section~\ref{sec:sq-int-props} cites
+\ref{sec:good-integrators}, \ref{sec:ito-choice},
+\eqref{eq:sum-second-moment}, \eqref{eq:isometry-step}, and says that
+$\mathcal{M}_2$ ``is the space in which the It\^o integral is
+constructed''. On the main line outside Section~4: Section~2 mentions
+$\qv{X}$ and ``the whole construction of Section~\ref{sec:ito-integral}'';
+Section~3.5 cites \ref{sec:sq-int-props} for $\qv{W}_t = t$; Sections~7
+and~8 cite \ref{sec:ito-integral}; Borel--Cantelli is first cited in 3.4,
+which the main line skips.
+\why{A list for the Worker once the outline is accepted; none of it
+needs a decision.}
 
-\subsection*{Step 5. Conclusion}
-$\mathcal{N} \subseteq \mathcal{G}_0$ by construction, and $\{\mathcal{G}_t\}$
-is right-continuous by Step~3. So $\{\mathcal{G}_t\}$ satisfies the usual
-conditions (Definition~\ref{def:usual}), and $\{W_t, \mathcal{G}_t\}$ is a
-Brownian motion on it, as our standing assumptions require.
+\subsection*{3. What the construction lacks, and a correction to part B}
+\begin{itemize}
+  \item \emph{Density of simple processes:} only the write-up of step
+        (b) is new (bounded progressively measurable $X$, averages
+        $X^{(m)}$, Lebesgue differentiation, already cited from
+        Billingsley in 3.5); step (a) is Lemma~\ref{lem:step-approx},
+        truncation is trivial, and taking integrands progressively
+        measurable avoids K\&S Prop.~1.1.12 altogether.
+  \item \emph{Continuity of the limit:} in K\&S it comes from the
+        completeness of $\mathcal{M}_2$ (Prop.~1.5.23), not from
+        Prop.~3.2.10 as part~B said. On the Brownian line it comes from
+        a maximal inequality: $\Prob[\sup_{t \le T} |M_t| \ge \lambda]
+        \le \E M_T^2/\lambda^2$ or $\E \sup_{t \le T} M_t^2 \le 4\,\E M_T^2$
+        for a continuous square-integrable martingale (K\&S
+        Thm.~1.3.8). Its discrete proof can avoid stopping times with
+        the disjoint first-passage events
+        $A_k = \{Y_k \ge \lambda,\ Y_j < \lambda \text{ for } j < k\}$,
+        then dyadic times and continuity. With it: simple integrals are
+        continuous martingales; a fast subsequence converges uniformly
+        on $[0, T]$ a.s.\ (Borel--Cantelli); the limit is adapted by
+        the usual conditions and unique up to indistinguishability
+        (Lemma~\ref{lem:mod-indist}); $T = 1, 2, \ldots$ diagonally.
+        Neither the completeness of $\mathcal{M}_2$ nor K\&S
+        Thm.~1.3.13 is needed.
+  \item \emph{Martingale properties of the limit:} the conditional
+        isometry for simple $X$ follows from
+        Propositions~\ref{prop:cond-exp} and~\ref{prop:bm-elementary}(iii);
+        for the limit, test against $\mathbf{1}_A$, $A \in \F_s$ (K\&S
+        (2.20)), which needs only $L^1$ convergence of $I_t(X^n)^2$ and
+        of $\int_s^t (X^n)^2$; $\int_0^t X^2$ is $\F_t$-measurable by
+        the Fubini remark of Section~2.
+  \item Completeness of $L^2(\Omega)$ (Riesz--Fischer) is used in 4.4 and
+        cited nowhere; cite Billingsley.
+\end{itemize}
+\why{So part~B, item~3 is corrected: Doob's inequality is the one new
+theorem, and its proof fits the conventions (no stopping times).}
 
-A consequence is \emph{Blumenthal's zero--one law}
-\cite[Theorem~2.7.17]{KS}: every event of $\mathcal{F}^W_{0+}$ has
-probability $0$ or $1$. It follows from (3a) at $t = 0$, because
-$\mathcal{F}^W_0 = \sigma(W_0)$ and $W_0 = 0$ a.s. One application is that
-Brownian motion changes sign infinitely often in every interval
-$[0, \delta]$ \cite[Problem~2.7.18]{KS}.
-
-\begin{remark}
-K\&S state Proposition~2.7.7 for strong Markov processes, but the proof
-applies the strong Markov property only at a constant time $s$, where it
-is the ordinary Markov property~(M). Of Brownian motion the proof uses only
-(F1) and continuous paths. The same proof works in $\R^d$ with open sets of
-$\R^d$.
-\end{remark}
+\subsection*{4. A decision that reaches Sections 7 and 8}
+It\^o's formula needs $\int_0^t f'(X_s)\,\dd W_s$, and
+$\E\int_0^t f'(X_s)^2\,\dd s < \infty$ can fail for a general
+$f \in C^2$. K\&S pass to integrands with
+$\Prob[\int_0^t X_s^2\,\dd s < \infty] = 1$ by localization with
+stopping times (\S3.2.D), which the conventions exclude. The
+alternative, which keeps the conventions: the integrand class of
+Section~4 stays $\E\int_0^T X_s^2\,\dd s < \infty$, and Sections~7
+and~8 assume $f$ with bounded or polynomially bounded derivatives and
+moment bounds on the Langevin solution.
+\why{This is the fifth decision for part~B: keep the $L^2$ class and
+restrict $f$ in Sections~7--8 (my recommendation, it matches ``no
+stopping times''), or admit stopping times for localization later.}
 
 % ===============================================================
 %  New entries go here, one \section each.

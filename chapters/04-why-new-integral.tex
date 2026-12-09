@@ -29,12 +29,12 @@ For a function $x\colon [0,t] \to \R$ and a partition
 $\Pi = \{t_0, t_1, \ldots, t_n\}$ of $[0,t]$ with
 $0 = t_0 < t_1 < \dots < t_n = t$ and mesh
 $\|\Pi\| = \max_i (t_{i+1} - t_i)$, the \emph{total variation} of $x$ on
-$[0,t]$ is
+$[0,t]$ (Section~\ref{sec:bm-rough}) is
 \[
-  V(x) \triangleq \sup_{\Pi} \sum_{i=0}^{n-1}
+  V_t(x) \triangleq \sup_{\Pi} \sum_{i=0}^{n-1}
   \bigl|x(t_{i+1}) - x(t_i)\bigr| ,
 \]
-the total distance travelled by $x$ up and down. If $V(x) < \infty$,
+the total distance travelled by $x$ up and down. If $V_t(x) < \infty$,
 then $x$ defines a signed measure $\dd x$ on $[0,t]$, and the
 Lebesgue--Stieltjes integral $\int_0^t f(s)\dd x(s)$ exists for every
 bounded measurable $f$; for continuous $f$ it is the limit of the
@@ -54,66 +54,16 @@ the drift part of an SDE.
 \subsection{Brownian paths have infinite variation}
 \label{sec:bm-variation}
 
-Brownian motion is studied in Section~\ref{sec:bm}; here we only use
-that $W$ is continuous, $W_0 = 0$, and that for $s < u$ the increment
-$W_u - W_s$ is independent of $\F_s$ and normally distributed with mean
-$0$ and variance $u - s$. For a partition $\Pi$ of $[0,t]$ write
-$\Delta W_i = W_{t_{i+1}} - W_{t_i}$ and $\Delta t_i = t_{i+1} - t_i$.
-
-\begin{proposition}
-\label{prop:bm-qv}
-As $\|\Pi\| \to 0$,
-\[
-  \sum_{i=0}^{n-1} (\Delta W_i)^2 \;\longrightarrow\; t
-  \qquad \text{in } L^2 .
-\]
-\end{proposition}
-
-\begin{proof}
-The $\Delta W_i$ are independent with $\Delta W_i \sim N(0, \Delta t_i)$,
-so $\E(\Delta W_i)^2 = \Delta t_i$ and, since $\E Z^4 = 3\sigma^4$ for
-$Z \sim N(0, \sigma^2)$, $\operatorname{Var}(\Delta W_i)^2
-= 2(\Delta t_i)^2$. Hence the sum has mean $\sum_i \Delta t_i = t$ and
-variance
-\[
-  \sum_{i=0}^{n-1} 2(\Delta t_i)^2 \le 2t\,\|\Pi\| \longrightarrow 0,
-\]
-which is exactly $\E\bigl[\bigl(\sum_i (\Delta W_i)^2 - t\bigr)^2\bigr]
-\to 0$.
-\end{proof}
-
-\begin{corollary}
-\label{cor:bm-inf-var}
-Almost every path of $W$ has infinite total variation on $[0,t]$, for
-every $t > 0$.
-\end{corollary}
-
-\begin{proof}
-For every partition,
-\[
-  \sum_i (\Delta W_i)^2 \le \max_i |\Delta W_i| \cdot \sum_i |\Delta W_i|
-  \le \max_i |\Delta W_i| \cdot V\bigl(W(\omega)\bigr).
-\]
-Take partitions with $\|\Pi\| \to 0$. By
-Proposition~\ref{prop:bm-qv}, along a subsequence the left side tends to
-$t > 0$ almost surely, while $\max_i |\Delta W_i| \to 0$ because the
-paths are uniformly continuous on $[0,t]$. This is only possible if
-$V\bigl(W(\omega)\bigr) = \infty$.
-\end{proof}
-
-The intuition is a matter of scaling. Cut $[0,t]$ into $n$ pieces of
-length $\Delta t = t/n$. Each increment has size about
-$\sqrt{\Delta t}$, so
-\[
-  \sum_i |\Delta W_i| \approx n\sqrt{\Delta t} = \frac{t}{\sqrt{\Delta t}}
-  \to \infty,
-  \qquad
-  \sum_i (\Delta W_i)^2 \approx n\,\Delta t = t .
-\]
-
-Consequently, integrals $\int_0^t X_s \dd W_s$ cannot be defined path by
-path as ordinary Lebesgue--Stieltjes integrals. We need a different
-definition.
+Section~\ref{sec:bm-rough} showed two things about the paths of a
+Brownian motion $W$, both consequences of the fact that an increment
+over a time step $\Delta t$ has size $\sqrt{\Delta t}$: as the mesh of a
+partition of $[0, t]$ goes to zero, the sum of the squared increments
+converges to $t$ in $L^2$ (Proposition~\ref{prop:bm-qv}), while almost
+every path has infinite total variation on $[0, t]$
+(Corollary~\ref{cor:bm-inf-var}). Consequently, integrals
+$\int_0^t X_s \dd W_s$ cannot be defined path by path as ordinary
+Lebesgue--Stieltjes integrals: there is no measure $\dd W_s(\omega)$.
+We need a different definition.
 
 % ---------------------------------------------------------------
 \subsection{The evaluation point matters}

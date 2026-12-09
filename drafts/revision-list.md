@@ -810,3 +810,78 @@ Round 2 (Checker): O-a lead-in sentence order, O-b 'almost surely
 uniformly' — applied 2026-12-05. Section 3.4 closed.
 
 Status: done
+
+## 49. In-text K&S Problem pointers removed — [you]
+
+Resolution (2026-12-09): In-text K&S Problem pointers removed where an
+appendix lemma proves the fact (02:51, 03:553) — applied 2026-12-09.
+
+Status: done
+
+## 50. Section 3.5 written — [you]
+
+Resolution (2026-12-09): Section 3.5 written: scaling heuristic
+(`eq:scaling`), `prop:bm-qv` and `cor:bm-inf-var` moved from 4.2 with
+proofs, $(\dd W)^2 = \dd t$ (`eq:dw2-dt`), `thm:bm-nowhere-diff` stated
+with proof pointer to Evans 3.4.2 / K&S 2.9.18, meaning remark; 4.2
+reduced to a recap; 5:340 now cites `sec:bm-def`. Applied 2026-12-09.
+
+Round 1 (Checker): M1–M4, O1–O8 applied 2026-12-09; M5 dropped, the
+Langevin equation is not mentioned in 3.5 (user: that idea belongs to
+Section 1).
+
+Round 2 (Checker): closed; O-a–O-e applied 2026-12-09.
+
+Lévy's modulus of continuity added as `thm:levy-modulus` at the end of
+3.5 (user request), 2026-12-09; Checker rounds 1–6 closed, 2026-12-09.
+
+Round 3 (Checker): closed; O-1, O-3, O-4, O-5 (variant), O-7 applied,
+O-2 moot, O-6 left; closing remark rewritten without the Lévy sentence
+(user), one-sided-form sentence after the proof of `thm:bm-nowhere-diff`
+removed (user), 2026-12-09.
+
+Round 4 (Checker): M1 scaling clause and O1 applied, O2 left, 2026-12-09.
+
+Round 5 (Checker): closed, 2026-12-09.
+
+Round 6: modulus constant reworded as (1 ± ε) g to free the letter c for
+the scaling clause (clause later removed), 2026-12-09.
+
+User revision 2026-12-09 (evening): scaling/shift sentence removed from
+the end of 3.5 and ', on any interval,' dropped from the final sentence;
+the every-interval extension moves to a planned optional section on
+Lévy's modulus (item 51).
+
+User revision 2, 2026-12-09: Lemma lem:bm-scaling (Brownian scaling, K&S
+Lemma 2.9.4) with proof and the magnifying-glass paragraph added before
+the pointwise Hölder definition in 3.5 (scratch wb:ch3-6-levy block A;
+the fixed-time argument was dropped at the user's request). Theorem
+numbers in 3.5 shift by one.
+
+Round 7 (Checker, scaling lemma): m1 usual-conditions clause in the
+proof, O1 magnifying-glass sentence made accurate, O2 header cites
+Lemma 2.9.4(i); O3 (every-[0,c] clause after Thm 3.19) not applied,
+reserved for item 51; 2026-12-09; O1 (proof split into two sentences)
+applied afterwards.
+
+Status: done (pending commit)
+
+## 51. Optional Section 3.6: Lévy's modulus of continuity (dropped)
+
+Status: dropped by the user 2026-12-09 ('what we have in 3.5 is fine');
+the draft (uniform-bound reading, lower-half proof, every-interval
+extension, LIL remark) is archived in
+drafts/scratch-dropped-entries-2026-12-09.tex by Scratch. The
+every-interval extension of Thm 3.19 is therefore not in the notes; 3.5
+states it on [0,1] only.
+
+Content: new optional subsection `sec:levy-modulus` between 3.5 and the
+planned Wiener-measure section; Theorem 3.19 read as a uniform bound
+(1 ± ε) g; proof of the lower half (Borel–Cantelli on a geometric grid,
+needs a lower Gaussian tail bound as Lemma A.3.4(e)); extension to every
+interval via `lem:bm-scaling` (Lemma 3.17, in 3.5 since item 50) and a
+shift, √c g(δ/c) ~ g(δ), countably many rational intervals; optional
+remark on the law of the iterated logarithm. (Scaling lemma and
+magnifying-glass picture moved into 3.5 under item 50; fixed-time
+argument dropped by the user.) PLAN comments 3.6–3.8 would become
+3.7–3.9.
