@@ -920,7 +920,7 @@ Section 5; further changes to follow (Checker report on Section 5).
 
 ## 56. Section 5 made optional: S0–S10 (S9 by option (a), S10(b) deferred to the reading-guide page)
 
-Status: applied 2026-12-11; Checker: closed 2026-12-12 (rounds 1–10: S0–S10, F1–F7, G1–G6, H1–H3, J1, K1–K4, L1–L2, M1–M4, N1–N2).
+Status: applied 2026-12-11; Checker: closed 2026-12-12 (rounds 1–10: S0–S10, F1–F7, G1–G6, H1–H3, J1, K1–K4, L1–L2, M1–M4, N1–N2); committed e0b4d44 2026-12-13.
 G1–G6: 'clock' replaced by 'growth part of M²' throughout (user decision 2026-12-12).
 J1: 4.5 first paragraph shortened to the idea of ⟨M⟩ (user, 2026-12-12) (J1 supersedes H2–H3 in 4.5; H1 in Section 5 stands).
 K1, K2, K4 applied (round 5).
@@ -946,6 +946,6 @@ numbers in Section 5 after 5.1 shift by one; main.pdf now 45 pages.
 
 ## 57. Proposition 5.11 (prop:m2-complete): full proof
 
-Status: applied 2026-12-12; Checker: closed 2026-12-12.
+Status: applied 2026-12-12; Checker: closed 2026-12-12; committed edf810b 2026-12-13.
 
 Content: Proposition 5.11 (prop:m2-complete): full proof in place of the idea of proof; vector-space clause in the 5.6 opening (user, 2026-12-12).
