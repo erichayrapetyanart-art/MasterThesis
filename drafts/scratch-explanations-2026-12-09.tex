@@ -389,3 +389,227 @@ is H\"older-continuous with exponent $1/2$ on any interval: it would be
 on a rational $J' \subseteq I$, and there the limit $1$ of the maximum
 over $g(\delta)$ rules out a bound $K\sqrt{\delta}$. (For the modulus
 itself, see Section~\ref{wb:levy-modulus-explained}.)
+
+% Archived from scratch.tex 2026-12-12: explanation only, the notes do not use the word clock
+
+% ===============================================================
+\section{Why the quadratic variation is a clock}
+\label{wb:clock-explained}
+
+\question{``We introduce $\qv{M}$ in Section~\ref{sec:good-integrators}
+as a clock. From K\&S I read $\qv{M}$ as the growth part of $M^2$. How
+do they justify calling it a clock?''}
+
+\answer{\begin{itemize}
+  \item ``Growth part of $M^2$'' and ``clock'' are the same object, seen
+        from two sides. $M^2$ grows exactly by the accumulated conditional
+        variance of $M$. Variance is what Brownian motion uses up at
+        rate~$1$ per unit of time.
+  \item K\&S never use the word ``clock''. Their justification is the
+        time-change theorem of Dambis--Dubins--Schwarz
+        \cite[Theorem~3.4.6]{KS}. If $\qv{M}_\infty = \infty$, then
+        $M_t = B_{\qv{M}_t}$ for some Brownian motion~$B$. So $M$ is a
+        Brownian motion run on the clock~$\qv{M}$.
+\end{itemize}}
+
+\subsection*{1. Growth of \texorpdfstring{$M^2$}{M\^{}2} = accumulated conditional variance}
+
+For $M \in \mathcal{M}_2^c$ (Definition~\ref{def:sq-int}),
+Proposition~\ref{prop:mart-props}(iv) and
+Theorem~\ref{thm:qv-summary}(ii) give
+\[
+  \E\bigl[M_t^2 - M_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(M_t - M_s)^2 \bigm| \F_s\bigr]
+  = \E\bigl[\qv{M}_t - \qv{M}_s \bigm| \F_s\bigr] ,
+  \qquad 0 \le s \le t .
+\]
+\begin{itemize}
+  \item The first equality says that the growth of $M^2$ is the
+        conditional variance of the increment.
+  \item The second says that $\qv{M}$ is the nondecreasing, continuous,
+        adapted process that books exactly this growth. That is K\&S's
+        reading: $\qv{M}$ is the Doob--Meyer compensator of~$M^2$.
+\end{itemize}
+In the discrete picture (Section~\ref{sec:doob-discrete}) the
+compensator is literally
+\[
+  A_n = \sum_{k=1}^{n} \E\bigl[(M_k - M_{k-1})^2 \bigm| \F_{k-1}\bigr] ,
+\]
+the variance ``spent'' step by step. For $W$,
+$\operatorname{Var}(W_t - W_s) = t - s$ and $\qv{W}_t = t$
+(Theorem~\ref{thm:qv-summary}(iv)): variance is spent at rate~$1$, so
+calendar time and spent variance coincide.
+
+\emph{Heuristic.} $\qv{M}_t$ is the amount of Brownian time that $M$
+has used up by calendar time~$t$. Where $\qv{M}$ is flat, $M$ uses no
+variance and should not move. Where $\qv{M}$ is steep, $M$ moves like a
+Brownian motion run fast.
+
+\subsection*{2. The theorem that makes the heuristic literal}
+
+\begin{theorem}[{Dambis (1965), Dubins--Schwarz (1965); \cite[Theorem~3.4.6]{KS}}]
+Let $M$ be a continuous local martingale ($M \in \mathcal{M}^{c,\mathrm{loc}}$
+in K\&S; in particular $M \in \mathcal{M}_2^c$), and assume
+$\lim_{t \to \infty} \qv{M}_t = \infty$ a.s. Put
+\[
+  T(s) \triangleq \inf\{ t \ge 0 : \qv{M}_t > s \} , \qquad
+  B_s \triangleq M_{T(s)} , \qquad
+  \mathcal{G}_s \triangleq \F_{T(s)} , \qquad 0 \le s < \infty .
+\]
+Then $B$ is a standard Brownian motion for $\{\mathcal{G}_s\}$, and
+almost surely
+\[
+  M_t = B_{\qv{M}_t} , \qquad 0 \le t < \infty .
+\]
+\end{theorem}
+
+Each $T(s)$ is a stopping time and $\mathcal{G}_s$ is a stopped
+$\sigma$-field. This is why the notes cite the theorem and do not prove
+it: they use no stopping times.
+
+\paragraph{Proof idea.} The following are the steps of the proof, not a
+full proof.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{$T$ is the inverse of the clock:}
+        $\qv{M}_{T(s)} = s$ \cite[Problem~3.4.5(ii)]{KS}. Here $T$ is
+        nondecreasing and right-continuous, and it jumps exactly across
+        the flat pieces of~$\qv{M}$.
+  \item \emph{Martingale with the right variance.} For $s_1 < s_2$,
+        optional sampling \cite[Theorem~1.3.22]{KS} applied to $M$
+        stopped at $T(s_2)$ gives
+        \begin{gather*}
+          \E\bigl[B_{s_2} - B_{s_1} \bigm| \mathcal{G}_{s_1}\bigr] = 0 , \\
+          \E\bigl[(B_{s_2} - B_{s_1})^2 \bigm| \mathcal{G}_{s_1}\bigr]
+          = \E\bigl[\qv{M}_{T(s_2)} - \qv{M}_{T(s_1)} \bigm| \mathcal{G}_{s_1}\bigr]
+          = s_2 - s_1 .
+        \end{gather*}
+        So $B$ is a square-integrable martingale with $\qv{B}_s = s$.
+  \item \emph{Continuity of $B$.} This is the one delicate point. $T$
+        jumps at the flat pieces of $\qv{M}$, so $B$ is continuous only
+        because, almost surely, $M$ is constant on every interval where
+        $\qv{M}$ is constant \cite[Chapter~3, (4.18)]{KS}. This is the
+        step where ``flat clock $\Rightarrow$ $M$ still'' is proved, and
+        not just a heuristic.
+  \item \emph{L\'evy's characterization} \cite[Theorem~3.3.16]{KS}: a
+        continuous martingale $B$ with $B_0 = 0$ and $\qv{B}_s = s$ is a
+        Brownian motion.
+  \item \emph{Undo the time change:}
+        \[
+          M_t = M_{T(\qv{M}_t)} = B_{\qv{M}_t} .
+        \]
+        The first equality again uses~(c): $T(\qv{M}_t)$ is the right
+        end of the flat piece through~$t$, and $M$ has the same value
+        there.
+\end{enumerate}
+
+\emph{On the assumption.} If $\qv{M}_\infty < \infty$ with positive
+probability, $B$ is defined only up to the time $\qv{M}_\infty$, and one
+extends it with an independent Brownian motion
+\cite[Problem~3.4.7]{KS}. The clock then simply stops, and $M_t$
+converges.
+
+\subsection*{3. Two examples where the clock is visible}
+
+\paragraph{(i) Deterministic time change.} Let
+$A\colon [0, \infty) \to [0, \infty)$ be continuous and nondecreasing,
+with $A(0) = 0$. Put $M_t \triangleq W_{A(t)}$, with filtration
+$\F_t \triangleq \mathcal{F}^{W}_{A(t)}$. Then:
+\begin{itemize}
+  \item $M$ is a continuous square-integrable martingale, since $W$ is a
+        martingale at the deterministic times $A(s) \le A(t)$.
+  \item $M_t^2 - A(t) = W_{A(t)}^2 - A(t)$ is a martingale, because
+        $W_u^2 - u$ is (Proposition~\ref{prop:bm-elementary}(iii)),
+        evaluated at $u = A(t)$.
+  \item $A$ is continuous, adapted (it is deterministic) and
+        nondecreasing, with $A(0) = 0$. By the uniqueness in
+        Theorem~\ref{thm:qv-summary}(i), $\qv{M}_t = A(t)$.
+\end{itemize}
+So the clock is exactly the time change we put in. If
+$A(\infty) = \infty$, then $T(s) = \inf\{t : A(t) > s\}$ and
+$A(T(s)) = s$, so $B_s = W_{A(T(s))} = W_s$: the theorem returns the $W$
+we started from.
+
+\paragraph{(ii) Varying volatility, without the It\^o integral.} Take a
+deterministic step function $\sigma(u) = \sigma_k$ on
+$[t_k, t_{k+1})$, with $0 = t_0 < t_1 < \cdots$ and $t_k \uparrow \infty$,
+and put
+\[
+  M_t \triangleq \sum_{k} \sigma_k \bigl(W_{t \wedge t_{k+1}} - W_{t \wedge t_k}\bigr) .
+\]
+By independent increments and Proposition~\ref{prop:bm-elementary}(iii),
+$M \in \mathcal{M}_2^c$ and
+\[
+  \qv{M}_t = \sum_{k} \sigma_k^2 \bigl(t \wedge t_{k+1} - t \wedge t_k\bigr)
+  = \int_0^t \sigma(u)^2 \dd u .
+\]
+The clock runs fast where $|\sigma|$ is large and stops where
+$\sigma = 0$, and $M$ stands still there.
+Section~\ref{sec:ito-integral} gives the same formula for
+$M = \int \sigma \dd W$ with general integrands,
+$\qv{\int X \dd W}_t = \int_0^t X_u^2 \dd u$.
+
+\emph{Link to (i).} $M$ has Gaussian independent increments with
+variance $A(t) - A(s)$, where $A(t) = \int_0^t \sigma(u)^2 \dd u$. So $M$
+has the same law as $W_{A(\cdot)}$, and example~(ii) is example~(i) in
+disguise.
+
+\subsection*{4. Picture}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.15cm, y=1cm, >=Stealth]
+  % ---- dotted verticals through both panels
+  \foreach \x in {3, 5, 7}
+    \draw[densely dotted, gray] (\x, -4.4) -- (\x, -0.6) (\x, 0) -- (\x, 4.0);
+  % ---- top panel: the clock
+  \draw[->] (0, 0) -- (10.4, 0) node[right] {$t$};
+  \draw[->] (0, 0) -- (0, 4.2);
+  \node[rotate=90, anchor=south] at (-0.75, 2.0) {$s$ (Brownian time)};
+  \node[anchor=west] at (10.05, 3.8) {$\qv{M}_t$};
+  \draw[thick] plot[smooth] coordinates {(0,0) (1,0.4) (2,0.75) (3,1.1)};
+  \draw[thick] (3, 1.1) -- (5, 1.1);
+  \draw[thick] plot[smooth] coordinates {(5,1.1) (5.5,1.5) (6,2.05) (6.5,2.55) (7,3.0)};
+  \draw[thick] plot[smooth] coordinates {(7,3.0) (8,3.3) (9,3.55) (10,3.8)};
+  % level s in the steep part: T(s) = 6
+  \draw[dashed] (0, 2.05) node[left] {$s$} -- (6, 2.05) -- (6, 0)
+    node[below] {$T(s)$};
+  \fill (6, 2.05) circle (1.5pt);
+  % flat level s^*: T(s^*) = t_2
+  \draw[dashed] (0, 1.1) node[left] {$s^*$} -- (3, 1.1);
+  \draw (3, 1.1) circle (1.8pt);
+  \fill (5, 1.1) circle (1.8pt);
+  \draw[decorate, decoration={brace, amplitude=5pt}]
+    (3, 1.35) -- (5, 1.35) node[midway, above=5pt, font=\small] {$T$ jumps};
+  \draw[dashed] (5, 1.1) -- (5, 0) node[below] {$T(s^*)$};
+  % ---- bottom panel: the martingale
+  \draw[->] (0, -3.2) -- (10.4, -3.2) node[right] {$t$};
+  \draw[->] (0, -4.4) -- (0, -1.8) node[above] {$M_t$};
+  \draw[thick] plot coordinates {
+    (0,-3.2) (0.2,-3.05) (0.4,-3.25) (0.6,-3.1) (0.8,-2.9) (1.0,-3.0)
+    (1.2,-2.85) (1.4,-2.95) (1.6,-3.15) (1.8,-3.05) (2.0,-3.25) (2.2,-3.4)
+    (2.4,-3.3) (2.6,-3.45) (2.8,-3.35) (3.0,-3.5)
+    (5.0,-3.5)
+    (5.1,-3.0) (5.2,-3.3) (5.3,-2.7) (5.4,-3.1) (5.5,-2.4) (5.6,-2.9)
+    (5.7,-3.4) (5.8,-2.8) (5.9,-2.3) (6.0,-2.7) (6.1,-2.1) (6.2,-2.6)
+    (6.3,-3.2) (6.4,-3.7) (6.5,-3.3) (6.6,-3.9) (6.7,-3.5) (6.8,-4.1)
+    (6.9,-3.6) (7.0,-3.4)
+    (7.2,-3.25) (7.4,-3.45) (7.6,-3.3) (7.8,-3.15) (8.0,-3.25) (8.2,-3.05)
+    (8.4,-3.15) (8.6,-2.95) (8.8,-3.1) (9.0,-3.0) (9.2,-2.85) (9.4,-2.95)
+    (9.6,-2.8) (9.8,-2.9) (10.0,-2.75)};
+  \foreach \x/\l in {3/{t_1}, 5/{t_2}, 7/{t_3}}
+    \node[below] at (\x, -4.4) {$\l$};
+\end{tikzpicture}
+\captionof{figure}{Flat clock: $M$ stands still. Steep clock: $M$ moves
+like Brownian motion run fast. $T(s)$ is the calendar time at which the
+clock first passes~$s$.}
+\label{wb:fig-clock}
+\end{minipage}\par\medskip
+
+Figure~\ref{wb:fig-clock}, top: the clock $\qv{M}$ is flat on
+$[t_1, t_2]$, so $T$ jumps from $t_1$ to $t_2$ at the level
+$s^* = \qv{M}_{t_1}$, and $T(s^*) = t_2$. Bottom: on the same interval
+$M$ is exactly horizontal, which is step~(c) above.
+
+\paragraph{Closing remark.} This is why Section~\ref{sec:ito-integral}
+replaces $\dd t$ by $\dd\qv{M}_t$: integrating against $M$ is integrating
+against Brownian motion on $M$'s own clock. That is why the isometry norm
+is $\E\int X^2 \dd\qv{M}$.

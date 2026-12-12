@@ -943,3 +943,9 @@ in Section 7 for X = W (Lemma `lem:weighted-qv` to be cited when Section
 7 exists); S10(a) 4.5 'except for its introduction and Section 5.6';
 S0 5.6 opens with M_2, M_2^c and the submartingale property. Theorem
 numbers in Section 5 after 5.1 shift by one; main.pdf now 45 pages.
+
+## 57. Proposition 5.11 (prop:m2-complete): full proof
+
+Status: applied 2026-12-12; Checker: closed 2026-12-12.
+
+Content: Proposition 5.11 (prop:m2-complete): full proof in place of the idea of proof; vector-space clause in the 5.6 opening (user, 2026-12-12).
