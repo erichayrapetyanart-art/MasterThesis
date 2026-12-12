@@ -6,34 +6,89 @@
 \section{Square-integrable martingales}
 \label{sec:sq-int-props}
 
-Recall from Definition~\ref{def:sq-int} that $\mathcal{M}_2$ (resp.\
-$\mathcal{M}_2^c$) consists of the right-continuous (resp.\ continuous)
-square-integrable martingales starting at $0$. In
-Section~\ref{sec:good-integrators} we saw that the construction of
-Section~\ref{sec:ito-choice} carries over to such integrators once
-$\dd t$ is replaced by the increments of their quadratic variation. This
-section defines the quadratic variation, collects the properties used
-in the construction, and introduces the metric on $\mathcal{M}_2$ in
-which the construction takes place.
-
-The starting point is that $X^2$ grows on average. If $X$ is a
-square-integrable martingale, then by
+Recall from Definition~\ref{def:sq-int} that $\mathcal{M}_2$ is the
+set of right-continuous square-integrable martingales
+$X = \{X_t, \F_t;\ 0 \le t < \infty\}$ with $X_0 = 0$ a.s., and
+$\mathcal{M}_2^c$ the set of its continuous members. For
+$X \in \mathcal{M}_2$ the process $X^2$ is a submartingale, since by
 Proposition~\ref{prop:mart-props}(iv)
 \[
   \E\bigl[X_t^2 - X_s^2 \bigm| \F_s\bigr]
   = \E\bigl[(X_t - X_s)^2 \bigm| \F_s\bigr] \ge 0,
-  \qquad 0 \le s \le t,
+  \qquad 0 \le s \le t :
 \]
-so $X^2$ is a \emph{submartingale}: it is not a fair game but tends to
-grow. The idea is to split $X^2$ into a fair game and a systematic
-growth, and to call the growth the quadratic variation of $X$.
+it is not a fair game but tends to grow. Section~\ref{sec:why} ended
+with what an integrator must bring to the It\^o construction: the
+systematic part of this growth. Made precise, this is a continuous
+nondecreasing process $\qv{M}$ with $\qv{M}_0 = 0$ such that
+$M^2 - \qv{M}$ is a martingale. This section shows that every
+$M \in \mathcal{M}_2^c$ has one. The result, together with the metric
+of Section~\ref{sec:m2-metric}, is all that Section~\ref{sec:ito-integral}
+uses.
+
+\begin{theorem}[quadratic variation; established in
+  Sections~\ref{sec:doob-meyer}--\ref{sec:qv-bm}]
+\label{thm:qv-summary}
+Let $M \in \mathcal{M}_2^c$.
+\begin{enumerate}[label=(\roman*)]
+  \item There is a continuous, adapted process $\qv{M}$ with
+        $\qv{M}_0 = 0$ a.s., nondecreasing paths and $\E\qv{M}_t < \infty$
+        for every $t$, such that $M^2 - \qv{M}$ is a martingale. It is
+        unique up to indistinguishability and is called the
+        \emph{quadratic variation} of $M$.
+  \item For $0 \le s \le t$,
+        \[
+          \E\bigl[(M_t - M_s)^2 \bigm| \F_s\bigr]
+          = \E\bigl[\qv{M}_t - \qv{M}_s \bigm| \F_s\bigr] ,
+          \qquad\text{in particular}\qquad
+          \E M_t^2 = \E\qv{M}_t .
+        \]
+  \item For every $t > 0$, over partitions $0 = t_0 < t_1 < \dots < t_m = t$
+        of $[0, t]$,
+        \[
+          \sum_{k=1}^m \bigl(M_{t_k} - M_{t_{k-1}}\bigr)^2
+          \longrightarrow \qv{M}_t
+          \quad\text{in probability, as } \max_k (t_k - t_{k-1}) \to 0 .
+        \]
+  \item For a Brownian motion, $\qv{W}_t = t$.
+\end{enumerate}
+\end{theorem}
+
+Part~(i) is Definition~\ref{def:qv} with the Doob--Meyer decomposition
+(Theorem~\ref{thm:doob-meyer}), since a continuous increasing process
+is natural (Section~\ref{sec:doob-meyer}); (ii) is~\eqref{eq:qv-cond-var};
+(iii) is Theorem~\ref{thm:qv-limit}; and (iv) is Section~\ref{sec:qv-bm}:
+by Proposition~\ref{prop:bm-elementary}(iii), $W_t^2 - t$ is a
+martingale, and $t$ has all the properties required in~(i), so it is
+$\qv{W}$ by uniqueness. For $M = W$ the theorem adds to
+Section~\ref{sec:bm} only the uniqueness in~(i): (ii) is
+Proposition~\ref{prop:bm-elementary}(iii), and (iii) is
+Proposition~\ref{prop:bm-qv}, the rule $(\dd W_t)^2 = \dd t$, where the
+convergence even holds in $L^2$.
+
+The section proceeds as follows. Section~\ref{sec:doob-discrete} shows
+the idea in discrete time, where the systematic growth is the
+accumulated conditional variance; Section~\ref{sec:doob-meyer} states the
+Doob--Meyer decomposition, which does the same in continuous time;
+Section~\ref{sec:qv} defines $\qv{M}$ from it, proves (ii) and (iii),
+and explains the rule $(\dd M_t)^2 = \dd\qv{M}_t$;
+Section~\ref{sec:qv-bm} is the case of Brownian motion;
+Section~\ref{sec:cross-var} polarizes $\qv{M}$ to a cross-variation
+$\qv{M, N}$; and Section~\ref{sec:m2-metric} turns $\mathcal{M}_2$ into
+a complete metric space, which is where Section~\ref{sec:ito-integral}
+takes its limits. A reader on the main line of the notes needs only this
+introduction and Section~\ref{sec:m2-metric}: there the integrator is
+$W$, with $\qv{W}_t = t$, and Section~\ref{sec:ito-integral} can be read
+with $M = W$ throughout.
 
 % ---------------------------------------------------------------
 \subsection{The discrete case: Doob decomposition}
 \label{sec:doob-discrete}
 
-In discrete time the split is elementary, and it shows what to expect in
-continuous time. Let $\{Y_n, \F_n;\ n = 0, 1, \ldots\}$ be a
+The idea is to split the submartingale $X^2$ into a fair game and a
+systematic growth, and to call the growth the quadratic variation of
+$X$. In discrete time the split is elementary, and it shows what to
+expect in continuous time. Let $\{Y_n, \F_n;\ n = 0, 1, \ldots\}$ be a
 submartingale. Each step of $Y$ can be written as
 \[
   Y_{k+1} - Y_k
@@ -151,11 +206,12 @@ $A$ are continuous.
 \end{theorem}
 
 This is the special case of these two theorems that we need: Karatzas
-and Shreve \cite{KS} prove
-the decomposition for a larger class of submartingales,
-which contains all nonnegative ones \cite[Problems~1.4.9 and
-1.4.13]{KS}. The proof is long and we do not reproduce it; the discrete
-Doob decomposition above is the right picture to keep in mind.
+and Shreve \cite{KS} prove the decomposition for a larger class of
+submartingales, which contains all nonnegative ones
+\cite[Problem~1.4.9]{KS}; for the continuity of $A$ when $Y$ is
+continuous see \cite[Theorem~1.4.14 and Problem~1.4.13]{KS}. The proof
+is long and we do not reproduce it; the discrete Doob decomposition
+above is the right picture to keep in mind.
 
 % ---------------------------------------------------------------
 \subsection{Quadratic variation}
@@ -186,8 +242,7 @@ Proposition~\ref{prop:mart-props}(iv) gives
 \end{equation}
 and in particular $\E X_t^2 = \E\qv{X}_t$. The conditional variance of an
 increment of $X$ is the expected increase of $\qv{X}$: the quadratic
-variation measures how much randomness $X$ has accumulated, a kind of
-internal clock of $X$.
+variation measures how much randomness $X$ has accumulated.
 
 The discrete stochastic integral fits this picture. For the martingale
 transform $M$ of Proposition~\ref{prop:mart-transform},
@@ -250,7 +305,7 @@ indistinguishable from $0$.
 Theorem~\ref{thm:qv-limit} and Corollary~\ref{cor:mart-bv} together
 single out $p = 2$ among the $p$-th variations
 $V_t^{(p)}(\Pi) = \sum_k |X_{t_k} - X_{t_{k-1}}|^p$ of a continuous
-square-integrable martingale $X$. The first variation is infinite (on
+square-integrable martingale $X$ \cite[Problem~1.5.11]{KS}. The first variation is infinite (on
 some interval, with positive probability) unless $X$ is
 indistinguishable from $0$. Every higher variation vanishes: for
 $p > 2$,
@@ -307,7 +362,9 @@ built from its values on intervals.
     the value $g_{a_{i-1}}$ on $[a_{i-1}, a_i)$ for a grid of mesh
     $t/n$. Replacing $g$ by $g^{(n)}$ changes the sum by at most
     $\delta_n \sum_k (\Delta_k X)^2$ and the integral by at most
-    $\delta_n \qv{X}_t$, both small uniformly in the partition.
+    $\delta_n \qv{X}_t$, both small in probability, uniformly over
+    partitions of small mesh, since $\sum_k (\Delta_k X)^2$ converges in
+    probability.
 \end{itemize}
 Hence, for every process $g$ with continuous paths,
 \[
@@ -328,8 +385,11 @@ $\dd\qv{X}_t$. It is not an equality between actual objects
 increment, whose error is as large as $\Delta\qv{X}$. The approximation
 has to be uniform: the sums only sample $g$ at the points $t_{k-1}$, like
 Riemann sums, and for $g = \mathbf{1}_{\Q}$ and partitions with rational
-points the left side tends to $\qv{X}_t$ while the right side is $0$. The rule is the heart of It\^o's formula, where the weights are
-$\tfrac12 f''(X_{t_{k-1}})$ (Section~\ref{sec:ito-formula}).
+points the left side tends to $\qv{X}_t$ while the right side is $0$.
+The rule is the heart of It\^o's formula, where the weights are
+$\tfrac12 f''(X_{t_{k-1}})$; for $X = W$ and continuous adapted $g$
+it is proved there in full, by a direct second-moment computation
+(Section~\ref{sec:ito-formula}).
 
 % ---------------------------------------------------------------
 \subsection{Brownian motion: \texorpdfstring{$\qv{W}_t = t$}{<W>\textunderscore t = t}}
@@ -337,42 +397,20 @@ $\tfrac12 f''(X_{t_{k-1}})$ (Section~\ref{sec:ito-formula}).
 
 We have in fact been using the quadratic variation of Brownian motion
 since Section~\ref{sec:bm-rough}, where it appeared as
-$\sum_i (\Delta W_i)^2 \to t$. A Brownian motion $W$
-(with the properties of Section~\ref{sec:bm-def}) belongs
-to $\mathcal{M}_2^c$: it is continuous, $W_0 = 0$,
-$\E W_t^2 = t < \infty$, and it is a martingale because its increments
-are independent of the past and have mean zero. Moreover, for
-$0 \le s \le t$,
-\[
-  \E\bigl[W_t^2 - W_s^2 \bigm| \F_s\bigr]
-  = \E\bigl[(W_t - W_s)^2 \bigm| \F_s\bigr] = t - s ,
-\]
-by Proposition~\ref{prop:mart-props}(iv) and the independence of
-$W_t - W_s$ from $\F_s$. Hence $W_t^2 - t$ is a martingale. The
-deterministic function $t$ is continuous and increasing, hence natural,
-so by the uniqueness in Definition~\ref{def:qv}
+$\sum_i (\Delta W_i)^2 \to t$. By Proposition~\ref{prop:bm-elementary}(iii),
+a Brownian motion $W$ belongs to $\mathcal{M}_2^c$ and $W_t^2 - t$ is a
+martingale. The deterministic function $t$ is continuous and
+increasing, hence natural, so by the uniqueness in
+Definition~\ref{def:qv}
 \[
   \qv{W}_t = t , \qquad 0 \le t < \infty
 \]
-\cite[p.~48]{KS}. Looking back, the following facts are exactly this
-identity, or the general results of this section specialized to
-$X = W$:
-\begin{itemize}
-  \item Proposition~\ref{prop:bm-qv}, $\sum_i (\Delta W_i)^2 \to t$, is
-        Theorem~\ref{thm:qv-limit} for $X = W$, where for Brownian motion
-        the convergence even holds in $L^2$.
-  \item In point~\ref{it:ito-size} of Section~\ref{sec:ito-choice} we
-        used $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$; this
-        is~\eqref{eq:qv-cond-var} with $\qv{W}_t = t$.
-  \item The norm $\E\int_0^t X_s^2 \dd s$ that controls the It\^o
-        integral in~\eqref{eq:sum-second-moment}
-        and~\eqref{eq:isometry-step} is
-        $\E\int_0^t X_s^2 \dd\qv{W}_s$; this is why, for a general
-        integrator $M \in \mathcal{M}_2^c$, $\dd s$ is replaced by
-        $\dd\qv{M}_s$ (Section~\ref{sec:good-integrators}).
-  \item The rule $(\dd W_t)^2 = \dd t$ on the title page is the case
-        $X = W$ of $(\dd X_t)^2 = \dd\qv{X}_t$.
-\end{itemize}
+\cite[p.~48]{KS}, as announced in Section~\ref{sec:why}: the
+conditional variance $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$ used
+there is~\eqref{eq:qv-cond-var} with $\qv{W}_t = t$, and
+Proposition~\ref{prop:bm-qv} is Theorem~\ref{thm:qv-limit} for $X = W$,
+where the convergence even holds in $L^2$. The rule $(\dd W_t)^2 = \dd t$
+on the title page is the case $X = W$ of $(\dd X_t)^2 = \dd\qv{X}_t$.
 
 % ---------------------------------------------------------------
 \subsection{Cross-variation}
@@ -410,14 +448,14 @@ adapted, continuous process $A$ of bounded variation with $A_0 = 0$ a.s.\
 such that $XY - A$ is a martingale \cite[Theorem~1.5.13]{KS}. Indeed, if
 $B$ is another such process, then $B - A = (XY - A) - (XY - B)$ is a
 continuous martingale of bounded variation starting at $0$. If it is
-square-integrable, it vanishes by Corollary~\ref{cor:mart-bv}; Karatzas
-and Shreve remove this assumption by localization. Continuity is needed here: the compensated Poisson process of
-Section~\ref{sec:good-integrators} is a nonzero martingale of bounded
-variation, so adding it to $A$ would give another candidate.
-This characterization shows that
-$\qv{\cdot,\cdot}$ behaves exactly like a scalar product.
+square-integrable, it vanishes by Corollary~\ref{cor:mart-bv}; without
+square-integrability the same conclusion holds, and the proof in
+Karatzas and Shreve removes the assumption by localization. Continuity
+is needed here, since Corollary~\ref{cor:mart-bv} concerns continuous
+martingales. This characterization shows that $\qv{\cdot,\cdot}$
+behaves exactly like a scalar product.
 
-\begin{proposition}[{\cite[Problem~1.5.7]{KS}}]
+\begin{proposition}[{\cite[Problem~1.5.7 and p.~31]{KS}}]
 \label{prop:cross-var-props}
 For $X, Y, Z \in \mathcal{M}_2$ and $\alpha, \beta \in \R$, almost surely
 for all $t \ge 0$:
@@ -509,15 +547,10 @@ conditionally uncorrelated given $\F_s$ \cite[Remark~1.5.6]{KS}.
 \subsection{The metric structure of \texorpdfstring{$\mathcal{M}_2$}{M2}}
 \label{sec:m2-metric}
 
-Recall (Definition~\ref{def:sq-int}) that $\mathcal{M}_2$ is the set of
-right-continuous square-integrable martingales $X$ with $X_0 = 0$, and
-$\mathcal{M}_2^c$ its continuous members; a reader arriving here from
-Section~\ref{sec:why} may keep $X = W$ in mind, which belongs to
-$\mathcal{M}_2^c$ by Proposition~\ref{prop:bm-elementary}(iii).
-By Definition~\ref{def:sq-int}, every $X \in \mathcal{M}_2$ satisfies
-$\E X_t^2 < \infty$, so for each fixed $t$ the random variable $X_t$ has a
-finite $L^2$ norm. Following \cite[Section~1.5]{KS}, we combine these
-norms, one for each time, into a distance between whole processes.
+Every $X \in \mathcal{M}_2$ satisfies $\E X_t^2 < \infty$, so for each
+fixed $t$ the random variable $X_t$ has a finite $L^2$ norm. Following
+\cite[Section~1.5]{KS}, we combine these norms, one for each time, into
+a distance between whole processes.
 
 \begin{definition}[{\cite[Definition~1.5.22]{KS}}]
 \label{def:m2-metric}
@@ -532,7 +565,9 @@ The distance between $X, Y \in \mathcal{M}_2$ is $\|X - Y\|$.
 The main points are the following.
 \begin{enumerate}[label=(\alph*)]
   \item\label{m2:monotone} \emph{$\|X\|_t$ is nondecreasing in $t$,}
-        because $X^2$ is a submartingale. By Section~\ref{sec:qv},
+        because $X^2$ is a submartingale (introduction of this
+        section). By~\eqref{eq:qv-cond-var}
+        (Theorem~\ref{thm:qv-summary}(ii) for continuous $X$),
         $\|X\|_t^2 = \E\qv{X}_t$: the norm at time $t$ is the expected
         randomness accumulated up to time $t$.
   \item\label{m2:path} \emph{$\|\cdot\|_t$ controls the whole path on
@@ -550,9 +585,13 @@ The main points are the following.
         by~\ref{m2:monotone} $\|X - Y\|_t = 0$ for every $t \ge 0$.
         By~\ref{m2:path}, $X$ and $Y$ are then indistinguishable on each
         $[0,n]$, hence on $[0,\infty)$. Conversely, indistinguishable
-        processes are at distance $0$. So $\|X - Y\|$ is a metric on
-        $\mathcal{M}_2$ once indistinguishable processes are identified. Because of the truncation, $\|\cdot\|$ itself is not
-        a norm: in general $\|cX\| \ne |c|\,\|X\|$.
+        processes are at distance $0$. Symmetry is clear, and the
+        triangle inequality holds because each $\|\cdot\|_n$ is the $L^2$
+        norm of the value at time $n$ and $u \mapsto u \wedge 1$ is
+        nondecreasing and subadditive. So $\|X - Y\|$ is a metric on
+        $\mathcal{M}_2$ once indistinguishable processes are identified.
+        Because of the truncation, $\|\cdot\|$ itself is not a norm: in
+        general $\|cX\| \ne |c|\,\|X\|$.
   \item\label{m2:convergence} \emph{Convergence is $L^2$ convergence at
         every time:}
         \[
@@ -630,6 +669,7 @@ simple processes lie in $\mathcal{M}_2^c$, the isometry turns an
 approximating sequence of integrands into a Cauchy sequence in
 $\mathcal{M}_2$, completeness provides a limit, and closedness of
 $\mathcal{M}_2^c$ guarantees that the limit is again a continuous
-martingale. In this way $\int_0^t X_s \dd W_s$, $t \ge 0$, becomes a
-single process in $\mathcal{M}_2^c$ (Section~\ref{sec:ito-integral}).
+martingale. In this way $\int_0^t X_s \dd M_s$, $t \ge 0$, and in
+particular $\int_0^t X_s \dd W_s$, becomes a single process in
+$\mathcal{M}_2^c$ (Section~\ref{sec:ito-integral}).
 

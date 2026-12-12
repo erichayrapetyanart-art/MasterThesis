@@ -133,9 +133,7 @@ Section~\ref{sec:motivation} to its meaning in Section~\ref{sec:langevin}.
 Section~\ref{sec:processes} is needed in full. The dashed boxes are
 optional. Sections~\ref{sec:bm-levy} and
 \ref{sec:wiener-measure}--\ref{sec:bm-filtration} give a better
-understanding of Brownian motion. Section~\ref{sec:sq-int-props} supplies
-the clock $\qv{M}$ of a general continuous square-integrable martingale
-$M$; Section~\ref{sec:ito-integral} builds the stochastic integral for
+understanding of Brownian motion. Section~\ref{sec:sq-int-props} supplies the quadratic variation $\qv{M}$, the growth part of $M^2$, for a general continuous square-integrable martingale $M$; Section~\ref{sec:ito-integral} builds the stochastic integral for
 such $M$, but lists at its start the few facts about $\qv{M}$ it uses,
 each verified for Brownian motion, so it can be read with $M = W$ and
 $\qv{W}_t = t$ throughout. Appendix~\ref{app:technical} collects proofs
@@ -177,8 +175,7 @@ that are referenced where they are used.
   {\textbf{\ref{sec:wiener-measure}--\ref{sec:bm-filtration}}\ Wiener
    measure, Markov property, Brownian filtration};
 \node[opt, right=of s4] (s5)
-  {\textbf{\ref{sec:sq-int-props}}\ Square-integrable martingales:
-   the clock $\qv{M}$};
+  {\textbf{\ref{sec:sq-int-props}}\ Square-integrable martingales: the growth part $\qv{M}$ of $M^2$};
 
 \node[note, right=4mm of s34, yshift=-9mm]
   {optional: a better understanding of Brownian motion};
@@ -256,180 +253,1606 @@ that are referenced where they are used.
 Applied 2026-12-09/10 as revision item 53 (eleven edits, E1--E11); archived.
 
 % ===============================================================
-\section{Section 5 (optional): proposed changes}
-\label{wb:ch5-plan}
+\section{Section 6: The It\^o integral (draft, 2026-12-11)}
+\label{wb:ch6-draft}
 
-Section~\ref{sec:sq-int-props} is written and, the Checker finds,
-mathematically sound. Under the plan it is optional: it supplies
-Section~6 with the clock $\qv{M}$ (Definition~\ref{def:qv},
-\eqref{eq:qv-cond-var}) and the metric of Section~\ref{sec:m2-metric}
-with Proposition~\ref{prop:m2-complete}. The changes below make it say
-so, fix four small points, and remove what Sections~3.5 and~4.5 now
-state. \new{Blue} marks new text; the 5.6 reminder of
-$\mathcal{M}_2$, $\mathcal{M}_2^c$ asked for by the user is already with
-the Worker. Line numbers refer to chapters/05-square-integrable-martingales.tex.
+{\emergencystretch=3em % scratch layout: label list
+Draft of the whole Section~\ref{sec:ito-integral}, written once for
+$M \in \mathcal{M}_2^c$ along K\&S Section~3.2.A--B, no stopping times,
+with the Brownian case spelled out where the general statement reads
+differently. Labels are \texttt{wb:*}; for main they become
+\texttt{def:simple-int}, \texttt{prop:simple-int}, \texttt{def:L2M},
+\texttt{lem:simple-dense}, \texttt{def:ito-int}, \texttt{thm:ito-int},
+\texttt{prop:int-w-dw}, \texttt{lem:\allowbreak step-unbounded}. The theorem of Section~5's introduction is
+referred to as Theorem~\ref{thm:qv-summary} (main:
+\texttt{thm:qv-summary}).\par}
 
-% ---------------------------------------------------------------
-% ---------------------------------------------------------------
-\subsection{S0: the 5.6 reminder, refined (lines 512--517, applied today)}
+\medskip
+\noindent\textbf{\large 6\ \ The It\^o integral}
+\medskip
 
-\why{A reader who comes to 5.6 from Section~4 has not seen that $X^2$
-is a submartingale, which item~(a) and the proof of
-Proposition~\ref{prop:m2-complete} use; the opening of Section~5 shows
-it. One clause in the reminder closes the gap. Also ``a.s.'' as in
-Definition~\ref{def:sq-int}, and the next sentence no longer repeats the
-reference.}
-
-\begin{draft}{S0, proposed}
-Recall (Definition~\ref{def:sq-int}) that $\mathcal{M}_2$ is the set of
-right-continuous square-integrable martingales $X$ with $X_0 = 0$
-\new{a.s.}, and $\mathcal{M}_2^c$ its continuous members; a reader
-arriving here from Section~\ref{sec:why} may keep $X = W$ in mind, which
-belongs to $\mathcal{M}_2^c$ by Proposition~\ref{prop:bm-elementary}(iii).
-\new{For $X \in \mathcal{M}_2$ the process $X^2$ is a submartingale,
-since $\E[X_t^2 - X_s^2 \mid \F_s] = \E[(X_t - X_s)^2 \mid \F_s] \ge 0$
-(Proposition~\ref{prop:mart-props}(iv)). So} every $X \in \mathcal{M}_2$
-satisfies $\E X_t^2 < \infty$, so for each fixed $t$ the random variable
-$X_t$ has a finite $L^2$ norm. \ldots
-\end{draft}
-
-\subsection{S1: the opening (lines 9--17)}
-
-\why{The opening still describes the old plan (``the construction of
-Section~4.4 carries over''), and it does not say that the section is
-optional or what a reader who skips it needs.}
-
-\begin{draft}{S1, proposed}
-Recall from Definition~\ref{def:sq-int} that $\mathcal{M}_2$ (resp.\
-$\mathcal{M}_2^c$) consists of the right-continuous (resp.\ continuous)
-square-integrable martingales starting at $0$. \new{Section~\ref{sec:why}
-ended with what an integrator must bring to the It\^o construction: a
-clock $\qv{M}$, with $\E[(M_t - M_s)^2 \mid \F_s] = \E[\qv{M}_t - \qv{M}_s
-\mid \F_s]$. This section shows that every $M \in \mathcal{M}_2^c$ has
-one, the quadratic variation, and introduces the metric on
-$\mathcal{M}_2$ in which Section~\ref{sec:ito-integral} takes its limits.
-It is optional for the main line of the notes: there the integrator is
-$W$, whose clock is $\qv{W}_t = t$, and Section~\ref{sec:ito-integral}
-can be read with $M = W$ after Section~\ref{sec:m2-metric} alone.}
-\end{draft}
+Section~\ref{sec:why} showed what the integral $\int_0^t X_s\,\dd M_s$
+should be, for an integrator $M$ whose square has growth part
+$\qv{M}$: the $L^2$ limit of left-endpoint sums. This section carries
+out the construction for a continuous square-integrable martingale
+$M \in \mathcal{M}_2^c$. About $M$ it uses only
+Theorem~\ref{thm:qv-summary}, the completeness of $\mathcal{M}_2$ and
+closedness of $\mathcal{M}_2^c$ (Proposition~\ref{prop:m2-complete}),
+and the density of simple integrands, proved below
+(Lemma~\ref{wb:lem-simple-dense}). For Brownian motion $\qv{W}_t = t$
+(Theorem~\ref{thm:qv-summary}(iv)), so every $\dd\qv{M}_s$ below is
+$\dd s$, and a reader who keeps $M = W$ in mind loses nothing.
 
 % ---------------------------------------------------------------
-\subsection{S2--S5: the Checker's four points}
+\subsection{Simple integrands}
 
-\begin{draft}{S2 (lines 153--158), the Doob--Meyer citation}
-This is the special case of these two theorems that we need: Karatzas
-and Shreve \cite{KS} prove the decomposition for a larger class of
-submartingales, which contains all nonnegative ones
-\cite[Problem~1.4.9]{KS}\new{; for the continuity of $A$ when $Y$ is
-continuous see \cite[Theorem~1.4.14 and Problem~1.4.13]{KS}}. The proof
-is long and we do not reproduce it; \ldots
-\end{draft}
-
-\why{User: ``regular'' is not introduced in the notes, so the citation is given without the term.}
-
-\begin{draft}{S3 (lines 304--310), the ``continuous functions'' step}
-\ldots\ Replacing $g$ by $g^{(n)}$ changes the sum by at most
-$\delta_n \sum_k (\Delta_k X)^2$ and the integral by at most
-$\delta_n \qv{X}_t$, both small \new{in probability, uniformly over
-partitions of small mesh, since $\sum_k (\Delta_k X)^2$ converges in
-probability}.
-\end{draft}
-
-\begin{draft}{S4 (line 420), the header of Proposition~\ref{prop:cross-var-props}}
-\verb|\begin{proposition}[{\cite[Problem~1.5.7|{\color{titleblue}\verb| and p.~31|}\verb|]{KS}}]|
-\end{draft}
-\why{K\&S Problem~1.5.7 covers (i), (ii), (v); positivity is K\&S p.~31;
-definiteness is proved in the notes.}
-
-\begin{draft}{S5 (item (c) of 5.6, lines 529--550), the metric}
-\ldots\ Conversely, indistinguishable processes are at distance $0$.
-\new{Symmetry is clear, and the triangle inequality holds because each
-$\|\cdot\|_n$ is the $L^2$ norm of the value at time $n$ and
-$u \mapsto u \wedge 1$ is nondecreasing and subadditive.} So
-$\|X - Y\|$ is a metric on $\mathcal{M}_2$ once indistinguishable
-processes are identified. \ldots
-\end{draft}
-
-% ---------------------------------------------------------------
-\subsection{S6: Section 5.4, what 3.2 and 4.5 already say (lines 338--375)}
-
-\why{The first half of 5.4 re-proves that $W \in \mathcal{M}_2^c$ and
-that $W^2 - t$ is a martingale, which is Proposition~\ref{prop:bm-elementary}(iii);
-bullets 1--3 repeat the clock paragraph of Section~4.5. Keep the one
-new step, uniqueness, and the fourth bullet.}
-
-\begin{draft}{S6, Section 5.4 proposed in full}
-We have in fact been using the quadratic variation of Brownian motion
-since Section~\ref{sec:bm-rough}, where it appeared as
-$\sum_i (\Delta W_i)^2 \to t$. \new{By Proposition~\ref{prop:bm-elementary}(iii),
-a Brownian motion $W$ belongs to $\mathcal{M}_2^c$ and $W_t^2 - t$ is a
-martingale.} The deterministic function $t$ is continuous and
-increasing, hence natural, so by the uniqueness in
-Definition~\ref{def:qv}
+Recall from Section~\ref{sec:good-integrators} that a process $H$ is
+\emph{simple} if
 \[
-  \qv{W}_t = t , \qquad 0 \le t < \infty
+  H_s = \xi_0 \mathbf{1}_{\{0\}}(s)
+      + \sum_{i=0}^{\infty} \xi_i \mathbf{1}_{(t_i, t_{i+1}]}(s) ,
+  \qquad 0 \le s < \infty ,
 \]
-\cite[p.~48]{KS}\new{, as announced in Section~\ref{sec:why}: the
-conditional variance $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$ used
-there is~\eqref{eq:qv-cond-var} with $\qv{W}_t = t$, and
-Proposition~\ref{prop:bm-qv} is Theorem~\ref{thm:qv-limit} for $X = W$,
-where the convergence even holds in $L^2$. The rule $(\dd W_t)^2 = \dd t$
-on the title page is the case $X = W$ of $(\dd X_t)^2 = \dd\qv{X}_t$.}
-\end{draft}
+for a sequence $0 = t_0 < t_1 < \cdots \to \infty$ and uniformly
+bounded random variables $\xi_i$, $\sup_i |\xi_i| \le C$, each $\xi_i$
+being $\F_{t_i}$-measurable; the class
+of simple processes is $\mathcal{L}_0$. On each interval $(t_i, t_{i+1}]$
+the integrand is the value $\xi_i$ fixed at the left endpoint. For such
+$H$ there is only one sensible integral.
 
-% ---------------------------------------------------------------
-\subsection{S7: the closing paragraph of 5.6 (lines 620--630)}
+\begin{definition}
+\label{wb:def-simple-int}
+For $H \in \mathcal{L}_0$ and $0 \le t < \infty$,
+\[
+  I_t(H) \triangleq \sum_{i=0}^{\infty}
+  \xi_i \bigl(M_{t \wedge t_{i+1}} - M_{t \wedge t_i}\bigr)
+  = \sum_{i=0}^{n-1} \xi_i \bigl(M_{t_{i+1}} - M_{t_i}\bigr)
+    + \xi_n \bigl(M_t - M_{t_n}\bigr) ,
+\]
+where $n$ is the integer with $t_n \le t < t_{n+1}$. We write
+$I_t(H) = \int_0^t H_s\,\dd M_s$.
+\end{definition}
 
-\begin{draft}{S7, proposed}
-This is the space in which the It\^o integral is constructed. The Cauchy
-argument of Section~\ref{sec:ito-choice} produced, for each fixed $t$
-separately, a limit in $L^2(\Omega)$. The metric of
-Definition~\ref{def:m2-metric} handles all $t$ at once: the integrals of
-simple processes lie in $\mathcal{M}_2^c$, the isometry turns an
-approximating sequence of integrands into a Cauchy sequence in
-$\mathcal{M}_2$, completeness provides a limit, and closedness of
-$\mathcal{M}_2^c$ guarantees that the limit is again a continuous
-martingale. In this way $\int_0^t X_s \dd \new{M}_s$, $t \ge 0$\new{, and
-in particular $\int_0^t X_s \dd W_s$,} becomes a single process in
-$\mathcal{M}_2^c$ (Section~\ref{sec:ito-integral}).
-\end{draft}
+The sum is finite, and $t \mapsto I_t(H)$ is the left-endpoint Riemann
+sum of Section~\ref{sec:ito-choice}, now followed as $t$ moves: the
+last term moves with $M$ until the next grid point, where a new stake
+$\xi_{n+1}$ is placed.
 
-% ---------------------------------------------------------------
-\subsection{S8: small pointers}
-
-\begin{itemize}
-  \item Section~2, martingale subsection, line 471: ``this is the seed of
-        the quadratic variation $\qv{X}$, which we introduce in
-        Section~\ref{sec:sq-int-props}'' $\to$ add \new{``(optional;
-        Section~\ref{sec:why} says what is needed of it)''}.
-  \item ``The second variation is the right one'' (lines 249--271): add
-        the citation \new{\cite[Problem~1.5.11]{KS}} to the paragraph
-        heading sentence; the paragraph otherwise stays, since it is the
-        general form of 3.5.
-  \item Left as they are: the discrete-integral remarks (lines 107--117,
-        194--199), which bridge Section~2 and Definition~\ref{def:qv} in a
-        few lines; the cross-variation subsection (not needed by
-        Section~6 as planned, kept as part of the optional theory).
-\end{itemize}
-
-% ---------------------------------------------------------------
-\subsection{S9: a decision for the main line}
-
-\why{Section~7 will need the weighted rule
-$\sum_k g_{t_{k-1}} (\Delta_k W)^2 \to \int_0^t g_s\,\dd s$ for
-continuous adapted $g$; it is the heart of It\^o's formula. At present
-it is stated only in this optional section (5.3, as a sketch for general
-$X \in \mathcal{M}_2^c$); Section~3.5 proves the unweighted
-Proposition~\ref{prop:bm-qv} only. Two places for a short proof for $W$:}
-\begin{enumerate}
-  \item[(a)] in Section~7, as a lemma right before It\^o's formula, proved
-        by the three-step argument of 5.3 (constants, step functions,
-        uniform approximation), with 5.3 then citing it as the Brownian
-        case (my recommendation: the rule is used there, and 3.5 stays
-        as it is);
-  \item[(b)] in Section~3.5, after Proposition~\ref{prop:bm-qv}, as a
-        corollary.
+\begin{proposition}
+\label{wb:prop-simple-int}
+Let $H, H' \in \mathcal{L}_0$ and $a, b \in \R$.
+\begin{enumerate}[label=(\roman*)]
+  \item $I(H) = \{I_t(H), \F_t;\ 0 \le t < \infty\}$ belongs to
+        $\mathcal{M}_2^c$, and $I(aH + bH') = a I(H) + b I(H')$.
+  \item For $0 \le s \le t$,
+        \begin{equation}
+          \E\bigl[I_t(H) - I_s(H) \bigm| \F_s\bigr] = 0 ,
+          \qquad
+          \E\bigl[(I_t(H) - I_s(H))^2 \bigm| \F_s\bigr]
+          = \E\Bigl[\int_s^t H_u^2\,\dd\qv{M}_u \Bigm| \F_s\Bigr] .
+          \label{wb:eq6-cond-iso}
+        \end{equation}
+  \item Consequently $I(H)^2 - \int_0^{\cdot} H_u^2\,\dd\qv{M}_u$ is a
+        martingale, and
+        \begin{equation}
+          \E\bigl[I_t(H)^2\bigr] = \E\int_0^t H_u^2\,\dd\qv{M}_u .
+          \label{wb:eq6-iso-simple}
+        \end{equation}
 \end{enumerate}
+For $M = W$ the right side of~\eqref{wb:eq6-iso-simple} is
+$\E\int_0^t H_u^2\,\dd u$, the identity~\eqref{eq:isometry-step} of
+Section~\ref{sec:ito-choice}.
+\end{proposition}
+
+\begin{proof}
+Linearity is clear once $H$ and $H'$ are written on a common grid, which
+is allowed: adding points to $\{t_i\}$ and repeating the values $\xi_i$
+changes neither $H$ nor $I(H)$, since the increments of $M$ telescope. For the same reason we may assume, when proving
+(ii), that $s$ and $t$ are grid points. Then
+\[
+  I_t(H) - I_s(H) = \sum_{k:\ s \le t_k < t} \xi_k\,\Delta_k M ,
+  \qquad \Delta_k M \triangleq M_{t_{k+1}} - M_{t_k} .
+\]
+Each product $\xi_k \Delta_k M$ is square-integrable, $\xi_k$ being
+bounded and $\Delta_k M$ square-integrable, so all the products below
+are integrable by the Cauchy--Schwarz inequality; and taking out what is
+known at time $t_k \ge s$,
+\[
+  \E[\xi_k\,\Delta_k M \mid \F_s]
+  = \E\bigl[\xi_k\,\E[\Delta_k M \mid \F_{t_k}] \bigm| \F_s\bigr] = 0
+\]
+by Proposition~\ref{prop:mart-props}(ii). This is the first identity
+in~\eqref{wb:eq6-cond-iso}. For the second, expand the square. A cross
+term with $j < k$ vanishes in the same way, since
+$\xi_j \Delta_j M\, \xi_k$ is $\F_{t_k}$-measurable:
+\[
+  \E[\xi_j \Delta_j M\, \xi_k \Delta_k M \mid \F_s]
+  = \E[\xi_j \Delta_j M\, \xi_k\, \E[\Delta_k M \mid \F_{t_k}] \mid \F_s] = 0 .
+\]
+A diagonal term gives, by Theorem~\ref{thm:qv-summary}(ii) and the tower
+property,
+\begin{align*}
+  \E[\xi_k^2 (\Delta_k M)^2 \mid \F_s]
+  &= \E\bigl[\xi_k^2\, \E[(\Delta_k M)^2 \mid \F_{t_k}] \bigm| \F_s\bigr]
+  = \E\bigl[\xi_k^2\, \E[\qv{M}_{t_{k+1}} - \qv{M}_{t_k} \mid \F_{t_k}] \bigm| \F_s\bigr] \\
+  &= \E\bigl[\xi_k^2\, (\qv{M}_{t_{k+1}} - \qv{M}_{t_k}) \bigm| \F_s\bigr] ,
+\end{align*}
+and the last expression is $\E[\int_{t_k}^{t_{k+1}} H_u^2\,\dd\qv{M}_u
+\mid \F_s]$, because $H = \xi_k$ on $(t_k, t_{k+1}]$. Summing over $k$ gives the
+second identity in~\eqref{wb:eq6-cond-iso}.
+
+(i): $I(H)$ is adapted, since $\xi_i$ and $M_{t \wedge t_i}$ are
+$\F_t$-measurable for $t_i \le t$ and the later terms vanish; it is
+continuous because $M$ is; $I_0(H) = 0$; and
+$\E I_t(H)^2 \le C^2 \E\bigl(\sum_{i \le n} |M_{t \wedge t_{i+1}}
+- M_{t \wedge t_i}|\bigr)^2 < \infty$. The first identity in (ii) is the martingale
+property. So $I(H) \in \mathcal{M}_2^c$.
+
+(iii): by Proposition~\ref{prop:mart-props}(iv) the second identity
+in~(ii) says $\E[I_t^2 - I_s^2 \mid \F_s]
+= \E[\int_s^t H^2\,\dd\qv{M} \mid \F_s]$, which is the martingale
+property of $I(H)^2 - \int_0^{\cdot} H^2\,\dd\qv{M}$; here
+$\int_0^t H_u^2\,\dd\qv{M}_u = \sum_i \xi_i^2 (\qv{M}_{t \wedge t_{i+1}}
+- \qv{M}_{t \wedge t_i})$ is adapted, as in (i), and integrable, since
+$H$ is bounded and $\E\qv{M}_t < \infty$. Taking expectations with
+$s = 0$ gives~\eqref{wb:eq6-iso-simple}.
+\end{proof}
+
+% ---------------------------------------------------------------
+\subsection{The class of integrands and the It\^o isometry}
+
+Identity~\eqref{wb:eq6-iso-simple} says that $H \mapsto I_t(H)$
+preserves a norm: the $L^2(\Omega)$ norm of the integral at time $t$
+equals the norm of the integrand in $L^2$ of the measure
+\[
+  \mu_M(A) \triangleq \E \int_0^\infty \mathbf{1}_A(u, \omega)\,\dd\qv{M}_u(\omega) ,
+  \qquad A \in \B([0, \infty)) \otimes \F ,
+\]
+restricted to $[0, t] \times \Omega$ \cite[(3.2.2)]{KS}: the inner
+integral is the $\qv{M}$-measure of the set of times $u$ at which
+$(u, \omega)$ lies in $A$. For $M = W$,
+$\mu_W$ is the product of Lebesgue measure and $\Prob$. This norm
+defines the class of integrands.
+
+\begin{definition}
+\label{wb:def-L2M}
+$\mathcal{L}^2(M)$ is the set of progressively measurable processes $X$
+with
+\[
+  [X]_T^2 \triangleq \E\int_0^T X_u^2\,\dd\qv{M}_u < \infty
+  \qquad\text{for every } T > 0 .
+\]
+For $M = W$ this is $\E\int_0^T X_u^2\,\dd u < \infty$: the norm of
+Section~\ref{sec:ito-choice} is finite, which is weaker than the
+condition assumed there.
+\end{definition}
+
+Processes that agree $\mu_M$-almost everywhere are identified, as in
+any $L^2$ space. As in Section~\ref{sec:m2-metric}, the norms for the
+different $T$ are combined into one distance: for $X \in \mathcal{L}^2(M)$
+put
+\[
+  [X] \triangleq \sum_{n=1}^\infty \frac{[X]_n \wedge 1}{2^n} ,
+\]
+and let the distance between $X, Y \in \mathcal{L}^2(M)$ be $[X - Y]$
+\cite[Definition~3.2.1 and the remark after it]{KS}. Since $[X]_T$ is
+nondecreasing in $T$, the arguments of items~\ref{m2:metric}
+and~\ref{m2:convergence} of Section~\ref{sec:m2-metric} apply word for
+word: $[X - Y]$ is a metric on $\mathcal{L}^2(M)$, once processes
+agreeing $\mu_M$-a.e.\ are identified, and $[X^{(n)} - X] \to 0$ if
+and only if $[X^{(n)} - X]_T \to 0$ for every $T > 0$. We then write
+$X^{(n)} \to X$ in $\mathcal{L}^2(M)$. Simple processes belong to
+$\mathcal{L}^2(M)$, and \eqref{wb:eq6-iso-simple} reads
+$\|I_t(H)\|_{L^2(\Omega)} = [H]_t$: the \emph{It\^o isometry} on
+$\mathcal{L}_0$. To extend $I$ from $\mathcal{L}_0$ to $\mathcal{L}^2(M)$
+we need the simple processes to be dense.
+
+\begin{lemma}[{cf.\ \cite[Lemma~3.2.4, Propositions~3.2.6 and~3.2.8]{KS}}]
+\label{wb:lem-simple-dense}
+For every $X \in \mathcal{L}^2(M)$ there are simple processes
+$H^{(n)}$ with $H^{(n)} \to X$ in $\mathcal{L}^2(M)$.
+\end{lemma}
+
+\begin{proof}
+It suffices to find, for each fixed $T > 0$, simple processes
+$K^{(n)}$ with $[X - K^{(n)}]_T \to 0$: choosing then for each
+$m \ge 1$ a simple $H^{(m)}$ with $[X - H^{(m)}]_m \le 1/m$, we get
+$[X - H^{(m)}]_T \le [X - H^{(m)}]_m \le 1/m$ for every $T \le m$, so
+$[X - H^{(m)}]_T \to 0$ for every $T$, that is, $H^{(m)} \to X$ in
+$\mathcal{L}^2(M)$. So fix $T > 0$. Three steps, each reducing to the
+previous one.
+
+\emph{(a) $X$ bounded, continuous and adapted.} Let $K^{(n)}$ be the
+left-endpoint step process of $X$ on the grid $kT/2^n$, $k = 0, \ldots,
+2^n$ (and $0$ after $T$); it is simple, and $K^{(n)} \to X$ pointwise on
+$[0, T] \times \Omega$ by continuity of the paths. Since all are
+bounded by the same constant and $\E\qv{M}_T < \infty$, bounded
+convergence gives $[X - K^{(n)}]_T \to 0$. (For $M = W$ this is the
+argument of Lemma~\ref{lem:step-approx}.)
+
+\emph{(b) $X$ bounded and progressively measurable, $|X| \le K$.} The
+plan is to find continuous adapted processes $X^{(m)}$, bounded by $K$,
+with $X^{(m)} \to X$ outside a $\mu_M$-null set; bounded convergence
+then gives $[X - X^{(m)}]_T \to 0$, and (a) finishes. For $M = W$ the
+classical choice works: the running averages
+$m \int_{t - 1/m}^t X_u\,\dd u$ are continuous and adapted, and by
+Lebesgue's differentiation theorem they converge to $X_t$ for
+Lebesgue-almost every $t$. For general $M$ the norm $[\,\cdot\,]_T$
+weights time by $\dd\qv{M}$, so the averages must be taken with respect
+to a measure that dominates $\dd\qv{M}$. We use the increasing process
+\[
+  B_t \triangleq \qv{M}_t + t ,
+\]
+which is continuous, strictly increasing and adapted, with $B_0 = 0$,
+$B_t \ge t$ and $\dd\qv{M} \le \dd B$.
+
+\emph{The averages.} For $m \ge 1$ and $t \ge 0$ put $s = (t - 1/m) \vee 0$
+and
+\[
+  X^{(m)}_t \triangleq
+  \frac{\int_{(s,\, t]} X_u\,\dd B_u}
+       {\qv{M}_t - \qv{M}_s + 1/m} .
+\]
+The denominator is at least $1/m$, and since
+$B_t - B_s = \qv{M}_t - \qv{M}_s + (t - s)$ with $t - s \le 1/m$, it is
+also at least $B_t - B_s$, the $\dd B$-measure of the interval of
+integration; as $|X| \le K$, this gives $|X^{(m)}| \le K$. Further,
+$X^{(m)}$ is continuous in $t$, since $B$ is continuous; and it is
+adapted, because $\int_0^t X_u\,\dd B_u$ is $\F_t$-measurable for
+progressively measurable $X$ and continuous adapted nondecreasing $B$
+\cite[Remark~1.4.6(i)]{KS}. For $M = W$ and $t \ge 1/m$, $X^{(m)}_t$ is
+the plain average $m \int_{t - 1/m}^t X_u\,\dd u$.
+
+\emph{Change of variable.} Fix $\omega$ outside the null set where
+$\qv{M}$ fails to be continuous, nondecreasing or zero at $0$. The path
+$u \mapsto B_u$ is then a continuous increasing bijection of
+$[0, \infty)$ onto itself (onto because $B_t \ge t$), with inverse
+$B^{-1}$, and the measure $\dd B$ of an interval $(a, b]$ is
+$B_b - B_a$, the Lebesgue measure of $(B_a, B_b]$; two measures on
+$[0, \infty)$ that agree on all intervals $(a, b]$ and are finite on
+bounded sets agree on all Borel sets, so $\dd B$ is the image of
+Lebesgue measure under $B^{-1}$, and substituting $v = B_u$ turns a
+$\dd B$-integral into a Lebesgue integral:
+\[
+  \int_{(a,\, b]} f(u)\,\dd B_u = \int_{B_a}^{B_b} f\bigl(B^{-1}(v)\bigr)\,\dd v
+\]
+for bounded measurable $f$. Apply this to the numerator of $X^{(m)}_t$
+with $g(v) \triangleq X_{B^{-1}(v)}$, a Borel function, being a Borel
+function of a continuous one. For $t \ge 1/m$ we have
+$s = t - 1/m$ and $t - s = 1/m$, so the denominator is exactly
+$B_t - B_s$, and
+\[
+  X^{(m)}_t = \frac{1}{h} \int_{B_t - h}^{B_t} g(v)\,\dd v ,
+  \qquad h \triangleq B_t - B_{t - 1/m} ,
+\]
+the average of $g$ over the interval of length $h$ ending at $B_t$;
+$h > 0$ because $B$ is strictly increasing, and $h \to 0$ as
+$m \to \infty$ because $B$ is continuous.
+
+\emph{Convergence.} Lebesgue's differentiation theorem
+\cite[Theorem~31.3]{Billingsley} says that for a nonnegative integrable
+function on $\R$, such averages over intervals of length $h \to 0$
+ending at $x$ converge to the value at $x$, for all $x$ outside a
+Lebesgue-null set. Applied to $(g + K)\mathbf{1}_{[0, B_T]}$, it gives a
+Lebesgue-null set $N_\omega$ such that $X^{(m)}_t \to g(B_t) = X_t$ for
+every $t \in (0, T]$ with $B_t \notin N_\omega$. The exceptional set
+$B^{-1}(N_\omega)$ has $\dd B$-measure $0$, since $\dd B$ is the image
+of Lebesgue measure under $B^{-1}$, hence $\dd\qv{M}$-measure $0$. So $X^{(m)} \to X$ outside a set
+of $(t, \omega)$ that is measurable in $\B([0, T]) \otimes \F_T$ (all
+processes involved are progressively measurable) and $\mu_M$-null.
+Since $|X - X^{(m)}| \le 2K$ and $\mu_M([0, T] \times \Omega) =
+\E\qv{M}_T < \infty$, bounded convergence gives
+$[X - X^{(m)}]_T \to 0$; each $X^{(m)}$ is bounded, continuous and
+adapted, so by (a) and the triangle inequality for $[\,\cdot\,]_T$, $X$
+is within $[\,\cdot\,]_T$-distance $\varepsilon$ of a simple process
+for every $\varepsilon > 0$.
+
+\emph{(c) $X \in \mathcal{L}^2(M)$.} The truncations
+$X \mathbf{1}_{\{|X| \le n\}}$ are bounded, progressively measurable,
+and converge to $X$ in $[\,\cdot\,]_T$ by dominated convergence, the
+dominating function being $X^2$. Apply (b).
+\end{proof}
+
+Karatzas and Shreve prove the lemma for general $M$ by a change of
+time that uses stopping times \cite[Lemma~3.2.7, Proposition~3.2.8]{KS};
+averaging with respect to $\qv{M}_t + t$ in step (b) avoids them.
+
+% ---------------------------------------------------------------
+\subsection{Extension by approximation}
+
+Let $X \in \mathcal{L}^2(M)$ and choose, by
+Lemma~\ref{wb:lem-simple-dense}, simple processes $H^{(n)} \to X$ in
+$\mathcal{L}^2(M)$. By linearity and the isometry,
+\[
+  \E\bigl(I_T(H^{(n)}) - I_T(H^{(m)})\bigr)^2
+  = \E\, I_T(H^{(n)} - H^{(m)})^2
+  = [H^{(n)} - H^{(m)}]_T^2 \longrightarrow 0
+  \qquad (m, n \to \infty)
+\]
+for every $T$, so $\{I(H^{(n)})\}$ is a Cauchy sequence in
+$\mathcal{M}_2$ for the metric of Section~\ref{sec:m2-metric} (as in
+item~\ref{m2:convergence}). By
+Proposition~\ref{prop:m2-complete} it has a limit in $\mathcal{M}_2$,
+which lies in $\mathcal{M}_2^c$ because each $I(H^{(n)})$ does. The limit
+does not depend on the sequence: two sequences converging to $X$ in
+$\mathcal{L}^2(M)$ can be interlaced into a third, whose integrals
+converge, so both limits coincide up to indistinguishability.
+
+\begin{definition}[{\cite[Definition~3.2.9]{KS}}]
+\label{wb:def-ito-int}
+For $X \in \mathcal{L}^2(M)$, the \emph{It\^o integral} of $X$ with
+respect to $M$ is the process $I(X) \in \mathcal{M}_2^c$ just
+constructed, the limit in $\mathcal{M}_2$ of $I(H^{(n)})$ for any simple
+$H^{(n)} \to X$ in $\mathcal{L}^2(M)$. We write
+$I_t(X) = \int_0^t X_s\,\dd M_s$. For $X \in \mathcal{L}_0$ the constant
+sequence shows that this agrees with Definition~\ref{wb:def-simple-int}.
+\end{definition}
+
+\begin{theorem}[{\cite[Proposition~3.2.10]{KS}}]
+\label{wb:thm-ito-int}
+Let $X, Y \in \mathcal{L}^2(M)$ and $a, b \in \R$.
+\begin{enumerate}[label=(\roman*)]
+  \item $I(X) \in \mathcal{M}_2^c$, $I_0(X) = 0$, and
+        $I(aX + bY) = a I(X) + b I(Y)$.
+  \item For $0 \le s \le t$,
+        \[
+          \E\bigl[I_t(X) - I_s(X) \bigm| \F_s\bigr] = 0 ,
+          \qquad
+          \E\bigl[(I_t(X) - I_s(X))^2 \bigm| \F_s\bigr]
+          = \E\Bigl[\int_s^t X_u^2\,\dd\qv{M}_u \Bigm| \F_s\Bigr] .
+        \]
+  \item The quadratic variation of $I(X)$ is
+        $\qv{I(X)}_t = \int_0^t X_u^2\,\dd\qv{M}_u$,
+        and in particular (the \emph{It\^o isometry})
+        \begin{equation}
+          \E\Bigl[\Bigl(\int_0^t X_s\,\dd M_s\Bigr)^2\Bigr]
+          = \E\int_0^t X_s^2\,\dd\qv{M}_s .
+          \label{wb:eq6-iso}
+        \end{equation}
+\end{enumerate}
+For $M = W$: $\int_0^{\cdot} X_s\,\dd W_s$ is a continuous
+square-integrable martingale with quadratic variation
+$\int_0^t X_s^2\,\dd s$ and
+$\E(\int_0^t X_s\,\dd W_s)^2 = \E\int_0^t X_s^2\,\dd s$.
+\end{theorem}
+
+\begin{proof}
+(i) is the construction, and linearity passes from
+Proposition~\ref{wb:prop-simple-int}(i) to the limit, since for simple
+$H^{(n)} \to X$ and $K^{(n)} \to Y$ the processes $aH^{(n)} + bK^{(n)}$
+are simple approximations of $aX + bY$.
+
+(ii) Write $I^{(n)} = I(H^{(n)})$ and $I = I(X)$. For fixed $s \le t$,
+$I^{(n)}_t \to I_t$ and $I^{(n)}_s \to I_s$ in $L^2(\Omega)$. The first
+identity passes to the limit because conditional expectation is
+continuous in $L^2$ (Proposition~\ref{prop:cond-exp}(v)). For the second,
+test against $A \in \F_s$: by Proposition~\ref{wb:prop-simple-int}(ii),
+\[
+  \E\bigl[\mathbf{1}_A\,(I^{(n)}_t - I^{(n)}_s)^2\bigr]
+  = \E\Bigl[\mathbf{1}_A \int_s^t (H^{(n)}_u)^2\,\dd\qv{M}_u\Bigr] .
+\]
+As $n \to \infty$ the left side tends to
+$\E[\mathbf{1}_A (I_t - I_s)^2]$, because $I^{(n)}_t - I^{(n)}_s \to
+I_t - I_s$ in $L^2$ and squares then converge in $L^1$ (Cauchy--Schwarz);
+the right side tends to $\E[\mathbf{1}_A \int_s^t X_u^2\,\dd\qv{M}_u]$,
+because $H^{(n)} \to X$ in $L^2(\mu_M)$ on $[s, t] \times \Omega$ and
+again squares converge in $L^1$. The equality of these expectations for all
+$A \in \F_s$ is the second identity.
+
+(iii) By Proposition~\ref{prop:mart-props}(iv) the second identity in
+(ii) says that $I(X)^2 - \int_0^{\cdot} X_u^2\,\dd\qv{M}_u$ is a
+martingale; the subtracted process is continuous, nondecreasing, starts
+at $0$, has finite expectation ($X \in \mathcal{L}^2(M)$; it is finite
+outside a null set, where we set it to $0$), and is adapted
+\cite[Remark~1.4.6(i)]{KS}, so by the uniqueness in
+Theorem~\ref{thm:qv-summary}(i) it is $\qv{I(X)}$. Taking expectations gives~\eqref{wb:eq6-iso}.
+\end{proof}
+
+\begin{lemma}[step integrands with square-integrable values]
+\label{wb:lem-step-unbounded}
+For $M = W$, Definition~\ref{wb:def-simple-int} extends to step
+processes $X = \sum_{i < n} \xi_i \mathbf{1}_{(t_i, t_{i+1}]}$ whose
+values $\xi_i$ are $\F_{t_i}$-measurable and square-integrable but not
+bounded. Indeed, $[X]_t^2 = \sum_i \E\xi_i^2\,\Delta t_i < \infty$, so
+$X \in \mathcal{L}^2(W)$; the truncations
+$X^{(k)} = \sum_i \xi_i \mathbf{1}_{\{|\xi_i| \le k\}} \mathbf{1}_{(t_i, t_{i+1}]}$
+are simple, with $[X - X^{(k)}]_t^2 = \sum_i \E[\xi_i^2
+\mathbf{1}_{\{|\xi_i| > k\}}]\,(t \wedge t_{i+1} - t \wedge t_i) \to 0$ by
+dominated convergence; and, writing $\Delta_i^t W \triangleq
+W_{t \wedge t_{i+1}} - W_{t \wedge t_i}$,
+\[
+  I_t(X^{(k)}) = \sum_i \xi_i \mathbf{1}_{\{|\xi_i| \le k\}}\,\Delta_i^t W
+  \to \sum_i \xi_i\,\Delta_i^t W \qquad \text{in } L^2,
+\]
+since
+$\E[\xi_i^2 \mathbf{1}_{\{|\xi_i| > k\}} (\Delta_i^t W)^2]
+= \E[\xi_i^2 \mathbf{1}_{\{|\xi_i| > k\}}]\,(t \wedge t_{i+1} - t \wedge t_i)
+\to 0$ by the independence of $\Delta_i^t W$ from $\F_{t_i}$. Hence
+$I_t(X) = \sum_i \xi_i\,\Delta_i^t W$ also for these $X$. (For a general $M$ this can fail: the products
+$\xi_i\,\Delta_i M$ need not be square-integrable.)
+\end{lemma}
+
+\begin{remark}
+For $M = W$ and a continuous adapted $X$ with
+$\E\sup_{s \le t} X_s^2 < \infty$ for every $t$, the It\^o integral is
+the $L^2$ limit
+of the left-endpoint Riemann sums of Section~\ref{sec:ito-choice}: the
+step processes $X^\Pi$ there satisfy $[X - X^\Pi]_t \to 0$
+(Lemma~\ref{lem:step-approx}), and $I_t(X^\Pi)$ is the Riemann sum
+$S_\Pi$ by Lemma~\ref{wb:lem-step-unbounded}; so $S_\Pi \to I_t(X)$ in
+$L^2$ by the isometry. The construction of this section and the one
+sketched in Section~\ref{sec:ito-choice} agree. For a general $M$ the
+same holds for bounded continuous adapted $X$, by step~(a) of the proof
+of Lemma~\ref{wb:lem-simple-dense}.
+\end{remark}
+
+% ---------------------------------------------------------------
+\subsection{Key example: \texorpdfstring{$\int_0^t W_s\,\dd W_s$}{int W dW}}
+
+\begin{proposition}
+\label{wb:prop-int-w-dw}
+$\displaystyle \int_0^t W_s\,\dd W_s = \tfrac12 W_t^2 - \tfrac12 t$,
+$\ 0 \le t < \infty$.
+\end{proposition}
+
+\begin{proof}
+$W$ is continuous and adapted with $\E\int_0^t W_s^2\,\dd s
+= \int_0^t s\,\dd s < \infty$, so $W \in \mathcal{L}^2(W)$. Fix $t$ and
+a partition $\Pi = \{0 = t_0 < \dots < t_n = t\}$, and let $W^\Pi$ be the
+left-endpoint step process, $W^\Pi_s = W_{t_i}$ on $(t_i, t_{i+1}]$.
+Then
+\[
+  [W - W^\Pi]_t^2
+  = \sum_{i=0}^{n-1} \int_{t_i}^{t_{i+1}} \E\bigl(W_s - W_{t_i}\bigr)^2 \dd s
+  = \sum_{i=0}^{n-1} \int_{t_i}^{t_{i+1}} (s - t_i)\,\dd s
+  = \tfrac12 \sum_{i=0}^{n-1} (\Delta t_i)^2
+  \le \tfrac12\, t\,\|\Pi\| \longrightarrow 0 ,
+\]
+so by the isometry $I_t(W^\Pi) \to I_t(W)$ in $L^2$ as $\|\Pi\| \to 0$.
+By Lemma~\ref{wb:lem-step-unbounded},
+$I_t(W^\Pi) = \sum_i W_{t_i}\,\Delta W_i$, and the algebraic identity
+$a(b - a) = \tfrac12(b^2 - a^2) - \tfrac12 (b - a)^2$ with $a = W_{t_i}$,
+$b = W_{t_{i+1}}$ gives
+\[
+  \sum_{i=0}^{n-1} W_{t_i}\,\Delta W_i
+  = \tfrac12 \sum_{i=0}^{n-1} \bigl(W_{t_{i+1}}^2 - W_{t_i}^2\bigr)
+    - \tfrac12 \sum_{i=0}^{n-1} (\Delta W_i)^2
+  = \tfrac12 W_t^2 - \tfrac12 \sum_{i=0}^{n-1} (\Delta W_i)^2 .
+\]
+The last sum tends to $t$ in $L^2$ by Proposition~\ref{prop:bm-qv}.
+Hence $I_t(W) = \tfrac12 W_t^2 - \tfrac12 t$ a.s., and both sides are
+continuous in $t$, so they are indistinguishable
+(Lemma~\ref{lem:mod-indist}).
+\end{proof}
+
+The term $-\tfrac12 t$ is the first visible difference from classical
+calculus, where $\int_0^t x\,\dd x = \tfrac12 x(t)^2$ for a smooth
+$x$ with $x(0) = 0$: it is \eqref{eq:dw2-dt} at work, and it is the
+reason why $\tfrac12 W_t^2$ is not a martingale while
+$\tfrac12 W_t^2 - \tfrac12 t$ is (Theorem~\ref{wb:thm-ito-int}(i)).
+Section~\ref{sec:ito-formula} turns this computation into a rule.
+
+% ---------------------------------------------------------------
+\subsection{What the main line takes from here}
+
+For the integrator $W$ and integrands $X \in \mathcal{L}^2(W)$, that is,
+progressively measurable with $\E\int_0^T X_s^2\,\dd s < \infty$ for
+every $T$:
+{\emergencystretch=3em % scratch layout: long inline formula (W list)
+\begin{itemize}
+  \item $\int_0^t X_s\,\dd W_s$ is a continuous square-integrable
+        martingale in $t$ with mean zero;
+  \item its quadratic variation is $\int_0^t X_s^2\,\dd s$, so
+        $\E(\int_0^t X_s\,\dd W_s)^2 = \E\int_0^t X_s^2\,\dd s$ and,
+        informally, $(X_t\,\dd W_t)^2 = X_t^2\,\dd t$;
+  \item for continuous $X$ with $\E\sup_{s \le t} X_s^2 < \infty$ it is
+        the $L^2$ limit of the left-endpoint sums
+        $\sum_i X_{t_i}\,\Delta W_i$;
+  \item $\int_0^t W_s\,\dd W_s = \tfrac12 W_t^2 - \tfrac12 t$.
+\end{itemize}\par}
+The condition $\E\int_0^T X_s^2\,\dd s < \infty$ is kept throughout the
+notes; Karatzas and Shreve extend the integral to integrands with
+$\int_0^T X_s^2\,\dd s < \infty$ a.s.\ by localization with stopping
+times \cite[Section~3.2.D]{KS}, which we do not use.
+
+% ===============================================================
+\section{Section 7: The chain rule (It\^o's formula) (draft, 2026-12-11)}
+\label{wb:ch7-draft}
+
+Draft of the whole Section~\ref{sec:ito-formula}, for the main line:
+the integrator is $W$, the processes are $X = X_0 + \int b\,\dd s + \sigma W$
+with a constant $\sigma$, which covers $f(W_t)$ and the Langevin
+equation, and the proof is complete with the weighted rule for $W$
+(decision S9(a)). The general cases (random $\sigma_t$, a general
+martingale $M$, unbounded derivatives) are stated and cited. Labels
+\texttt{wb:*}; for main: \texttt{lem:weighted-qv}, \texttt{thm:ito-formula},
+\texttt{lem:cross-qv-bm}, \texttt{thm:ito-formula-d}.
+
+\medskip
+\noindent\textbf{\large 7\ \ The chain rule (It\^o's formula)}
+\medskip
+
+Section~\ref{sec:ito-integral} ended with
+$\int_0^t W_s\,\dd W_s = \tfrac12 W_t^2 - \tfrac12 t$. Read it as a
+chain rule for $f(x) = x^2$:
+\[
+  W_t^2 = 2 \int_0^t W_s\,\dd W_s + t
+  = \int_0^t f'(W_s)\,\dd W_s + \frac12 \int_0^t f''(W_s)\,\dd s .
+\]
+The classical rule $f(W_t) = \int_0^t f'(W_s)\,\dd W_s$ is off by the
+second term. This section explains the term and proves the rule.
+
+% ---------------------------------------------------------------
+\subsection{Taylor expansion with \texorpdfstring{$(\dd W)^2 = \dd t$}{(dW)2 = dt}}
+
+\begin{intuition}
+Over a small time step the increment of a smooth function $f$ of $W$ is,
+by Taylor's formula,
+\[
+  \dd f(W_t) = f'(W_t)\,\dd W_t + \tfrac12 f''(W_t)\,(\dd W_t)^2
+  + \text{(higher powers of } \dd W_t) .
+\]
+In classical calculus the second term is dropped, because
+$(\dd x)^2$ is negligible against $\dd x$. For Brownian motion it is
+not: Section~\ref{sec:bm-rough} showed that the squared increments add
+up to the elapsed time, \eqref{eq:dw2-dt}, while the third and higher
+powers add up to nothing. So $(\dd W_t)^2$ is of the first order, equal
+to $\dd t$ inside sums, and everything beyond it vanishes:
+\begin{gather*}
+  \dd f(W_t) = f'(W_t)\,\dd W_t + \tfrac12 f''(W_t)\,\dd t ,
+  \qquad\text{that is,} \\
+  f(W_t) = f(W_0) + \int_0^t f'(W_s)\,\dd W_s + \frac12 \int_0^t f''(W_s)\,\dd s .
+\end{gather*}
+The extra $\tfrac12 f''$ is the whole difference from the classical
+chain rule. For a general continuous square-integrable martingale $M$
+the same reasoning with $(\dd M_t)^2 = \dd\qv{M}_t$ (Section~\ref{sec:qv})
+gives $f(M_t) = f(M_0) + \int_0^t f'(M_s)\,\dd M_s
++ \tfrac12 \int_0^t f''(M_s)\,\dd\qv{M}_s$.
+\end{intuition}
+
+To make this precise (cf.\ \cite[proof of Theorem~3.3.3]{KS}) we need
+the rule $(\dd W_t)^2 = \dd t$ with a weight in front, since the second-order term carries the factor
+$\tfrac12 f''(W_t)$.
+
+\begin{lemma}[the weighted rule]
+\label{wb:lem-weighted-qv}
+Let $g$ be a continuous adapted process and $t > 0$. Then, over
+partitions $\Pi = \{0 = t_0 < t_1 < \dots < t_m = t\}$ of $[0, t]$,
+\[
+  \sum_{k=1}^m g_{t_{k-1}}\,(\Delta_k W)^2
+  \longrightarrow \int_0^t g_s\,\dd s
+  \qquad\text{in probability, as } \|\Pi\| \to 0 ,
+\]
+where $\Delta_k W = W_{t_k} - W_{t_{k-1}}$ and $\Delta_k t = t_k - t_{k-1}$.
+\end{lemma}
+
+\begin{proof}
+Split the difference into two sums,
+\[
+  \sum_k g_{t_{k-1}} (\Delta_k W)^2 - \int_0^t g_s\,\dd s
+  = \underbrace{\sum_k g_{t_{k-1}}\bigl[(\Delta_k W)^2 - \Delta_k t\bigr]}_{A_\Pi}
+  + \underbrace{\sum_k \int_{t_{k-1}}^{t_k} \bigl(g_{t_{k-1}} - g_s\bigr)\dd s}_{B_\Pi} .
+\]
+Path by path, $|B_\Pi| \le t \sup\{|g_u - g_s| : |u - s| \le \|\Pi\|,\ u, s \le t\}
+\to 0$ by uniform continuity of $s \mapsto g_s$ on $[0, t]$.
+
+For $A_\Pi$, put $Z_k \triangleq (\Delta_k W)^2 - \Delta_k t$. Since
+$\Delta_k W \sim N(0, \Delta_k t)$ is independent of $\F_{t_{k-1}}$,
+\[
+  \E[Z_k \mid \F_{t_{k-1}}] = 0 ,
+  \qquad
+  \E[Z_k^2 \mid \F_{t_{k-1}}] = \operatorname{Var}\bigl((\Delta_k W)^2\bigr)
+  = 2 (\Delta_k t)^2
+\]
+since $\E Z_k^2 = \E(\Delta_k W)^4 - (\Delta_k t)^2 = 3(\Delta_k t)^2 - (\Delta_k t)^2$
+by Lemma~\ref{lem:gauss-facts}(b) applied to $\Delta_k W$ with $n = 2$.
+Suppose first that
+$|g| \le C$. The cross terms of $\E A_\Pi^2$ vanish: for $k < j$, the
+factor $g_{t_{k-1}} Z_k g_{t_{j-1}}$ is $\F_{t_{j-1}}$-measurable and
+square-integrable, so
+$\E[g_{t_{k-1}} Z_k\, g_{t_{j-1}} Z_j]
+= \E\bigl[g_{t_{k-1}} Z_k\, g_{t_{j-1}}\, \E[Z_j \mid \F_{t_{j-1}}]\bigr] = 0$.
+Hence
+\[
+  \E A_\Pi^2 = \sum_k \E\bigl[g_{t_{k-1}}^2 Z_k^2\bigr]
+  \le C^2 \sum_k 2 (\Delta_k t)^2 \le 2 C^2\, t\, \|\Pi\| \longrightarrow 0 .
+\]
+For a general continuous $g$, let $\varepsilon, \delta > 0$ and choose
+$C$ with $\Prob[\sup_{s \le t} |g_s| > C] < \delta$, possible since the
+supremum is a finite random variable. The truncation
+$g^{C} \triangleq (g \wedge C) \vee (-C)$ is continuous, adapted and
+bounded, and on the event $\{\sup_{s \le t} |g_s| \le C\}$ the sums
+$A_\Pi$ for $g$ and for $g^{C}$ coincide. Therefore
+\[
+  \Prob[|A_\Pi| > \varepsilon]
+  \le \delta + \Prob[|A^{C}_\Pi| > \varepsilon]
+  \le \delta + \frac{2 C^2 t \|\Pi\|}{\varepsilon^2} ,
+\]
+which is below $2\delta$ once $\|\Pi\|$ is small. So $A_\Pi \to 0$ in
+probability; and $B_\Pi \to 0$ in probability as well, its bound
+depending on $\Pi$ only through $\|\Pi\|$, hence so does $A_\Pi + B_\Pi$.
+\end{proof}
+
+For $g \equiv 1$ we have $B_\Pi = 0$, and the bounded case of the proof
+is the computation of Proposition~\ref{prop:bm-qv}, with convergence in
+$L^2$; for bounded $g$ the proof gives $L^2$ convergence as well. The general
+version, $\sum_k g_{t_{k-1}} (\Delta_k M)^2 \to \int_0^t g_s\,\dd\qv{M}_s$
+for $M \in \mathcal{M}_2^c$, is sketched in Section~\ref{sec:qv}.
+
+% ---------------------------------------------------------------
+\subsection{It\^o's formula}
+
+The processes of the main line are Brownian motions with a drift.
+
+\begin{definition}
+\label{wb:def-ito-process}
+Let $X_0$ be an $\F_0$-measurable random variable, $b$ a progressively
+measurable process with $\int_0^T |b_s|\,\dd s < \infty$ a.s.\ for every
+$T$, and $\sigma \in \R$ a constant. The process
+\[
+  X_t = X_0 + \int_0^t b_s\,\dd s + \sigma W_t ,
+  \qquad 0 \le t < \infty ,
+\]
+is written $\dd X_t = b_t\,\dd t + \sigma\,\dd W_t$. On the null event
+where $\int_0^T |b_s|\,\dd s = \infty$ for some $T$, which lies in $\F_0$,
+we set the drift part $A_t \triangleq \int_0^t b_s\,\dd s$ equal to $0$;
+then $A$ is a continuous process of finite variation,
+$V_T(A) \le \int_0^T |b_s|\,\dd s$, adapted by Fubini's theorem since $b$
+is progressively measurable (Section~\ref{sec:filtrations}), so $X$ is
+continuous and adapted. We call $b$ the drift of $X$ and $\sigma$ its
+volatility.
+\end{definition}
+
+\begin{theorem}[It\^o's formula; {\cite[Theorem~3.3.3]{KS}}]
+\label{wb:thm-ito-formula}
+Let $X$ be as in Definition~\ref{wb:def-ito-process} and let
+$f \in C^2(\R)$ have bounded first and second derivatives. Then, almost
+surely, for all $t \ge 0$,
+\[
+  f(X_t) = f(X_0) + \int_0^t f'(X_s)\, b_s\,\dd s
+  + \sigma \int_0^t f'(X_s)\,\dd W_s
+  + \frac{\sigma^2}{2} \int_0^t f''(X_s)\,\dd s .
+\]
+In differential notation,
+$\dd f(X_t) = f'(X_t)\,\dd X_t + \tfrac12 f''(X_t)\,\sigma^2\,\dd t$.
+\end{theorem}
+
+The stochastic integral is well defined: $f'(X)$ is continuous, adapted
+and bounded, so it belongs to $\mathcal{L}^2(W)$ of
+Section~\ref{sec:ito-integral}. The two ordinary integrals exist path by
+path, since $f'(X)$ and $f''(X)$ are continuous and $b$ is integrable
+on $[0, t]$.
+
+\begin{proof}
+Fix $t > 0$ and a partition $\Pi = \{0 = t_0 < \dots < t_m = t\}$, and
+write $\Delta_k X = X_{t_k} - X_{t_{k-1}}$, likewise $\Delta_k A$,
+$\Delta_k W$, so that $\Delta_k X = \Delta_k A + \sigma\,\Delta_k W$.
+Taylor's formula to second order reads
+\[
+  f(X_{t_k}) - f(X_{t_{k-1}})
+  = f'(X_{t_{k-1}})\,\Delta_k X + \tfrac12 f''(X_{t_{k-1}})\,(\Delta_k X)^2 + R_k ,
+\]
+where the remainder $R_k$ is defined by this identity, hence is a random
+variable, and by the Lagrange form of the remainder satisfies, path by
+path,
+\[
+  |R_k| \le \tfrac12 (\Delta_k X)^2\, \omega_k ,
+  \qquad
+  \omega_k \triangleq \sup\bigl\{ |f''(u) - f''(X_{t_{k-1}})| :
+  |u - X_{t_{k-1}}| \le |\Delta_k X| \bigr\} .
+\]
+Summing over $k$ the left side telescopes to $f(X_t) - f(X_0)$, for
+every partition. We show that the right side converges in probability,
+as $\|\Pi\| \to 0$, to the right side of the formula; the two sides are
+then equal a.s.\ for the fixed $t$, and since both are continuous in
+$t$, they are indistinguishable.
+
+{\emergencystretch=3em % scratch layout: inline sums
+\emph{First-order terms.} Put $G \triangleq f'(X)$ and let $G^\Pi$ be
+its left-endpoint step process. Then
+$\sum_k f'(X_{t_{k-1}})\,\Delta_k A = \int_0^t G^\Pi_s\, b_s\,\dd s$, and
+\[
+  |\textstyle\int_0^t (G^\Pi_s - G_s)\, b_s\,\dd s| \le \sup_{s \le t} |G^\Pi_s - G_s|
+  \textstyle\int_0^t |b_s|\,\dd s \to 0
+\]
+path by path, by uniform continuity of $G$;
+so the sum tends to $\int_0^t f'(X_s)\, b_s\,\dd s$. Next, $\sum_k f'(X_{t_{k-1}})\,\Delta_k W$
+is the integral $I_t(G^\Pi)$ of $G^\Pi$, which is a simple process
+(Definition~\ref{wb:def-simple-int}), since $G$ is bounded and adapted;
+$G$ is also continuous, so $[G - G^\Pi]_t \to 0$ by bounded
+convergence, and by the It\^o isometry
+$I_t(G^\Pi) \to \int_0^t f'(X_s)\,\dd W_s$ in $L^2$.\par}
+
+\emph{Second-order terms.} Expand
+$(\Delta_k X)^2 = (\Delta_k A)^2 + 2\sigma\,\Delta_k A\,\Delta_k W
++ \sigma^2 (\Delta_k W)^2$ and let $C$ bound $|f''|$. Path by path,
+\begin{gather*}
+  \Bigl| \sum_k f''(X_{t_{k-1}}) (\Delta_k A)^2 \Bigr|
+  \le C \max_k |\Delta_k A| \cdot V_t(A) \longrightarrow 0 ,
+  \\
+  \Bigl| \sum_k f''(X_{t_{k-1}})\, \Delta_k A\, \Delta_k W \Bigr|
+  \le C \max_k |\Delta_k W| \cdot V_t(A) \longrightarrow 0 ,
+\end{gather*}
+by uniform continuity of $A$ and $W$ on $[0, t]$, and
+\[
+  \frac{\sigma^2}{2} \sum_k f''(X_{t_{k-1}}) (\Delta_k W)^2
+  \longrightarrow \frac{\sigma^2}{2} \int_0^t f''(X_s)\,\dd s
+  \qquad\text{in probability,}
+\]
+by Lemma~\ref{wb:lem-weighted-qv} applied to the continuous adapted
+process $g = f''(X)$. So
+\[
+  \tfrac12 \sum_k f''(X_{t_{k-1}}) (\Delta_k X)^2 \to
+  \tfrac{\sigma^2}{2} \int_0^t f''(X_s)\,\dd s \qquad \text{in probability.}
+\]
+
+\emph{The remainders.} $|\sum_k R_k| \le \tfrac12 \max_k \omega_k \cdot
+\sum_k (\Delta_k X)^2$. Here $\max_k \omega_k \to 0$ path by path,
+because $f''$ is uniformly continuous on the bounded range of the path
+$X$ on $[0, t]$ (enlarged by $1$, say) and $\max_k |\Delta_k X| \to 0$;
+and $\sum_k (\Delta_k X)^2$ is bounded in probability, since by the
+expansion above it converges in probability to $\sigma^2 t$. So
+$\sum_k R_k \to 0$ in probability. Collecting the limits gives the
+formula.
+\end{proof}
+
+\begin{remark}[beyond the main line]
+Three extensions, which we state without proof.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Random volatility.} For $X_t = X_0 + \int_0^t b_s\,\dd s
+        + \int_0^t \sigma_s\,\dd W_s$ with $\sigma \in \mathcal{L}^2(W)$,
+        the formula holds with $\sigma^2$ replaced by $\sigma_s^2$ under
+        the last integral and $\sigma \int f'(X)\,\dd W$ by
+        $\int_0^t f'(X_s)\,\sigma_s\,\dd W_s$. The proof needs the weighted
+        rule for the martingale $N = \int \sigma\,\dd W$, whose quadratic variation is
+        $\int_0^t \sigma_s^2\,\dd s$ (Section~\ref{sec:ito-integral}),
+        in place of Lemma~\ref{wb:lem-weighted-qv} (the general rule
+        $(\dd N_t)^2 = \dd\qv{N}_t$ of Section~\ref{sec:qv}, with
+        Theorem~\ref{thm:qv-limit} for $N$), and the identification
+        $\int_0^t H_s\,\dd N_s = \int_0^t H_s \sigma_s\,\dd W_s$ for the
+        first-order term \cite[Corollary~3.2.20]{KS}.
+  \item \emph{A general martingale.} For $M \in \mathcal{M}_2^c$ and
+        $f \in C^2$ with bounded derivatives,
+        $f(M_t) = f(M_0) + \int_0^t f'(M_s)\,\dd M_s
+        + \tfrac12 \int_0^t f''(M_s)\,\dd\qv{M}_s$
+        \cite[Theorem~3.3.3]{KS}; the proof is the one above with
+        $\Delta_k W$ replaced by $\Delta_k M$ and
+        Lemma~\ref{wb:lem-weighted-qv} by its general form.
+  \item \emph{Unbounded derivatives.} For $f \in C^2$ without bounds on
+        $f'$ and $f''$, the integrand $f'(X)$ may leave $\mathcal{L}^2(W)$
+        (for instance $f(x) = e^{x^2}$ and $X = W$); the proof above
+        applies whenever $\E\sup_{s \le t} f'(X_s)^2 < \infty$ for every
+        $t$ (with the bound $C$ on $|f''|$ read path by path, as the
+        maximum of $|f''|$ over the range of the path on $[0, t]$). Karatzas and Shreve prove the formula for
+        every $f \in C^2$ by localization with stopping times
+        \cite[Theorem~3.3.3]{KS}. In these notes we keep bounded $f'$,
+        $f''$, or check directly that the proof above applies to a
+        particular $f$, as in the sanity check below.
+\end{enumerate}
+\end{remark}
+
+% ---------------------------------------------------------------
+\subsection{The multiplication table}
+
+The proof contains a bookkeeping rule. Writing $\dd X = b\,\dd t + \sigma\,\dd W$,
+the three parts of $(\Delta_k X)^2$ behaved differently: the sums of
+$(\Delta_k A)^2$ and of $\Delta_k A\,\Delta_k W$ vanished in the limit,
+and the sum of $(\Delta_k W)^2$ produced $\dd t$. In the shorthand of
+differentials,
+\[
+  \dd t \cdot \dd t = 0 , \qquad \dd t \cdot \dd W_t = 0 , \qquad
+  \dd W_t \cdot \dd W_t = \dd t ,
+\]
+hence $(\dd X_t)^2 = \sigma^2\,\dd t$, and It\^o's formula is
+\[
+  \dd f(X_t) = f'(X_t)\,\dd X_t + \tfrac12 f''(X_t)\,(\dd X_t)^2 :
+\]
+Taylor's formula to second order, with the table applied to
+$(\dd X_t)^2$ and all higher powers set to $0$. This is how the formula
+is used in practice.
+
+% ---------------------------------------------------------------
+\subsection{Several dimensions}
+
+Let $W = (W^1, \ldots, W^d)$ be a $d$-dimensional Brownian motion
+(Definition~\ref{def:bm-d}): the increment vector $W_t - W_s$ is
+independent of $\F_s$ and $N(0, (t-s)I)$; in particular the components
+are independent one-dimensional Brownian motions. The table gains one
+rule.
+
+\begin{lemma}
+\label{wb:lem-cross-qv-bm}
+For $i \ne j$, a continuous adapted $g$ and $t > 0$,
+$\sum_k g_{t_{k-1}}\,\Delta_k W^i\,\Delta_k W^j \to 0$ in probability as
+$\|\Pi\| \to 0$.
+\end{lemma}
+
+\begin{proof}
+As for Lemma~\ref{wb:lem-weighted-qv}, with $Z_k \triangleq
+\Delta_k W^i\,\Delta_k W^j$: the increment vector
+$(\Delta_k W^1, \ldots, \Delta_k W^d)$ is independent of $\F_{t_{k-1}}$
+with independent $N(0, \Delta_k t)$ components (Definition~\ref{def:bm-d}),
+so $\E[Z_k \mid \F_{t_{k-1}}] = \E[\Delta_k W^i]\,\E[\Delta_k W^j] = 0$ and
+$\E[Z_k^2 \mid \F_{t_{k-1}}] = \E[(\Delta_k W^i)^2]\,\E[(\Delta_k W^j)^2]
+= (\Delta_k t)^2$. Hence for $|g| \le C$ the cross terms vanish and
+$\E(\sum_k g_{t_{k-1}} Z_k)^2 \le C^2 t \|\Pi\| \to 0$; the truncation
+argument removes the bound on $g$.
+\end{proof}
+
+So $\dd W^i_t \cdot \dd W^j_t = \delta_{ij}\,\dd t$. For
+\begin{gather*}
+  X_t = X_0 + \int_0^t b_s\,\dd s + \sigma W_t
+  \\
+  (X_0 \in \R^d \text{ $\F_0$-measurable},\
+  b \text{ $\R^d$-valued, progressively measurable,}
+  \\
+  \int_0^T |b_s|\,\dd s < \infty \text{ a.s.},\
+  \sigma \in \R^{d \times d} \text{ constant})
+\end{gather*}
+the table gives $\dd X^i\,\dd X^j = (\sigma\sigma^{\mathsf T})_{ij}\,\dd t$,
+and Taylor's formula to second order reads as follows.
+
+\begin{theorem}[{\cite[Theorem~3.3.6]{KS}}]
+\label{wb:thm-ito-formula-d}
+Let $X$ be as above and $f \in C^2(\R^d)$ with bounded first and second
+partial derivatives. Then, almost surely for all $t \ge 0$,
+\[
+  f(X_t) = f(X_0) + \int_0^t \nabla f(X_s) \cdot b_s\,\dd s
+  + \int_0^t \nabla f(X_s) \cdot \sigma\,\dd W_s
+  + \frac12 \sum_{i, j = 1}^d (\sigma\sigma^{\mathsf T})_{ij}
+    \int_0^t \partial_{ij} f(X_s)\,\dd s ,
+\]
+where $\int_0^t \nabla f(X_s) \cdot \sigma\,\dd W_s
+= \sum_{i, l} \sigma_{il} \int_0^t \partial_i f(X_s)\,\dd W^l_s$.
+\end{theorem}
+
+{\emergencystretch=3em % scratch layout: long inline formula
+The proof is that of Theorem~\ref{wb:thm-ito-formula} with the
+multivariate Taylor formula, the products $\Delta_k W^l\,\Delta_k W^m$
+in $\Delta_k X^i\,\Delta_k X^j = \sum_{l, m} \sigma_{il}\sigma_{jm}\,
+\Delta_k W^l\,\Delta_k W^m + (\text{terms with } \Delta_k A)$ being
+handled by Lemma~\ref{wb:lem-weighted-qv} for $l = m$ and
+Lemma~\ref{wb:lem-cross-qv-bm} for $l \ne m$; we omit it. With $\sigma = \sqrt{2}\, I$, the case of the Langevin
+equation, the last term is $\int_0^t \Delta f(X_s)\,\dd s$, where
+$\Delta f = \sum_i \partial_{ii} f$ is the Laplacian.\par}
+
+\begin{remark}[time-dependent $f$]
+For $f = f(t, x)$ of class $C^{1,2}$ with bounded derivatives, Taylor's
+formula has the extra term $\partial_t f\,\dd t$, and
+$\dd f(t, X_t) = \partial_t f(t, X_t)\,\dd t + \nabla f(t, X_t) \cdot \dd X_t
++ \tfrac12 \sum_{ij} (\sigma\sigma^{\mathsf T})_{ij}\, \partial_{ij} f(t, X_t)\,\dd t$
+\cite[Theorem~3.3.6]{KS}. Example: $f(t, x) = e^{x - t/2}$ and $X = W$
+give $\dd f = f\,\dd W_t$, which says that $e^{W_t - t/2}$ should be a
+martingale. Here $f$ has unbounded derivatives, so the example lies
+outside the bounded case; but the conclusion is checked directly:
+for $s \le t$, by the independence of $W_t - W_s$ from $\F_s$ and
+$\E e^{N} = e^{\tau/2}$ for $N \sim N(0, \tau)$,
+$\E[e^{W_t - t/2} \mid \F_s] = e^{W_s - s/2}\,
+\E\bigl[e^{(W_t - W_s) - (t - s)/2}\bigr] = e^{W_s - s/2}$.
+\end{remark}
+
+% ---------------------------------------------------------------
+\subsection{Sanity check}
+
+Take $f(x) = x^2$ and $X = W$ ($b = 0$, $\sigma = 1$). Here $f'(x) = 2x$
+is not bounded, so Theorem~\ref{wb:thm-ito-formula} does not apply as
+stated, but its proof does: the first-order step needs
+$[2W - 2W^\Pi]_t \to 0$ and $I_t(2W^\Pi) = \sum_i 2W_{t_i}\,\Delta_i W$,
+which are the two facts established in the proof of
+Proposition~\ref{wb:prop-int-w-dw}; the second-order step is trivial,
+since $f'' \equiv 2$ and the remainders vanish. The formula gives
+$W_t^2 = 2\int_0^t W_s\,\dd W_s + t$, which is
+Proposition~\ref{wb:prop-int-w-dw} again. The term $t$ is the one that
+classical calculus would miss, and it is exactly $\qv{W}_t = t$, the growth part of $W^2$.
+
+\medskip
+\noindent\emph{What to remember.} It\^o's formula is Taylor's formula to
+second order with the table $\dd t\,\dd t = \dd t\,\dd W = 0$,
+$\dd W\,\dd W = \dd t$ and all higher terms dropped. The extra term
+$\tfrac12 f''(X)\,\sigma^2\,\dd t$ is the whole difference from the
+classical chain rule; it comes from $(\dd W_t)^2 = \dd t$, that is, from
+Section~\ref{sec:bm-rough}.
+
+% ===============================================================
+\section{Section 8: Back to Langevin diffusion (draft, 2026-12-11)}
+\label{wb:ch8-draft}
+
+{\emergencystretch=3em % scratch layout: unbreakable \texttt labels
+Draft of the whole Section~\ref{sec:langevin}. It uses the
+$d$-dimensional It\^o formula of Section~7
+(Theorem~\ref{wb:thm-ito-formula-d}) with $\sigma = \sqrt{2}\,I$, and
+cites K\&S for the existence of the solution. Labels \texttt{wb:*}; for
+main: \texttt{prop:\allowbreak langevin-generator}, \texttt{eq:\allowbreak fokker-planck},
+\texttt{prop:\allowbreak langevin-stationary}, \texttt{eq:\allowbreak euler-maruyama}.\par}
+
+\medskip
+\noindent\textbf{\large 8\ \ Back to Langevin diffusion}
+\medskip
+
+We return to the equation of Section~\ref{sec:motivation},
+\begin{equation}
+  \dd X_t = -\nabla U(X_t)\,\dd t + \sqrt{2}\,\dd W_t ,
+  \tag{\ref{eq:langevin-sde}}
+\end{equation}
+and say what it means, what it does, and why the discrete scheme that
+produced it has the form it has. Throughout, $U\colon \R^d \to \R$ is
+$C^2$ with $\nabla U$ Lipschitz continuous, $W$ is a $d$-dimensional
+Brownian motion, and $X_0$ is $\F_0$-measurable with $\E|X_0|^2 < \infty$.
+
+% ---------------------------------------------------------------
+\subsection{The equation and its meaning}
+
+Equation~\eqref{eq:langevin-sde} is shorthand for the integral equation
+\begin{equation}
+  X_t = X_0 - \int_0^t \nabla U(X_s)\,\dd s + \sqrt{2}\,W_t ,
+  \qquad 0 \le t < \infty .
+  \label{wb:eq8-langevin-int}
+\end{equation}
+A \emph{solution} is a continuous adapted process $X$ satisfying
+\eqref{wb:eq8-langevin-int} almost surely for all $t$; the first
+integral is then an ordinary integral along the path, since
+$s \mapsto \nabla U(X_s)$ is continuous. Under our assumptions on $U$
+(Lipschitz $\nabla U$ has linear growth, $|\nabla U(x)| \le |\nabla U(0)|
++ L|x|$) a solution exists and is unique up to indistinguishability,
+with $\sup_{s \le T} \E|X_s|^2 < \infty$ for every $T$
+\cite[Theorems~5.2.5 and~5.2.9]{KS}; these apply because $X_0$, being
+$\F_0$-measurable, is independent of $W$, and the solution they
+produce is adapted to the augmentation of $\sigma(X_0) \vee \F^W_t$,
+which is contained in $\F_t$. We take this for granted. (With noise of
+constant coefficient the existence is in fact elementary:
+$Y = X - \sqrt{2}\,W$ solves, path by path, the ordinary differential
+equation $Y'_t = -\nabla U(Y_t + \sqrt{2}\,W_t)$ with a Lipschitz right
+side.) Thus $X$ is a process of the kind treated in
+Section~\ref{sec:ito-formula}: a drift $b_t = -\nabla U(X_t)$,
+continuous and adapted, and the constant volatility
+$\sigma = \sqrt{2}\,I$.
+
+Note what the equation does \emph{not} say. The term $\sqrt{2}\,\dd W_t$
+cannot be read as $\sqrt{2}\,W'_t\,\dd t$ for a velocity $W'$: no such
+process exists (Section~\ref{sec:bm-rough}, Corollary~\ref{cor:bm-inf-var}).
+The noise enters only through the increments of $W$, and the equation
+is a statement about integrals. In \eqref{wb:eq8-langevin-int} itself
+no stochastic integral appears, because the noise coefficient is
+constant; a state-dependent coefficient $\sigma(X_t)\,\dd W_t$ would
+require the It\^o integral of Section~\ref{sec:ito-integral}. The
+stochastic integral enters as soon as we ask what a function of $X_t$
+does, which is the next step.
+
+% ---------------------------------------------------------------
+\subsection{The generator and the Fokker--Planck equation}
+
+Let $f \in C^2(\R^d)$ have bounded first and second partial derivatives.
+By It\^o's formula (Theorem~\ref{wb:thm-ito-formula-d}) with
+$b = -\nabla U(X)$ and $\sigma\sigma^{\mathsf T} = 2I$,
+\begin{equation}
+  f(X_t) = f(X_0) + \int_0^t (Lf)(X_s)\,\dd s
+  + \sqrt{2} \int_0^t \nabla f(X_s) \cdot \dd W_s ,
+  \qquad
+  Lf \triangleq -\nabla U \cdot \nabla f + \Delta f .
+  \label{wb:eq8-ito-langevin}
+\end{equation}
+The operator $L$ is the \emph{generator} of the Langevin diffusion: it
+collects the drift $-\nabla U \cdot \nabla f$ and the second-order term
+$\tfrac12 \cdot 2\,\Delta f$ that the noise contributes through
+$\dd W^i \dd W^j = \delta_{ij}\,\dd t$ (Lemma~\ref{wb:lem-cross-qv-bm}),
+which kills the mixed derivatives. The stochastic integral in~\eqref{wb:eq8-ito-langevin}
+is $\sqrt{2}\sum_i \int_0^t \partial_i f(X_s)\,\dd W^i_s$, a sum of
+martingales with mean zero (Theorem~\ref{wb:thm-ito-int}; each
+$\partial_i f(X)$ is bounded, continuous and adapted, hence in
+$\mathcal{L}^2(W^i)$), and $f(X_t)$,
+$(Lf)(X_s)$ are integrable, since $|f(x)| + |Lf(x)| \le C(1 + |x|^2)$
+by the bounds on the derivatives of $f$ and the growth of $\nabla U$,
+while $\sup_{s \le t} \E|X_s|^2 < \infty$. Taking expectations, and
+exchanging expectation and time integral by Fubini's theorem,
+\begin{equation}
+  \E f(X_t) = \E f(X_0) + \int_0^t \E\,(Lf)(X_s)\,\dd s ,
+  \qquad\text{that is,}\qquad
+  \frac{\dd}{\dd t}\,\E f(X_t) = \E\,(Lf)(X_t) ,
+  \label{wb:eq8-dynkin}
+\end{equation}
+where $s \mapsto \E\,(Lf)(X_s)$ is continuous: $Lf(X_s) \to Lf(X_r)$ as
+$s \to r$ path by path, and $|Lf(x)| \le C(1 + |x|)$ together with
+$\sup_{s \le t} \E|X_s|^2 < \infty$ makes the family
+$\{Lf(X_s)\}_{s \le t}$ uniformly integrable.
+
+\begin{proposition}
+\label{wb:prop-langevin-generator}
+Suppose that $X_t$ has a density $p_t$ for every $t > 0$, and that
+$(t, x) \mapsto p_t(x)$ is $C^{1,2}$ on $(0, \infty) \times \R^d$. Then $p$
+solves the \emph{Fokker--Planck equation}
+\begin{equation}
+  \partial_t p_t = \nabla \cdot \bigl(p_t\,\nabla U\bigr) + \Delta p_t ,
+  \qquad t > 0 .
+  \label{wb:eq8-fokker-planck}
+\end{equation}
+(A deterministic start $X_0 = x_0$ has no density, which is why $t = 0$
+is excluded.)
+\end{proposition}
+
+\begin{proof}
+Take $f \in C^\infty$ with compact support; its derivatives are
+bounded, so \eqref{wb:eq8-dynkin} applies, and subtracting it at a time
+$t_0 > 0$ from itself at $t > t_0$ gives
+\[
+  \int f\,p_t\,\dd x - \int f\,p_{t_0}\,\dd x
+  = \int_{t_0}^t \int (Lf)\,p_s\,\dd x\,\dd s .
+\]
+Integrate by parts in $x$; the boundary terms vanish because $f$ has
+compact support:
+\[
+  \int (Lf)\,p_s\,\dd x
+  = \int \bigl(-\nabla U \cdot \nabla f\bigr) p_s\,\dd x + \int (\Delta f)\,p_s\,\dd x
+  = \int f\,\nabla \cdot (p_s \nabla U)\,\dd x + \int f\,\Delta p_s\,\dd x .
+\]
+Hence $\int f\,\bigl[p_t - p_{t_0} - \int_{t_0}^t \bigl(\nabla \cdot (p_s \nabla U)
++ \Delta p_s\bigr)\dd s\bigr]\dd x = 0$ for every test function $f$; the
+bracket is continuous in $x$, so it vanishes, and differentiating in $t$
+gives \eqref{wb:eq8-fokker-planck}.
+\end{proof}
+
+The Fokker--Planck equation describes the same motion from the point of
+view of the law: the drift transports probability mass along
+$-\nabla U$, and the noise diffuses it: the Laplacian enters with
+coefficient $1 = \tfrac12 \cdot 2$, half the rate at which the covariance
+$2tI$ of $\sqrt{2}\,W_t$ grows (in the terms of Karatzas and Shreve, the
+diffusion matrix is $\sigma\sigma^{\mathsf T} = 2I$). The operator
+$L^* p = \nabla \cdot (p \nabla U) + \Delta p$ on the right is the formal
+adjoint of $L$ \cite[(5.1.8)]{KS}, as the integration by parts shows.
+
+% ---------------------------------------------------------------
+\subsection{The stationary distribution}
+
+\begin{proposition}
+\label{wb:prop-langevin-stationary}
+Suppose $Z \triangleq \int_{\R^d} e^{-U(x)}\,\dd x < \infty$ and put
+$\pi(x) \triangleq Z^{-1} e^{-U(x)}$. Then $\pi$ is a stationary
+solution of the Fokker--Planck equation: $L^*\pi = 0$.
+\end{proposition}
+
+\begin{proof}
+$\nabla \pi = -\pi\,\nabla U$, so $\pi\,\nabla U + \nabla \pi = 0$ and
+\[
+  L^*\pi = \nabla \cdot \bigl(\pi\,\nabla U\bigr) + \Delta \pi
+  = \nabla \cdot \bigl(\pi\,\nabla U + \nabla \pi\bigr) = 0 .
+  \qedhere
+\]
+\end{proof}
+
+So $\pi$ is a stationary solution of the Fokker--Planck equation. That
+the law $\pi$ is in fact \emph{invariant}, that is, $X_0 \sim \pi$
+implies $X_t \sim \pi$ for all $t$, needs a uniqueness statement for
+the Fokker--Planck equation in a class that contains the laws of $X_t$;
+we take it from the literature \cite[Chapter~4]{Pavliotis}. (Here
+$\int |x|^2\,\pi(\dd x) < \infty$ is needed for $X_0 \sim \pi$ to fit
+our standing assumption $\E|X_0|^2 < \infty$; for $U(x) = \log(1 + x^2)$,
+say, $\nabla U$ is Lipschitz but $\pi$ is the Cauchy law.) From the same
+sources: if $U$ is strongly convex, $\nabla^2 U \ge mI$, then
+$W_2(\text{law of } X_t, \pi) \le e^{-mt}\, W_2(\text{law of } X_0, \pi)$
+in the quadratic Wasserstein distance, from any start; under the weaker
+condition that $\pi$ satisfies a Poincar\'e inequality with constant
+$C_P$, the $\chi^2$-distance to $\pi$ decays like $e^{-2t/C_P}$ for
+initial laws whose density with respect to $\pi$ lies in $L^2(\pi)$. This is the reason the
+Langevin diffusion is used: it is a dynamics whose long-time law is a
+prescribed distribution $\pi \propto e^{-U}$, given through $U$ only,
+with no need to know the normalizing constant $Z$. In statistics and
+machine learning $U$ is a negative log-posterior or a loss, and
+simulating $X$ is a way to sample from $\pi$.
+
+% ---------------------------------------------------------------
+\subsection{Discretization: Euler--Maruyama}
+
+To simulate $X$ we discretize~\eqref{wb:eq8-langevin-int} with a step
+$h > 0$. Over $[kh, (k+1)h]$ the drift integral is approximated by its
+left-endpoint value, $-h\,\nabla U(X_{kh})$, exactly the It\^o choice of
+Section~\ref{sec:ito-choice}, and the noise increment
+$\sqrt{2}\,(W_{(k+1)h} - W_{kh})$ is $N(0, 2h I)$, that is,
+$\sqrt{2h}\,\xi_k$ with $\xi_k$ standard normal and independent of the
+past. This gives the \emph{Euler--Maruyama} scheme
+\begin{equation}
+  X_{k+1} = X_k - h\,\nabla U(X_k) + \sqrt{2h}\;\xi_k ,
+  \qquad k = 0, 1, 2, \ldots ,
+  \label{wb:eq8-euler-maruyama}
+\end{equation}
+the noisy gradient step with which Section~\ref{sec:motivation} begins,
+known in this context as the unadjusted Langevin algorithm. The scaling $\sqrt{h}$ of the noise,
+against $h$ for the drift, is now explained: it is the size
+$\sqrt{\Delta t}$ of a Brownian increment over a step $\Delta t$
+(Section~\ref{sec:bm-rough}), and it is what makes $\sum_k \sqrt{2h}\,\xi_k$
+a random walk converging to $\sqrt{2}\,W$ (Section~\ref{sec:rw-to-bm})
+while $\sum_k h\,\nabla U(X_k)$ is a Riemann sum.
+
+Two remarks on what the scheme does and does not do. First, as
+$h \to 0$ with $kh = t$ fixed, $X_k$ converges to $X_t$: the
+Euler--Maruyama scheme is consistent, with a mean-square error of order
+$\sqrt{h}$ for a general SDE, of order $h$ here, the noise coefficient
+being constant, when $\nabla U$ is smooth, and of order $h$ for
+expectations of smooth functions when $U$ is smooth
+\cite[Chapter~5]{Pavliotis}. Second, for
+fixed $h$ the chain \eqref{wb:eq8-euler-maruyama} has, under conditions
+on $U$ and $h$, its own stationary law, which is not $\pi$ but close to
+it for small $h$; the bias is removed by a Metropolis acceptance step
+(the Metropolis-adjusted Langevin algorithm), at the price of a rejected
+move now and then. One line shows both effects: for $U(x) = x^2/2$,
+$d = 1$, the chain is $X_{k+1} = (1 - h) X_k + \sqrt{2h}\,\xi_k$, with
+stationary law $N(0, 1/(1 - h/2))$ for $h < 2$, close to $\pi = N(0, 1)$
+for small $h$ but not equal to it, and with no stationary law at all for
+$h \ge 2$. Both points belong to the numerical analysis of SDEs and are
+not pursued here.
+
+\medskip
+\noindent\emph{What to remember.} The Langevin equation is the integral
+equation \eqref{wb:eq8-langevin-int}; its noise is Brownian, not a
+velocity. It\^o's formula turns it into the generator
+$L = -\nabla U \cdot \nabla + \Delta$, whose adjoint equation is
+Fokker--Planck, and $\pi \propto e^{-U}$ is a stationary solution
+because $\pi \nabla U + \nabla \pi = 0$. Euler--Maruyama is the left-endpoint
+discretization, with noise of size $\sqrt{h}$ because
+$(\dd W)^2 = \dd t$.
+
+% ===============================================================
+\section{Sections 3.6--3.8 (optional): Wiener measure, the Markov property, the Brownian filtration (draft, 2026-12-11)}
+\label{wb:ch3-6-8-draft}
+
+Drafts of the three optional subsections of Section~\ref{sec:bm}, along
+K\&S Sections~2.4, 2.5 and~2.7, no stopping times. 3.8 is the proof
+drafted earlier (Steps~0--5 of the pending entry), with Step~0 replaced
+by Lemma~\ref{lem:augmentation} of Appendix~A. Labels \texttt{wb:*}; for
+main: \texttt{def:weak-conv}, \texttt{thm:donsker}, \texttt{def:wiener},
+\texttt{lem:freezing}, \texttt{def:markov}, \texttt{thm:bm-markov},
+\texttt{thm:bm-filtration}, \texttt{cor:blumenthal}.
+
+\medskip
+\noindent\textbf{\large 3.6\ \ Weak convergence and Wiener measure}
+\medskip
+
+Sections~\ref{sec:bm-construction} and~\ref{sec:bm-levy} built a Brownian
+motion; Section~\ref{sec:rw-to-bm} only suggested one, as the limit of
+a random walk, with the central limit theorem for one time at a time.
+This section says in what sense the whole path of the walk converges to
+the whole path of $W$. It is optional.
+
+\paragraph{The path space.}
+Let $C[0, \infty)$ be the set of continuous functions
+$\omega\colon [0, \infty) \to \R$, with the metric
+\[
+  \rho(\omega_1, \omega_2) \triangleq \sum_{n=1}^{\infty} 2^{-n}
+  \Bigl( \max_{0 \le t \le n} |\omega_1(t) - \omega_2(t)| \wedge 1 \Bigr) ,
+\]
+under which $\omega_k \to \omega$ means uniform convergence on every
+bounded interval. $(C[0, \infty), \rho)$ is a complete separable metric
+space \cite[Problem~2.4.1]{KS}, and its Borel $\sigma$-field
+$\B(C[0, \infty))$ is generated by the cylinder sets
+$\{\omega : (\omega(t_1), \ldots, \omega(t_n)) \in \Gamma\}$ of
+Section~\ref{sec:bm-construction} \cite[Problem~2.4.2]{KS}. A continuous
+process $X$ on $(\Omega, \F, \Prob)$ is therefore a random variable with
+values in $C[0, \infty)$: the map $\omega \mapsto X_\cdot(\omega)$ is
+$\F/\B(C[0, \infty))$-measurable, because the preimage of every
+cylinder set is the event $\{(X_{t_1}, \ldots, X_{t_n}) \in \Gamma\} \in \F$.
+Its law $\Prob \circ X^{-1}$ is a probability measure on
+$C[0, \infty)$, determined by the finite-dimensional distributions,
+since these determine it on the cylinder sets, a $\pi$-system generating
+$\B(C[0, \infty))$ (Theorem~\ref{thm:dynkin}).
+
+{\emergencystretch=3em % scratch layout: long first line
+\begin{definition}[{\cite[Definition~2.4.21]{KS}}]
+\label{wb:def-wiener}
+\emph{Wiener measure} $\Prob^*$ is the law on
+$(C[0, \infty),\allowbreak \B(C[0, \infty)))$ of a Brownian motion: the unique
+probability measure under which the coordinate process
+$W_t(\omega) \triangleq \omega(t)$, with its natural filtration, is a
+Brownian motion.
+\end{definition}}
+
+Existence: under the law of the Brownian motion of
+Theorem~\ref{thm:bm-exists} the coordinate process has the
+finite-dimensional distributions~\eqref{eq:bm-fdd}, hence independent
+$N(0, \Delta t)$ increments, and Lemma~\ref{lem:indep-incr} makes it a
+Brownian motion for its natural filtration. Uniqueness is the remark
+above, since all Brownian motions have the finite-dimensional
+distributions~\eqref{eq:bm-fdd}; the same remark shows that the two
+descriptions in Definition~\ref{wb:def-wiener} agree. The space $(C[0, \infty), \B(C[0, \infty)), \Prob^*)$
+is the \emph{canonical} probability space for Brownian motion
+\cite[Remark~2.4.22]{KS}; any statement about the paths of a Brownian
+motion, for instance those of Section~\ref{sec:bm-rough}, is a statement
+about $\Prob^*$.
+
+\paragraph{Weak convergence.}
+\begin{definition}[{\cite[Definitions~2.4.3 and~2.4.4]{KS}}]
+\label{wb:def-weak-conv}
+Probability measures $\Prob_n$ on a metric space $S$ \emph{converge
+weakly} to $\Prob$, written $\Prob_n \Rightarrow \Prob$, if
+$\int f\,\dd\Prob_n \to \int f\,\dd\Prob$ for every bounded continuous
+$f\colon S \to \R$. Random variables $X_n$ with values in $S$, possibly
+on different probability spaces, \emph{converge in distribution} to $X$
+if their laws converge weakly, that is, $\E f(X_n) \to \E f(X)$ for all
+bounded continuous $f$.
+\end{definition}
+
+For $S = \R$ this is the convergence of the central limit theorem used
+in Section~\ref{sec:rw-to-bm}. For $S = C[0, \infty)$ it is convergence
+of the laws of whole paths, and $f$ may be any bounded continuous
+functional of the path, for instance $f(\omega) = \max_{t \le 1} |\omega(t)|
+\wedge 1$ or $f(\omega) = \varphi(\max_{t \le 1} \omega(t))$ with $\varphi$
+continuous, equal to $1$ on $(-\infty, a - \varepsilon]$ and to $0$ on
+$[a, \infty)$, a smoothed version of ``the path stays below $a$ on
+$[0, 1]$''.
+
+\paragraph{Donsker's theorem.}
+Let $\xi_1, \xi_2, \ldots$ be independent, identically distributed, with
+mean $0$ and variance $\sigma^2 \in (0, \infty)$, and
+$S_0 = 0$, $S_k = \xi_1 + \dots + \xi_k$. The \emph{interpolated walk} of
+Section~\ref{sec:rw-to-bm}, now with time step $1/n$ and general steps
+in place of coin tosses, is
+\begin{equation}
+  X^{(n)}_t \triangleq \frac{1}{\sigma\sqrt{n}}
+  \Bigl( S_{\lfloor nt \rfloor} + (nt - \lfloor nt \rfloor)\,
+  \xi_{\lfloor nt \rfloor + 1} \Bigr) ,
+  \qquad t \ge 0 ,
+  \label{wb:eq36-walk}
+\end{equation}
+the walk sped up by $n$ and divided by $\sigma\sqrt{n}$, joined linearly
+between its steps; its paths are continuous.
+
+\begin{theorem}[Donsker's invariance principle; {\cite[Theorem~2.4.20]{KS}}]
+\label{wb:thm-donsker}
+The processes $X^{(n)}$ converge in distribution, as random variables
+with values in $C[0, \infty)$, to a Brownian motion: the laws
+$\Prob \circ (X^{(n)})^{-1}$ converge weakly to Wiener measure $\Prob^*$.
+\end{theorem}
+
+{\emergencystretch=3em % scratch layout: unbreakable "Lindeberg--Levy"
+The convergence of the finite-dimensional distributions is the central
+limit theorem in its Lindeberg--L\'evy form, applied to the independent
+increments of $S$, the interpolation term being at most
+$|\xi_{\lfloor nt \rfloor + 1}|/(\sigma\sqrt{n}) \to 0$ in probability
+\cite[Theorem~2.4.17]{KS}; for coin tosses it is the computation of
+Section~\ref{sec:rw-to-bm}. Finite-dimensional convergence alone does
+not give convergence of the laws on $C[0, \infty)$. What the proof adds
+is \emph{tightness}: the laws of $X^{(n)}$ put most of their mass on
+one compact set of paths, uniformly in $n$, which by the
+Arzel\`a--Ascoli theorem means a uniform control of the modulus of
+continuity \cite[Theorems~2.4.9 and~2.4.10]{KS}, obtained from an
+estimate of the maximal fluctuation of the walk over short time spans
+\cite[Lemmas~2.4.18 and~2.4.19]{KS}. Tightness and the
+finite-dimensional limits together give the theorem: by Prohorov's
+theorem every subsequence has a weakly convergent further subsequence,
+and the finite-dimensional distributions identify every such limit as
+$\Prob^*$ \cite[Theorems~2.4.7 and~2.4.15]{KS}. The name ``invariance
+principle'' records that the limit does not depend on the law of the
+steps: coin tosses, as in Section~\ref{sec:rw-to-bm}, or any other
+steps with mean $0$ and variance $\sigma^2$ give the same Brownian
+limit. In practice the theorem is used through its definition: for
+every bounded continuous functional $f$ on $C[0, \infty)$,
+$\E f(X^{(n)}) \to \E f(W)$; for instance the maximum of the walk,
+$\max_{k \le n} S_k/(\sigma\sqrt{n}) = \max_{t \le 1} X^{(n)}_t$, has the
+law of $\max_{t \le 1} W_t$ as its limit.\par}
+
+\medskip
+\noindent\textbf{\large 3.7\ \ The Markov property and the Brownian family}
+\medskip
+
+Brownian motion forgets its past: the future increments are
+independent of everything that happened before, so, given the present
+position, the future positions do not depend on the past.
+This section states this as the Markov property, with the Gauss kernel
+of Section~\ref{sec:bm-def} as transition density, and introduces
+Brownian motions started at an arbitrary point. It is optional; it
+stops before the strong Markov property, which needs stopping times
+\cite[Section~2.6]{KS}.
+
+\paragraph{A tool: freezing a known variable.}
+\begin{lemma}
+\label{wb:lem-freezing}
+Let $\mathcal{H} \subseteq \F$ be a $\sigma$-field, $X$ an
+$\mathcal{H}$-measurable random variable with values in $\R^k$, $D$ an
+$\R^n$-valued random vector independent of $\mathcal{H}$, and
+$\varphi\colon \R^k \times \R^n \to \R$ bounded and Borel. Then
+\[
+  \E\bigl[\varphi(X, D) \bigm| \mathcal{H}\bigr] = \Phi(X) \quad\text{a.s.},
+  \qquad \Phi(x) \triangleq \E\,\varphi(x, D) .
+\]
+\end{lemma}
+
+\begin{proof}
+For $\varphi(x, y) = \mathbf{1}_A(x)\mathbf{1}_B(y)$ with Borel $A, B$,
+both sides equal $\mathbf{1}_A(X)\,\Prob[D \in B]$: take out the known
+factor and use independence (Proposition~\ref{prop:cond-exp}(ii), (iv)).
+The sets $A \times B$ form a $\pi$-system generating
+$\B(\R^k \times \R^n)$, and the class of Borel sets $E$ for which the
+identity holds with $\varphi = \mathbf{1}_E$ is a Dynkin system
+(linearity, and monotone limits by bounded convergence and
+Proposition~\ref{prop:cond-exp}(v)); so it holds for all indicators
+(Theorem~\ref{thm:dynkin}), then for simple $\varphi$ by linearity, then
+for bounded Borel $\varphi$ by bounded convergence. Measurability of
+$\Phi$ is Fubini's theorem.
+\end{proof}
+
+\paragraph{The Markov property.}
+Let $W$ be a $d$-dimensional Brownian motion (Definition~\ref{def:bm-d})
+and $p(y \mid x, t)$ the Gauss kernel~\eqref{eq:gauss-kernel}, the
+density of $N(x, tI)$.
+
+\begin{theorem}[{\cite[Theorem~2.5.12]{KS}}]
+\label{wb:thm-bm-markov}
+For $s \ge 0$, $t > 0$ and bounded Borel $f\colon \R^d \to \R$,
+\begin{equation}
+  \E\bigl[f(W_{s+t}) \bigm| \F_s\bigr]
+  = \int_{\R^d} f(y)\, p(y \mid W_s, t)\,\dd y
+  = \E\bigl[f(W_{s+t}) \bigm| W_s\bigr]
+  \qquad\text{a.s.}
+  \label{wb:eq37-markov}
+\end{equation}
+More generally, for $s < t_1 < \dots < t_n$ and bounded Borel $g$ on
+$(\R^d)^n$, $\E[g(W_{t_1}, \ldots, W_{t_n}) \mid \F_s]$ is a function of
+$W_s$ alone \cite[Proposition~2.5.15]{KS}.
+\end{theorem}
+
+\begin{proof}
+Write $W_{s+t} = W_s + D$ with $D = W_{s+t} - W_s$, which is independent
+of $\F_s$ and $N(0, tI)$. Lemma~\ref{wb:lem-freezing} with
+$\mathcal{H} = \F_s$, $X = W_s$ and $\varphi(x, y) = f(x + y)$ gives
+$\E[f(W_{s+t}) \mid \F_s] = \Phi(W_s)$ with
+$\Phi(x) = \E f(x + D) = \int f(y)\, p(y \mid x, t)\,\dd y$. The middle
+term of~\eqref{wb:eq37-markov} is $\sigma(W_s)$-measurable, so
+conditioning it on $W_s$ changes nothing (tower property), which gives
+the second equality. For the general statement write
+$(W_{t_1}, \ldots, W_{t_n})$ as $W_s$ plus the vector of increments
+$(W_{t_1} - W_s, \ldots, W_{t_n} - W_s)$, which is independent of $\F_s$:
+each $W_{t_j} - W_{t_{j-1}}$ (with $t_0 = s$) is independent of
+$\F_{t_{j-1}}$, which contains $\F_s$ and the earlier increments, so by
+induction on $j$ the vector of consecutive increments, and hence the
+vector above, is independent of $\F_s$. Then apply the lemma again.
+\end{proof}
+
+Identity~\eqref{wb:eq37-markov} is the \emph{Markov property}: the
+conditional law of the future given the whole past is a function of the
+present state, namely $N(W_s, tI)$, and $p(y \mid x, t)$ is the
+\emph{transition density}: the density of the position after time $t$
+when the present position is $x$. Transition densities compose: for
+$s, t > 0$,
+\[
+  \int_{\R^d} p(y \mid x, s)\, p(z \mid y, t)\,\dd y = p(z \mid x, s + t) ,
+\]
+the \emph{Chapman--Kolmogorov equation}, which is
+Lemma~\ref{lem:gauss-facts}(a) integrated over $y$, in each coordinate,
+the $d$-dimensional kernel being a product of one-dimensional ones;
+probabilistically, it is~\eqref{wb:eq37-markov} applied twice.
+
+\begin{definition}[{\cite[Definitions~2.5.1 and~2.5.10]{KS}}]
+\label{wb:def-markov}
+An adapted $\R^d$-valued process $X$ is a \emph{Markov process} if for
+all $s, t \ge 0$ and Borel $\Gamma \subseteq \R^d$,
+\[
+  \Prob\bigl[X_{s+t} \in \Gamma \bigm| \F_s\bigr]
+  = \Prob\bigl[X_{s+t} \in \Gamma \bigm| X_s\bigr] \qquad\text{a.s.}
+\]
+A continuous adapted process $B$ is a \emph{Brownian motion starting at
+$x \in \R^d$} if $B_0 = x$ a.s.\ and, for $0 \le s < t$, $B_t - B_s$ is
+independent of $\F_s$ and $N(0, (t-s)I)$; equivalently, $B - x$ is a
+Brownian motion in the sense of Definition~\ref{def:bm-d}.
+\end{definition}
+
+By Theorem~\ref{wb:thm-bm-markov} (with $f = \mathbf{1}_\Gamma$), $W$ is
+a Markov process, and so is every Brownian motion starting at $x$, with
+the same transition density. The conditional law of $B_{s+t}$ given
+$\F_s$ is $N(B_s, tI)$, whatever $x$ is: the starting point is
+forgotten.
+
+\paragraph{The Brownian family.}
+On the canonical space $C([0, \infty); \R^d)$, the $d$-dimensional
+analogue of the space of Section~\ref{sec:wiener-measure} (the same
+metric with the Euclidean norm, the cylinder $\sigma$-field, and Wiener
+measure the product of $d$ copies \cite[p.~72]{KS}), with the
+coordinate process $B_t(\omega) = \omega(t)$ and its natural filtration
+$\F^B_t = \sigma(B_u;\ u \le t)$, let $\Prob^x$ be the law of $x + W$,
+the Brownian motion starting at $x$. The family
+$\{\Prob^x\}_{x \in \R^d}$, with the one process $B$, is the
+\emph{Brownian family} \cite[Definition~2.5.8]{KS}: under $\Prob^x$, $B$
+is a Brownian motion starting at $x$, and $x \mapsto \Prob^x(F)$ is
+measurable for every $F \in \B(C([0, \infty); \R^d))$; for this
+canonical family it is even Borel measurable \cite[Problem~2.5.2]{KS},
+since it is so for cylinder sets, where it is an integral of Gauss
+kernels, and the cylinder sets generate the $\sigma$-field
+(Theorem~\ref{thm:dynkin}). With this notation the Markov property
+reads, for $t > 0$,
+\[
+  \Prob^x\bigl[B_{s+t} \in \Gamma \bigm| \F^B_s\bigr]
+  = \Prob^{B_s}\bigl[B_t \in \Gamma\bigr] \qquad \Prob^x\text{-a.s.},
+\]
+the right side being the function $y \mapsto \Prob^y[B_t \in \Gamma]
+= \int_\Gamma p(z \mid y, t)\,\dd z$ evaluated at $y = B_s$: after time
+$s$ the process starts afresh from its current position. This is the
+form in which the Markov property is used in the theory of diffusions,
+a \emph{Markov family} \cite[Definition~2.5.11 and
+Proposition~2.5.13]{KS}; under our assumptions on $U$ the Langevin
+diffusion of Section~\ref{sec:langevin} is a Markov process in the same
+sense \cite[Theorem~5.4.20]{KS}, with transition probabilities that are
+in general not explicit.
+
+\medskip
+\noindent\textbf{\large 3.8\ \ The Brownian filtration}
+\medskip
+
+Section~\ref{sec:bm-def} promised a proof that the augmentation of the
+natural filtration of $W$ satisfies the usual conditions and that $W$
+remains a Brownian motion for it. This section gives it, with the
+Markov property of Section~\ref{sec:bm-markov} as the only tool. It is optional.
+
+Let $W$ be a one-dimensional Brownian motion on $(\Omega, \F, \Prob)$,
+$\mathcal{F}^W_t = \sigma(W_u;\ 0 \le u \le t)$ its natural filtration,
+for which it is a Brownian motion (Section~\ref{sec:bm-def}),
+$\mathcal{F}^W_{t+} = \bigcap_{\varepsilon > 0} \mathcal{F}^W_{t+\varepsilon}$,
+and $\mathcal{F}^W_\infty = \sigma(\bigcup_t \mathcal{F}^W_t)$. With
+$\mathcal{N}$ the null sets of $\F$, the \emph{augmented Brownian
+filtration} is
+\[
+  \mathcal{G}_t \triangleq \sigma(\mathcal{F}^W_t \cup \mathcal{N}),
+  \qquad 0 \le t < \infty
+\]
+(Section~\ref{sec:filtrations}). By Lemma~\ref{lem:augmentation}, every
+$A \in \mathcal{G}_t$ differs from some $B \in \mathcal{F}^W_t$ by a null
+set, $A \triangle B \in \mathcal{N}$. (Karatzas and Shreve augment with the subsets of the
+$\Prob$-null sets of $\mathcal{F}^W_\infty$ only \cite[Definition~2.7.2]{KS};
+with all null sets of $\F$ every step below is the same.)
+
+\begin{theorem}[{cf.\ \cite[Proposition~2.7.7 and Theorem~2.7.9]{KS}}]
+\label{wb:thm-bm-filtration}
+$\{\mathcal{G}_t\}$ is right-continuous, $\mathcal{G}_{t+} = \mathcal{G}_t$
+for all $t \ge 0$; since $\mathcal{N} \subseteq \mathcal{G}_0$, it
+satisfies the usual conditions (Definition~\ref{def:usual}); and $\{W_t, \mathcal{G}_t\}$ is a Brownian
+motion.
+\end{theorem}
+
+The idea: by the Markov property the future after $t + \varepsilon$
+depends on the past only through $W_{t+\varepsilon}$, and
+$W_{t+\varepsilon} \to W_t$. So peeking an instant past $t$ tells
+nothing new, and every event of $\mathcal{F}^W_{t+}$ coincides with an
+event of $\mathcal{F}^W_t$ up to a null set. Null sets do not disturb
+independence, so $W$ stays a Brownian motion. The proof has four steps.
+
+\emph{Step 1: the Markov property at time $t+$.} Fix $t \ge 0$, let $Z$
+be bounded and $\mathcal{F}^W_t$-measurable, $t < t_1 < \dots < t_n$,
+$g\colon \R^n \to \R$ bounded and continuous, and
+$Y = Z\,g(W_{t_1}, \ldots, W_{t_n})$. We claim
+\begin{equation}
+  \E[Y \mid \mathcal{F}^W_{t+}] = \E[Y \mid \mathcal{F}^W_t] \quad\text{a.s.}
+  \label{wb:eq38-star}
+\end{equation}
+For $0 \le \varepsilon < t_1 - t$ put
+$D_\varepsilon = (W_{t_1} - W_{t+\varepsilon}, \ldots, W_{t_n} - W_{t+\varepsilon})$
+and $\varphi_\varepsilon(x) = \E\,g(x + D_\varepsilon)$, where $x + D_\varepsilon$
+adds $x$ to every coordinate. The vector $D_\varepsilon$ is independent
+of $\mathcal{F}^W_{t+\varepsilon}$, by the induction on consecutive
+increments used in the proof of Theorem~\ref{wb:thm-bm-markov} (with
+Lemma~\ref{lem:indep-incr} for the natural filtration), so
+Lemma~\ref{wb:lem-freezing} gives the Markov property
+\begin{equation}
+  \E\bigl[g(W_{t_1}, \ldots, W_{t_n}) \bigm| \mathcal{F}^W_{t+\varepsilon}\bigr]
+  = \varphi_\varepsilon(W_{t+\varepsilon}) \qquad\text{a.s.}
+  \label{wb:eq38-M}
+\end{equation}
+If $\varepsilon_m \to \varepsilon$ and $x_m \to x$, then
+$\varphi_{\varepsilon_m}(x_m) \to \varphi_\varepsilon(x)$: by path
+continuity $x_m + D_{\varepsilon_m} \to x + D_\varepsilon$ at every
+$\omega$, and $g$ is bounded and continuous, so bounded convergence
+applies. Now take $\varepsilon_m \downarrow 0$. Since
+$\mathcal{F}^W_{t+} \subseteq \mathcal{F}^W_{t+\varepsilon_m}$, the tower
+property and~\eqref{wb:eq38-M} give
+$\E[g(\cdots) \mid \mathcal{F}^W_{t+}] = \E[U_m \mid \mathcal{F}^W_{t+}]$
+with $U_m = \varphi_{\varepsilon_m}(W_{t+\varepsilon_m})$. By the
+continuity just shown and path continuity, $U_m \to \varphi_0(W_t)$ at
+every $\omega$, boundedly, hence in $L^2$; by the $L^2$ contraction of
+conditional expectation (Proposition~\ref{prop:cond-exp}(v)) the right
+side converges in $L^2$ to $\E[\varphi_0(W_t) \mid \mathcal{F}^W_{t+}]
+= \varphi_0(W_t)$, as $W_t$ is $\mathcal{F}^W_{t+}$-measurable; the
+left side does not depend on $m$. So
+$\E[g(\cdots) \mid \mathcal{F}^W_{t+}] = \varphi_0(W_t)
+= \E[g(\cdots) \mid \mathcal{F}^W_t]$, the last equality
+being~\eqref{wb:eq38-M} with $\varepsilon = 0$. Finally $Z$ is
+measurable for both $\sigma$-fields; taking it out on both sides gives
+\eqref{wb:eq38-star}.
+
+\emph{Step 2: all events.} For every $A \in \mathcal{F}^W_\infty$,
+\begin{equation}
+  \Prob[A \mid \mathcal{F}^W_{t+}] = \Prob[A \mid \mathcal{F}^W_t] \quad\text{a.s.}
+  \label{wb:eq38-starstar}
+\end{equation}
+Let $\mathcal{L}$ be the class of $A \in \mathcal{F}^W_\infty$
+satisfying~\eqref{wb:eq38-starstar} and $\mathcal{P}$ the class of events
+$\{W_{s_1} \in O_1, \ldots, W_{s_k} \in O_k\}$ with $0 \le s_1 < \dots < s_k$
+and $O_i \subseteq \R$ open. $\mathcal{P}$ is a $\pi$-system (merge the
+lists of times, intersect the open sets at a common time) generating
+$\mathcal{F}^W_\infty$, since open sets generate $\B(\R)$. $\mathcal{L}$
+is a Dynkin system: it contains $\Omega$; it is closed under proper
+differences by linearity; and under increasing limits, because
+$\mathbf{1}_{A_k} \uparrow \mathbf{1}_A$ in $L^2$ and
+Proposition~\ref{prop:cond-exp}(v) passes this to both sides. And
+$\mathcal{P} \subseteq \mathcal{L}$: for open $O$ the functions
+$h_m(x) = \min\{1, m\operatorname{dist}(x, \R \setminus O)\}$ (with
+$h_m \equiv 1$ if $O = \R$) are continuous with $h_m \uparrow \mathbf{1}_O$;
+for $A = \bigcap_i \{W_{s_i} \in O_i\}$ the products
+$U_m = \prod_i h^{(i)}_m(W_{s_i})$ increase to $\mathbf{1}_A$, and each
+$U_m$ is of the form $Z\,g(W_{t_1}, \ldots, W_{t_n})$ of Step~1, the
+factors with $s_i \le t$ forming $Z$ (if all $s_i \le t$,
+\eqref{wb:eq38-star} is trivial). So \eqref{wb:eq38-star} holds for
+$U_m$, and $U_m \to \mathbf{1}_A$ in $L^2$ passes it to
+\eqref{wb:eq38-starstar}. By Theorem~\ref{thm:dynkin},
+$\mathcal{L} = \mathcal{F}^W_\infty$.
+
+\emph{Step 3: right-continuity.} First,
+$\mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$: for $A \in \mathcal{F}^W_{t+}$,
+$\Prob[A \mid \mathcal{F}^W_{t+}] = \mathbf{1}_A$, so by
+\eqref{wb:eq38-starstar} $\mathbf{1}_A = Y$ a.s.\ for an
+$\mathcal{F}^W_t$-measurable version $Y$ of $\Prob[A \mid \mathcal{F}^W_t]$;
+with $B = \{Y = 1\} \in \mathcal{F}^W_t$ we get
+$A \triangle B \subseteq \{\mathbf{1}_A \ne Y\} \in \mathcal{N}$, hence
+$A \in \mathcal{G}_t$ by Lemma~\ref{lem:augmentation}. Second,
+$\mathcal{G}_{t+} \subseteq \mathcal{G}_t$: for
+$A \in \mathcal{G}_{t+} = \bigcap_n \mathcal{G}_{t+1/n}$ choose
+$B_n \in \mathcal{F}^W_{t+1/n}$ with $A \triangle B_n \in \mathcal{N}$ and
+put $B = \bigcap_{m} \bigcup_{n \ge m} B_n$. For every $M$,
+$B = \bigcap_{m \ge M} \bigcup_{n \ge m} B_n$ uses only $B_n$ with
+$n \ge M$, all in $\mathcal{F}^W_{t+1/M}$; so
+$B \in \mathcal{F}^W_{t+} \subseteq \mathcal{G}_t$. And
+$A \triangle B \subseteq \bigcup_n (A \triangle B_n) \in \mathcal{N}$: a point
+of $B \setminus A$ lies in some $B_n \setminus A$, and a point of
+$A \setminus B$ lies outside $B_n$ for all large $n$, hence in
+$A \setminus B_n$. Therefore $A = B \triangle (A \triangle B) \in \mathcal{G}_t$.
+Since $\mathcal{G}_t \subseteq \mathcal{G}_{t+}$ always,
+$\mathcal{G}_{t+} = \mathcal{G}_t$; and $\mathcal{N} \subseteq \mathcal{G}_0$
+by construction, so the usual conditions hold.
+
+\emph{Step 4: $W$ is a Brownian motion for $\{\mathcal{G}_t\}$.}
+Continuity, $W_0 = 0$ a.s.\ and the laws of the increments do not
+involve the filtration, and $W$ is adapted since
+$\mathcal{F}^W_t \subseteq \mathcal{G}_t$. For $s < t$, $A \in \mathcal{G}_s$
+and Borel $\Gamma$, take $B \in \mathcal{F}^W_s$ with
+$A \triangle B \in \mathcal{N}$; the events $A \cap \{W_t - W_s \in \Gamma\}$
+and $B \cap \{W_t - W_s \in \Gamma\}$ differ by a subset of
+$A \triangle B$, so
+\[
+  \Prob(A \cap \{W_t - W_s \in \Gamma\})
+  = \Prob(B \cap \{W_t - W_s \in \Gamma\})
+  = \Prob(B)\,\Prob(W_t - W_s \in \Gamma)
+  = \Prob(A)\,\Prob(W_t - W_s \in \Gamma) ,
+\]
+and $W_t - W_s$ is independent of $\mathcal{G}_s$. \qed
+
+\begin{corollary}[Blumenthal's zero--one law; cf.\ {\cite[Theorem~2.7.17]{KS}}]
+\label{wb:cor-blumenthal}
+Every event of $\mathcal{F}^W_{0+}$ has probability $0$ or $1$.
+\end{corollary}
+
+\begin{proof}
+By Step~3, $\mathcal{F}^W_{0+} \subseteq \mathcal{G}_0
+= \sigma(\sigma(W_0) \cup \mathcal{N})$, and $W_0 = 0$ a.s., so by
+Lemma~\ref{lem:augmentation} every event of $\mathcal{G}_0$ differs from
+$\emptyset$ or $\Omega$ by a null set.
+\end{proof}
+
+The germ $\sigma$-field $\mathcal{F}^W_{0+}$ holds everything that can
+be decided by looking at the path on $[0, \varepsilon]$ for every
+$\varepsilon > 0$; the law says that such things are never random. One
+example: the event that $W$ changes sign infinitely often in every
+$[0, \varepsilon]$ is in $\mathcal{F}^W_{0+}$ and has probability $1$
+\cite[Problem~2.7.18]{KS}.
+
+\begin{remark}
+Karatzas and Shreve prove Proposition~2.7.7 for strong Markov processes
+and use the strong Markov property only at constant times $s$, where it
+reads $\Prob[F \mid \mathcal{F}^X_{s+}] = \Prob[F \mid X_s]$: the Markov
+property relative to the filtration $\{\mathcal{F}^X_{t+}\}$, that is,
+\eqref{wb:eq38-star}. For a general Markov process this does not follow
+from the Markov property itself: for $X_t = \xi t$ with $\xi = \pm 1$
+equally likely, $X$ is Markov, but $\{\xi = 1\} \in \mathcal{F}^X_{0+}$
+has probability $\tfrac12$, so the augmented filtration is not
+right-continuous. For Brownian motion, Step~1 derives
+\eqref{wb:eq38-star} from \eqref{wb:eq38-M} and the continuity of the
+paths, using only the independence of the increment vector from the
+past; this, with the reduction to continuous $g$ in Step~2, is where
+the proof above departs from theirs. The same proof works in $\R^d$
+with open sets of $\R^d$.
+\end{remark}
 
 % ===============================================================
 %  New entries go here, one \section each.

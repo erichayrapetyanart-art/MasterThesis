@@ -912,7 +912,34 @@ Section 5 except for 5.6', 2026-12-10.
 
 ## 55. Section 5 adjustments (optional section)
 
-Status: started 2026-12-10
+Status: closed 2026-12-11 (superseded by item 56; the 5.6 reminder is
+extended there as S0)
 
 Content: 5.6 opens with a reminder of M_2 and M_2^c for readers who skip
 Section 5; further changes to follow (Checker report on Section 5).
+
+## 56. Section 5 made optional: S0–S10 (S9 by option (a), S10(b) deferred to the reading-guide page)
+
+Status: applied 2026-12-11; Checker: closed 2026-12-12 (rounds 1–10: S0–S10, F1–F7, G1–G6, H1–H3, J1, K1–K4, L1–L2, M1–M4, N1–N2).
+G1–G6: 'clock' replaced by 'growth part of M²' throughout (user decision 2026-12-12).
+J1: 4.5 first paragraph shortened to the idea of ⟨M⟩ (user, 2026-12-12) (J1 supersedes H2–H3 in 4.5; H1 in Section 5 stands).
+K1, K2, K4 applied (round 5).
+L1: conditional-variance formula inline in 4.5.
+L2: conditional-variance formula braced so it breaks only after "=", with "for 0 ≤ s ≤ t" (Checker round 7).
+M1: Poisson example removed from 5.5. M2: K&S Theorem 1.5.13 cited for the non-square-integrable case. M3: duplicate citation removed (Checker round 9). M4: "the proof in Karatzas and Shreve" wording.
+N1: 5.6 opening reduced, the reminder S0 is now redundant with the introduction (user, 2026-12-12). N2: 5.6(a) cites the introduction and eq:qv-cond-var (Checker round 10).
+
+Content: S1 new opening of Section 5 with `thm:qv-summary` (Theorem 5.1,
+quadratic variation in four parts) and a reading guide (main line needs
+only the introduction and 5.6); S2 Doob–Meyer citations split (Problem
+1.4.9; Theorem 1.4.14 and Problem 1.4.13 for continuity); S3 'small in
+probability, uniformly over partitions of small mesh'; S4 cross-variation
+proposition cites Problem 1.5.7 and p. 31; S5 symmetry and triangle
+inequality in 5.6(c); S6 Section 5.4 shortened, W ∈ M_2^c taken from
+`prop:bm-elementary`(iii); S7 closing of 5.6 speaks of ∫X dM; S8(i)
+pointer in Section 2 marks Section 5 optional, S8(ii) Problem 1.5.11
+cited for the p-th variations; S9(a) end of 5.3 says the rule is proved
+in Section 7 for X = W (Lemma `lem:weighted-qv` to be cited when Section
+7 exists); S10(a) 4.5 'except for its introduction and Section 5.6';
+S0 5.6 opens with M_2, M_2^c and the submartingale property. Theorem
+numbers in Section 5 after 5.1 shift by one; main.pdf now 45 pages.

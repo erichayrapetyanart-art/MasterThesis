@@ -4120,3 +4120,554 @@ $\lvert X^\Pi_s \rvert = \lvert X_{t_i} \rvert \le \new{X^*}$, so
 measurable'' remark in the lemma.}
 
 My recommendation: all of the above.
+
+% Archived from scratch.tex: applied 2026-12-11 as item 56 (S9 by option (a); S10(b) deferred to the reading-guide page)
+
+% ===============================================================
+\section{Section 5 (optional): proposed changes}
+\label{wb:ch5-plan}
+
+Section~\ref{sec:sq-int-props} is written and, the Checker finds,
+mathematically sound. Under the plan it is optional: it supplies
+Section~6 with the clock $\qv{M}$ (Definition~\ref{def:qv},
+\eqref{eq:qv-cond-var}) and the metric of Section~\ref{sec:m2-metric}
+with Proposition~\ref{prop:m2-complete}. The changes below make it say
+so, fix four small points, and remove what Sections~3.5 and~4.5 now
+state. \new{Blue} marks new text; the 5.6 reminder of
+$\mathcal{M}_2$, $\mathcal{M}_2^c$ asked for by the user is already with
+the Worker. Line numbers refer to chapters/05-square-integrable-martingales.tex.
+
+% ---------------------------------------------------------------
+% ---------------------------------------------------------------
+\subsection{S0: the 5.6 reminder, refined (lines 512--517, applied today)}
+
+\why{A reader who comes to 5.6 from Section~4 has not seen that $X^2$
+is a submartingale, which item~(a) and the proof of
+Proposition~\ref{prop:m2-complete} use; the opening of Section~5 shows
+it. One clause in the reminder closes the gap. Also ``a.s.'' as in
+Definition~\ref{def:sq-int}, and the next sentence no longer repeats the
+reference.}
+
+\begin{draft}{S0, proposed}
+Recall (Definition~\ref{def:sq-int}) that $\mathcal{M}_2$ is the set of
+right-continuous square-integrable martingales $X$ with $X_0 = 0$
+\new{a.s.}, and $\mathcal{M}_2^c$ its continuous members; a reader
+arriving here from Section~\ref{sec:why} may keep $X = W$ in mind, which
+belongs to $\mathcal{M}_2^c$ by Proposition~\ref{prop:bm-elementary}(iii).
+\new{For $X \in \mathcal{M}_2$ the process $X^2$ is a submartingale,
+since $\E[X_t^2 - X_s^2 \mid \F_s] = \E[(X_t - X_s)^2 \mid \F_s] \ge 0$
+(Proposition~\ref{prop:mart-props}(iv)). So} every $X \in \mathcal{M}_2$
+satisfies $\E X_t^2 < \infty$, so for each fixed $t$ the random variable
+$X_t$ has a finite $L^2$ norm. \ldots
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S1: the introduction of Section 5, self-contained (lines 9--29)}
+
+\why{User decision: the part of Section~5 before 5.1 holds everything a
+main-line reader needs except the metric, so that the path is this
+introduction, then 5.6, then Section~6. So it recalls
+$\mathcal{M}_2$, $\mathcal{M}_2^c$ and the submartingale $X^2$, states
+the quadratic-variation facts as one theorem whose proofs are the
+business of 5.2--5.4, gives $\qv{W}_t = t$, and ends with the map of
+the section. New label for the Worker: \texttt{thm:qv-summary}; it
+takes the number 5.1, so the later statements of Section~5 shift by
+one (all references are by label).}
+
+\begin{draft}{S1, the introduction in full, proposed}
+\new{Recall from Definition~\ref{def:sq-int} that $\mathcal{M}_2$ is the
+set of right-continuous square-integrable martingales
+$X = \{X_t, \F_t;\ 0 \le t < \infty\}$ with $X_0 = 0$ a.s., and
+$\mathcal{M}_2^c$ the set of its continuous members. For
+$X \in \mathcal{M}_2$ the process $X^2$ is a submartingale, since by
+Proposition~\ref{prop:mart-props}(iv)
+\[
+  \E\bigl[X_t^2 - X_s^2 \bigm| \F_s\bigr]
+  = \E\bigl[(X_t - X_s)^2 \bigm| \F_s\bigr] \ge 0,
+  \qquad 0 \le s \le t :
+\]
+it is not a fair game but tends to grow. Section~\ref{sec:why} ended
+with what an integrator must bring to the It\^o construction, a clock
+$\qv{M}$ that measures this growth. This section shows that every
+$M \in \mathcal{M}_2^c$ has one. The result, together with the metric
+of Section~\ref{sec:m2-metric}, is all that Section~\ref{sec:ito-integral}
+uses.
+
+\begin{theorem}[quadratic variation; proved in
+  Sections~\ref{sec:doob-meyer}--\ref{sec:qv-bm}]
+\label{wb:thm-qv-summary}
+Let $M \in \mathcal{M}_2^c$.
+\begin{enumerate}[label=(\roman*)]
+  \item There is a continuous, adapted process $\qv{M}$ with
+        $\qv{M}_0 = 0$ a.s., nondecreasing paths and $\E\qv{M}_t < \infty$
+        for every $t$, such that $M^2 - \qv{M}$ is a martingale. It is
+        unique up to indistinguishability and is called the
+        \emph{quadratic variation} of $M$.
+  \item For $0 \le s \le t$,
+        \[
+          \E\bigl[(M_t - M_s)^2 \bigm| \F_s\bigr]
+          = \E\bigl[\qv{M}_t - \qv{M}_s \bigm| \F_s\bigr] ,
+          \qquad\text{in particular}\qquad
+          \E M_t^2 = \E\qv{M}_t .
+        \]
+  \item For every $t > 0$, over partitions $0 = t_0 < t_1 < \dots < t_m = t$
+        of $[0, t]$,
+        \[
+          \sum_{k=1}^m \bigl(M_{t_k} - M_{t_{k-1}}\bigr)^2
+          \longrightarrow \qv{M}_t
+          \quad\text{in probability, as } \max_k (t_k - t_{k-1}) \to 0 .
+        \]
+  \item For a Brownian motion, $\qv{W}_t = t$.
+\end{enumerate}
+\end{theorem}
+
+Part~(i) is Definition~\ref{def:qv} with the Doob--Meyer decomposition
+(Theorem~\ref{thm:doob-meyer}), (ii) is~\eqref{eq:qv-cond-var}, (iii)
+is Theorem~\ref{thm:qv-limit}, and (iv) is Section~\ref{sec:qv-bm}: by
+Proposition~\ref{prop:bm-elementary}(iii), $W_t^2 - t$ is a martingale,
+and $t$ has all the properties required in~(i), so it is $\qv{W}$ by
+uniqueness. For $M = W$ the theorem contains nothing beyond
+Section~\ref{sec:bm-rough}: (ii) is $\E[(\Delta W_i)^2 \mid \F_{t_i}]
+= \Delta t_i$ and (iii) is Proposition~\ref{prop:bm-qv}, the rule
+$(\dd W_t)^2 = \dd t$.
+
+The section proceeds as follows. Section~\ref{sec:doob-discrete} shows
+the idea in discrete time, where the clock is the accumulated
+conditional variance; Section~\ref{sec:doob-meyer} states the
+Doob--Meyer decomposition, which does the same in continuous time;
+Section~\ref{sec:qv} defines $\qv{M}$ from it, proves (ii) and (iii),
+and explains the rule $(\dd M_t)^2 = \dd\qv{M}_t$;
+Section~\ref{sec:qv-bm} is the case of Brownian motion;
+Section~\ref{sec:cross-var} polarizes $\qv{M}$ to a cross-variation
+$\qv{M, N}$; and Section~\ref{sec:m2-metric} turns $\mathcal{M}_2$ into
+a complete metric space, which is where Section~\ref{sec:ito-integral}
+takes its limits. A reader on the main line of the notes needs only this
+introduction and Section~\ref{sec:m2-metric}: there the integrator is
+$W$, with $\qv{W}_t = t$, and Section~\ref{sec:ito-integral} can be read
+with $M = W$ throughout.}
+\end{draft}
+
+\why{Replaces lines 9--29 (the present two opening paragraphs). The
+first half of 5.4 then loses nothing by S6, and the Checker's S0 clause
+on the submartingale $X^2$ is still useful in 5.6, since a reader may
+open 5.6 directly.}
+
+% ---------------------------------------------------------------
+\subsection{S10: the matching sentence in 4.5 and the chart}
+
+\begin{draft}{S10(a), end of the clock paragraph in 4.5, proposed}
+\ldots\ are used there, so a reader may skip
+Section~\ref{sec:sq-int-props} except for \new{its introduction and}
+Section~\ref{sec:m2-metric} and read Section~\ref{sec:ito-integral}
+with $M = W$ and $\qv{M}_t = t$.
+\end{draft}
+
+\begin{draft}{S10(b), the box for Section 6 in the reading-guide chart (part A)}
+\textbf{6}\ The It\^o integral\\
+{\footnotesize read with $M = W$, $\qv{W}_t = t$, after the introduction
+of Section~5 and Section~5.6}
+\end{draft}
+\why{And in the page's paragraph: ``Section~\ref{sec:sq-int-props}
+supplies the clock \ldots; its introduction states what is needed, and
+Section~\ref{sec:m2-metric} the metric in which the integral is built,
+so Section~\ref{sec:ito-integral} can be read with $M = W$ after those
+two parts alone.''}
+
+% ---------------------------------------------------------------
+\subsection{S2--S5: the Checker's four points}
+
+\begin{draft}{S2 (lines 153--158), the Doob--Meyer citation}
+This is the special case of these two theorems that we need: Karatzas
+and Shreve \cite{KS} prove the decomposition for a larger class of
+submartingales, which contains all nonnegative ones
+\cite[Problem~1.4.9]{KS}\new{; for the continuity of $A$ when $Y$ is
+continuous see \cite[Theorem~1.4.14 and Problem~1.4.13]{KS}}. The proof
+is long and we do not reproduce it; \ldots
+\end{draft}
+
+\why{User: ``regular'' is not introduced in the notes, so the citation is given without the term.}
+
+\begin{draft}{S3 (lines 304--310), the ``continuous functions'' step}
+\ldots\ Replacing $g$ by $g^{(n)}$ changes the sum by at most
+$\delta_n \sum_k (\Delta_k X)^2$ and the integral by at most
+$\delta_n \qv{X}_t$, both small \new{in probability, uniformly over
+partitions of small mesh, since $\sum_k (\Delta_k X)^2$ converges in
+probability}.
+\end{draft}
+
+\begin{draft}{S4 (line 420), the header of Proposition~\ref{prop:cross-var-props}}
+\verb|\begin{proposition}[{\cite[Problem~1.5.7|{\color{titleblue}\verb| and p.~31|}\verb|]{KS}}]|
+\end{draft}
+\why{K\&S Problem~1.5.7 covers (i), (ii), (v); positivity is K\&S p.~31;
+definiteness is proved in the notes.}
+
+\begin{draft}{S5 (item (c) of 5.6, lines 529--550), the metric}
+\ldots\ Conversely, indistinguishable processes are at distance $0$.
+\new{Symmetry is clear, and the triangle inequality holds because each
+$\|\cdot\|_n$ is the $L^2$ norm of the value at time $n$ and
+$u \mapsto u \wedge 1$ is nondecreasing and subadditive.} So
+$\|X - Y\|$ is a metric on $\mathcal{M}_2$ once indistinguishable
+processes are identified. \ldots
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S6: Section 5.4, what 3.2 and 4.5 already say (lines 338--375)}
+
+\why{The first half of 5.4 re-proves that $W \in \mathcal{M}_2^c$ and
+that $W^2 - t$ is a martingale, which is Proposition~\ref{prop:bm-elementary}(iii);
+bullets 1--3 repeat the clock paragraph of Section~4.5. Keep the one
+new step, uniqueness, and the fourth bullet.}
+
+\begin{draft}{S6, Section 5.4 proposed in full}
+We have in fact been using the quadratic variation of Brownian motion
+since Section~\ref{sec:bm-rough}, where it appeared as
+$\sum_i (\Delta W_i)^2 \to t$. \new{By Proposition~\ref{prop:bm-elementary}(iii),
+a Brownian motion $W$ belongs to $\mathcal{M}_2^c$ and $W_t^2 - t$ is a
+martingale.} The deterministic function $t$ is continuous and
+increasing, hence natural, so by the uniqueness in
+Definition~\ref{def:qv}
+\[
+  \qv{W}_t = t , \qquad 0 \le t < \infty
+\]
+\cite[p.~48]{KS}\new{, as announced in Section~\ref{sec:why}: the
+conditional variance $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$ used
+there is~\eqref{eq:qv-cond-var} with $\qv{W}_t = t$, and
+Proposition~\ref{prop:bm-qv} is Theorem~\ref{thm:qv-limit} for $X = W$,
+where the convergence even holds in $L^2$. The rule $(\dd W_t)^2 = \dd t$
+on the title page is the case $X = W$ of $(\dd X_t)^2 = \dd\qv{X}_t$.}
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S7: the closing paragraph of 5.6 (lines 620--630)}
+
+\begin{draft}{S7, proposed}
+This is the space in which the It\^o integral is constructed. The Cauchy
+argument of Section~\ref{sec:ito-choice} produced, for each fixed $t$
+separately, a limit in $L^2(\Omega)$. The metric of
+Definition~\ref{def:m2-metric} handles all $t$ at once: the integrals of
+simple processes lie in $\mathcal{M}_2^c$, the isometry turns an
+approximating sequence of integrands into a Cauchy sequence in
+$\mathcal{M}_2$, completeness provides a limit, and closedness of
+$\mathcal{M}_2^c$ guarantees that the limit is again a continuous
+martingale. In this way $\int_0^t X_s \dd \new{M}_s$, $t \ge 0$\new{, and
+in particular $\int_0^t X_s \dd W_s$,} becomes a single process in
+$\mathcal{M}_2^c$ (Section~\ref{sec:ito-integral}).
+\end{draft}
+
+% ---------------------------------------------------------------
+\subsection{S8: small pointers}
+
+\begin{itemize}
+  \item Section~2, martingale subsection, line 471: ``this is the seed of
+        the quadratic variation $\qv{X}$, which we introduce in
+        Section~\ref{sec:sq-int-props}'' $\to$ add \new{``(optional;
+        Section~\ref{sec:why} says what is needed of it)''}.
+  \item ``The second variation is the right one'' (lines 249--271): add
+        the citation \new{\cite[Problem~1.5.11]{KS}} to the paragraph
+        heading sentence; the paragraph otherwise stays, since it is the
+        general form of 3.5.
+  \item Left as they are: the discrete-integral remarks (lines 107--117,
+        194--199), which bridge Section~2 and Definition~\ref{def:qv} in a
+        few lines; the cross-variation subsection (not needed by
+        Section~6 as planned, kept as part of the optional theory).
+\end{itemize}
+
+% ---------------------------------------------------------------
+\subsection{S9: a decision for the main line}
+
+\why{Section~7 will need the weighted rule
+$\sum_k g_{t_{k-1}} (\Delta_k W)^2 \to \int_0^t g_s\,\dd s$ for
+continuous adapted $g$; it is the heart of It\^o's formula. At present
+it is stated only in this optional section (5.3, as a sketch for general
+$X \in \mathcal{M}_2^c$); Section~3.5 proves the unweighted
+Proposition~\ref{prop:bm-qv} only. Two places for a short proof for $W$:}
+\begin{enumerate}
+  \item[(a)] in Section~7, as a lemma right before It\^o's formula, proved
+        by the three-step argument of 5.3 (constants, step functions,
+        uniform approximation), with 5.3 then citing it as the Brownian
+        case (my recommendation: the rule is used there, and 3.5 stays
+        as it is);
+  \item[(b)] in Section~3.5, after Proposition~\ref{prop:bm-qv}, as a
+        corollary.
+\end{enumerate}
+
+% Archived from scratch.tex: applied 2026-12-12 (item 56 G1–G6 in chapters 4–5; G7–G9 in the drafts of the reading guide, Section 6 and Section 7)
+
+% ===============================================================
+\section{Variant: ``growth part of \texorpdfstring{$M^2$}{M\textasciicircum 2}'' in place of ``clock''}
+\label{wb:clock-to-growth}
+
+\why{User decision of 2026-12-12: the notes should not call $\qv{M}$ a
+clock; the reader is to read $\qv{M}$ as exactly the systematic growth
+part of $M^2$ (the Doob--Meyer increasing part). Below is every
+occurrence of ``clock'' in the chapters and in the drafts of 6, 7 and
+the reading-guide page, with the proposed wording. \new{Blue} is new
+text; struck text is quoted in the \emph{why} lines. The explanation
+entry wb:clock-explained stays in scratch as an explanation only.}
+
+\subsection*{A. The chapter files (item 56 is not yet committed; these
+would go in with it or right after)}
+
+\begin{draft}{G1, chapters/04-why-new-integral.tex 304--316 (4.5, first paragraph)}
+The first is the martingale property (with $\E M_t^2 < \infty$). For
+the second, what is needed is \new{the \emph{growth part} of $M^2$}: a
+continuous, adapted process $\qv{M}$ with $\qv{M}_0 = 0$, nondecreasing
+paths and $\E\qv{M}_t < \infty$, such that
+\[
+  \E\bigl[(M_t - M_s)^2 \bigm| \F_s\bigr]
+  = \E\bigl[\qv{M}_t - \qv{M}_s \bigm| \F_s\bigr] ,
+  \qquad 0 \le s \le t ,
+\]
+equivalently (Proposition~\ref{prop:mart-props}(iv)) such that
+$M^2 - \qv{M}$ is a martingale\new{: $M^2$ splits into the systematic
+growth $\qv{M}$ and the fair game $M^2 - \qv{M}$}. It is called the
+\emph{quadratic variation} of $M$, because it is also the limit of the
+sums $\sum_i (\Delta M_i)^2$ over partitions of $[0, t]$
+(Section~\ref{sec:sq-int-props}).
+\end{draft}
+\why{Was: ``what is needed is a \emph{clock} for the integrator: a
+continuous, \ldots\ is a martingale. It is called \ldots''}
+
+\begin{draft}{G2, same file, 317--318}
+For Brownian motion \new{the growth part of $W^2$} is time itself,
+$\qv{W}_t = t$: $W_t^2 - t$ is a martingale
+(Proposition~\ref{prop:bm-elementary}(iii)), and \ldots
+\end{draft}
+\why{Was: ``For Brownian motion the clock is time itself''.}
+
+\begin{draft}{G3, same file, 322--323}
+Section~\ref{sec:sq-int-props} shows that every continuous
+square-integrable martingale $M$ (Definition~\ref{def:sq-int}) has
+\new{such a growth part}, and Section~\ref{sec:ito-integral} builds the
+integral \ldots
+\end{draft}
+\why{Was: ``has such a clock''.}
+
+\begin{draft}{G4, chapters/05-square-integrable-martingales.tex 20--23 (introduction)}
+\ldots\ it is not a fair game but tends to grow. Section~\ref{sec:why}
+ended with what an integrator must bring to the It\^o construction:
+\new{the systematic part of this growth, a process $\qv{M}$ with
+$M^2 - \qv{M}$ a martingale}. This section shows that every
+$M \in \mathcal{M}_2^c$ has one. \ldots
+\end{draft}
+\why{Was: ``\ldots\ the It\^o construction, a clock $\qv{M}$ that
+measures this growth. This section shows \ldots''}
+
+\begin{draft}{G5, same file, 67--69 (map of the section)}
+Section~\ref{sec:doob-discrete} shows the idea in discrete time, where
+\new{the growth part} is the accumulated conditional variance; \ldots
+\end{draft}
+\why{Was: ``where the clock is the accumulated conditional variance''.}
+
+\begin{draft}{G6, same file, 241--244 (5.3, after \eqref{eq:qv-cond-var})}
+\ldots\ and in particular $\E X_t^2 = \E\qv{X}_t$. The conditional
+variance of an increment of $X$ is the expected increase of $\qv{X}$:
+the quadratic variation measures how much randomness $X$ has
+accumulated.
+\end{draft}
+\why{Was: ``\ldots\ has accumulated, a kind of internal clock of $X$.''
+The clause is dropped.}
+
+\subsection*{B. The reading-guide page (part A of wb:ch4-finish)}
+
+\begin{draft}{G7, paragraph and chart box for Section 5}
+Section~\ref{sec:sq-int-props} supplies \new{the quadratic variation
+$\qv{M}$, the growth part of $M^2$, for} a general continuous
+square-integrable martingale $M$; Section~\ref{sec:ito-integral} builds
+the stochastic integral for such $M$, \ldots
+
+\medskip
+Chart box: \textbf{5}\ Square-integrable martingales:
+\new{the growth part $\qv{M}$ of $M^2$}
+\end{draft}
+\why{Was: ``supplies the clock $\qv{M}$ of a general \ldots'' and
+``the clock $\qv{M}$''.}
+
+\subsection*{C. The Section 6 draft (wb:ch6-draft)}
+
+\begin{draft}{G8, opening paragraph and list, (b) and the Brownian check}
+Section~\ref{sec:why} showed what the integral $\int_0^t X_s\,\dd M_s$
+should be, for an integrator $M$ \new{whose square has growth part
+$\qv{M}$}: the $L^2$ limit of left-endpoint sums. \ldots
+\begin{enumerate}[label=(\alph*)]
+  \item[(b)] \new{$M^2$ has a growth part}: a continuous, adapted process
+        $\qv{M}$ with $\qv{M}_0 = 0$, nondecreasing paths and
+        $\E\qv{M}_t < \infty$, such that $M^2 - \qv{M}$ is a martingale;
+        equivalently [display, label renamed \texttt{eq:qv-growth}]
+        (Theorem~\ref{thm:qv-summary}(i), (ii)).
+\end{enumerate}
+\ldots\ $W \in \mathcal{M}_2^c$ and $W_t^2 - t$ is a martingale
+(Proposition~\ref{prop:bm-elementary}(iii)), so $t$ is \new{a growth
+part of $W^2$, and it is the growth part}, $\qv{W}_t = t$, by the
+uniqueness in Theorem~\ref{thm:qv-summary}(i); \ldots
+\end{draft}
+\why{Was: ``with a clock $\qv{M}$'', ``$M$ has a clock:'', ``so $t$ is a
+clock of $W$, and it is the clock''. The equation label
+\texttt{wb:eq6-clock} becomes \texttt{wb:eq6-growth} (main:
+\texttt{eq:qv-growth}).}
+
+\begin{draft}{G8 continued, the four later uses}
+\begin{itemize}
+  \item Density lemma, step (b): ``We average $X$ over the recent past,
+        measuring time with \new{the increasing process}
+        $B_t \triangleq \qv{M}_t + t$, \ldots'' (was ``with the clock'';
+        here a genuine time change is meant, so ``time'' stays).
+  \item After the lemma: ``Karatzas and Shreve prove the lemma for
+        general $M$ by \new{a change of time} that uses stopping times
+        \cite[Lemma~3.2.7, Proposition~3.2.8]{KS}; \ldots'' (was ``a
+        change of clock'').
+  \item Theorem (properties), last item: ``\new{The quadratic variation
+        of $I(X)$ is} $\qv{I(X)}_t = \int_0^t X_u^2\,\dd\qv{M}_u$, and in
+        particular (the \emph{It\^o isometry}) \ldots''; and the Brownian
+        line: ``a continuous square-integrable martingale \new{with
+        quadratic variation} $\int_0^t X_s^2\,\dd s$ and \ldots''
+        (was ``The clock of $I(X)$ is'', ``with clock'').
+  \item Closing list for the main line: ``\new{its quadratic variation
+        is} $\int_0^t X_s^2\,\dd s$, so \ldots'' (was ``its clock is'').
+\end{itemize}
+\end{draft}
+
+\subsection*{D. The Section 7 draft (wb:ch7-draft)}
+
+\begin{draft}{G9, two places}
+\begin{itemize}
+  \item Extension remark: ``\ldots\ the weighted rule for the martingale
+        $N = \int \sigma\,\dd W$, \new{whose quadratic variation is}
+        $\int_0^t \sigma_s^2\,\dd s$ (Section~\ref{sec:ito-integral}),
+        \ldots'' (was ``whose clock is'').
+  \item Sanity check, last sentence: ``The term $t$ is the one that
+        classical calculus would miss, and it is exactly \new{$\qv{W}_t
+        = t$, the growth part of $W^2$}.'' (was ``exactly the clock of
+        $W$'').
+\end{itemize}
+\end{draft}
+
+\why{Not changed: the Section 8 and 3.6--3.8 drafts, which do not use the
+word; the explanation entry wb:clock-explained, which is about the
+word itself. In the plan prose of wb:ch4-finish (parts B and C) the word
+is only my description of the edits, not text for the notes.}
+
+% Archived from scratch.tex: applied 2026-12-12 as item 57 (full proof of prop:m2-complete; labels eq:m2-limit, eq:m2-doob in main)
+
+% ===============================================================
+\section{Proposition 5.11: full proof}
+\label{wb:m2-proof}
+
+\why{User request of 2026-12-12: turn the ``idea of proof'' of
+Proposition~\ref{prop:m2-complete} into a full proof. Two results stay
+cited: the RCLL modification of a martingale under the usual conditions
+(K\&S Theorem~1.3.13, already stated in Section~\ref{sec:processes}) and
+Doob's first submartingale inequality (K\&S Theorem~1.3.8(i)). Everything
+else uses only items~(a)--(d) of Section~\ref{sec:m2-metric},
+Proposition~\ref{prop:cond-exp}(v) and the Borel--Cantelli lemma. The
+statement is unchanged; the proof replaces the one at
+chapters/05-square-integrable-martingales.tex, ``Idea of proof''. One
+clause is added to the opening paragraph of Section~\ref{sec:m2-metric}
+(Checker: the main-line reader has not seen 5.5, where $\mathcal{M}_2$ is
+called a vector space): after ``\ldots\ has a finite $L^2$ norm.'' insert
+\new{``Sums and constant multiples of right-continuous square-integrable
+martingales with value $0$ at time $0$ are again such, so
+$\mathcal{M}_2$ is a vector space and differences $X - Y$ of its members
+lie in it.''}}
+
+\begin{draft}{Proposition~\ref{prop:m2-complete}, proof proposed in full}
+\begin{proof}
+\emph{Completeness.} Let $\{X^{(k)}\}_{k \ge 1}$ be a Cauchy sequence in
+$\mathcal{M}_2$. Fix $t \ge 0$ and an integer $n \ge \max(t, 1)$. Each term of the
+series defining $\|\cdot\|$ is nonnegative, so
+\[
+  \frac{\|X^{(k)} - X^{(l)}\|_n \wedge 1}{2^n}
+  \le \|X^{(k)} - X^{(l)}\| \longrightarrow 0
+  \qquad (k, l \to \infty),
+\]
+hence $\|X^{(k)} - X^{(l)}\|_n \to 0$, and by~\ref{m2:monotone} also
+$\|X^{(k)} - X^{(l)}\|_t \le \|X^{(k)} - X^{(l)}\|_n \to 0$. In other
+words, $\{X^{(k)}_t\}_{k \ge 1}$ is a Cauchy sequence in
+$L^2(\Omega, \F_t, \Prob)$. This space is complete
+\cite[Theorem~19.1]{Billingsley}, so there is an
+$\F_t$-measurable random variable $X_t$ with $\E X_t^2 < \infty$ and
+\begin{equation}
+  \E\bigl(X^{(k)}_t - X_t\bigr)^2 \longrightarrow 0 ,
+  \qquad t \ge 0 .
+  \label{wb:eq-m2-limit}
+\end{equation}
+For $t = 0$ we may take $X_0 = 0$, since $X^{(k)}_0 = 0$ a.s.\ for every
+$k$. So $X = \{X_t, \F_t;\ 0 \le t < \infty\}$ is an adapted process
+with $X_0 = 0$ and $\E X_t^2 < \infty$ for every $t$.
+
+$X$ is a martingale: let $0 \le s \le t$. By
+Proposition~\ref{prop:cond-exp}(v), conditional expectation is a
+contraction of $L^2$, so~\eqref{wb:eq-m2-limit} gives
+$\E[X^{(k)}_t \mid \F_s] \to \E[X_t \mid \F_s]$ in $L^2$. On the other
+hand $\E[X^{(k)}_t \mid \F_s] = X^{(k)}_s$, and $X^{(k)}_s \to X_s$ in
+$L^2$ by~\eqref{wb:eq-m2-limit} at time $s$. Two $L^2$ limits of the
+same sequence agree almost surely, so $\E[X_t \mid \F_s] = X_s$ a.s.
+
+$X$ is right-continuous: under the usual conditions the martingale $X$
+has an RCLL modification, which is again a martingale
+(Section~\ref{sec:processes}, \cite[Theorem~1.3.13]{KS}); we replace $X$
+by it. This changes each $X_t$ only on a null set, so $X_0 = 0$ a.s.,
+$\E X_t^2 < \infty$ and~\eqref{wb:eq-m2-limit} remain true. Thus
+$X \in \mathcal{M}_2$, and by~\ref{m2:convergence},
+\eqref{wb:eq-m2-limit} says exactly that $\|X^{(k)} - X\| \to 0$.
+
+\emph{$\mathcal{M}_2^c$ is closed.} Let $X^{(k)} \in \mathcal{M}_2^c$
+and $X \in \mathcal{M}_2$ with $\|X^{(k)} - X\| \to 0$, and put
+$D^{(k)} = X^{(k)} - X \in \mathcal{M}_2$, so that $(D^{(k)})^2$ is a
+nonnegative right-continuous submartingale (introduction of this
+section). Fix $T > 0$ and $\varepsilon > 0$. Doob's first submartingale inequality
+\cite[Theorem~1.3.8(i)]{KS}, applied to $(D^{(k)})^2$ on $[0, T]$ at the
+level $\varepsilon^2$, gives (by right-continuity the supremum may be
+taken over the rationals in $[0, T]$ together with $T$, so it is a random
+variable)
+\begin{equation}
+  \Prob\Bigl[\sup_{0 \le t \le T} \bigl|D^{(k)}_t\bigr| \ge \varepsilon\Bigr]
+  = \Prob\Bigl[\sup_{0 \le t \le T} \bigl(D^{(k)}_t\bigr)^2 \ge \varepsilon^2\Bigr]
+  \le \frac{1}{\varepsilon^2}\,\E\bigl(D^{(k)}_T\bigr)^2
+  = \frac{\|D^{(k)}\|_T^2}{\varepsilon^2} ,
+  \label{wb:eq-m2-doob}
+\end{equation}
+and $\|D^{(k)}\|_T \to 0$ by~\ref{m2:convergence}. Choose indices
+$k_1 < k_2 < \cdots$, once for all $T$, with
+$\|D^{(k_j)}\|_j^2 \le 2^{-j}$, which is possible since
+$\|D^{(k)}\|_j \to 0$ for each fixed $j$. For $j \ge T$
+item~\ref{m2:monotone}
+gives $\|D^{(k_j)}\|_T \le \|D^{(k_j)}\|_j$, so~\eqref{wb:eq-m2-doob}
+with $\varepsilon = 1/j$ yields
+\[
+  \sum_{j \ge T}
+  \Prob\Bigl[\sup_{0 \le t \le T} \bigl|X^{(k_j)}_t - X_t\bigr| \ge \tfrac1j\Bigr]
+  \le \sum_{j \ge T} j^2\, 2^{-j} < \infty .
+\]
+By the Borel--Cantelli lemma \cite[Theorem~4.3]{Billingsley}, almost
+surely
+$\sup_{0 \le t \le T} |X^{(k_j)}_t - X_t| < 1/j$ for all but finitely
+many $j$; that is, $X^{(k_j)} \to X$ uniformly on $[0, T]$, almost
+surely. A uniform limit of continuous functions is continuous, so there
+is a null set $N_T$ outside of which the path $t \mapsto X_t$ is
+continuous on $[0, T]$. Taking $T = 1, 2, \ldots$, outside the null set
+$N = \bigcup_{m \ge 1} N_m$ every path of $X$ is continuous on
+$[0, \infty)$. Finally, $N \in \F_0$ by the usual conditions, so setting
+$\tilde X_t = X_t$ off $N$ and $\tilde X_t = 0$ on $N$ defines an adapted
+process, indistinguishable from $X$, whose every path is continuous.
+Then $\tilde X$ is a continuous square-integrable martingale with
+$\tilde X_0 = 0$, so $\tilde X \in \mathcal{M}_2^c$, and
+$\|X^{(k)} - \tilde X\| = \|X^{(k)} - X\| \to 0$. As indistinguishable
+processes are identified (item~\ref{m2:metric}), $X = \tilde X \in
+\mathcal{M}_2^c$.
+\end{proof}
+\end{draft}
+
+\why{The two cited results and their roles: K\&S Theorem~1.3.13 (usual
+conditions, martingale $\Rightarrow$ RCLL modification that is a
+martingale) is already the standing convention of
+Section~\ref{sec:processes}, so the proof only invokes it; K\&S
+Theorem~1.3.8(i) is $\Prob[\sup_{t \le T} Y_t \ge \lambda] \le
+\E Y_T^+ / \lambda$ for a right-continuous submartingale $Y$, used with
+$Y = (D^{(k)})^2 \ge 0$ and $\lambda = \varepsilon^2$. The last
+modification step (the process $\tilde X$) is what makes ``every path
+continuous'' literal. Checker round 1 (2026-12-12) applied: Billingsley
+cited for completeness of $L^2$ and for Borel--Cantelli, the vector-space
+clause, the subsequence chosen once for all $T$, the measurability of
+the supremum, and the ending via $\tilde X$. Length: about twice the
+current proof.}

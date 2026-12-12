@@ -302,33 +302,28 @@ Section~\ref{sec:ito-choice} used only two properties of the increments
 of $W$: they have conditional mean zero, and their conditional variance
 is controlled, $\E[(\Delta W_i)^2 \mid \F_{t_i}] = \Delta t_i$.
 The first is the martingale property (with $\E M_t^2 < \infty$). For
-the second, what is needed is a \emph{clock} for the integrator: a
-continuous, adapted process $\qv{M}$ with $\qv{M}_0 = 0$, nondecreasing
-paths and $\E\qv{M}_t < \infty$, such that
-\[
-  \E\bigl[(M_t - M_s)^2 \bigm| \F_s\bigr]
-  = \E\bigl[\qv{M}_t - \qv{M}_s \bigm| \F_s\bigr] ,
-  \qquad 0 \le s \le t ,
-\]
-equivalently (Proposition~\ref{prop:mart-props}(iv)) such that
-$M^2 - \qv{M}$ is a martingale. It is called the \emph{quadratic
-variation} of $M$, because it is also the limit of the sums
-$\sum_i (\Delta M_i)^2$ over partitions of $[0, t]$
-(Section~\ref{sec:sq-int-props}). For Brownian motion the clock is time
-itself, $\qv{W}_t = t$: $W_t^2 - t$ is a martingale
-(Proposition~\ref{prop:bm-elementary}(iii)), and
-$\sum_i (\Delta W_i)^2 \to t$ is Proposition~\ref{prop:bm-qv}, that is,
-\eqref{eq:dw2-dt}. Section~\ref{sec:sq-int-props} shows that every
-continuous square-integrable martingale $M$ (Definition~\ref{def:sq-int})
-has such a clock, and Section~\ref{sec:ito-integral} builds the
-integral $\int X\,\dd M$ with $\dd t$ replaced by $\dd\qv{M}_t$ and the
-norm $\E\int_0^t X_s^2\,\dd\qv{M}_s$ in place of $\E\int_0^t X_s^2\,\dd s$.
-Only the properties just listed and the metric of
-Section~\ref{sec:m2-metric}, in which $\mathcal{M}_2^c$ is complete
-(Proposition~\ref{prop:m2-complete}), are used there, so a reader may
-skip Section~\ref{sec:sq-int-props} except for
-Section~\ref{sec:m2-metric} and read Section~\ref{sec:ito-integral}
-with $M = W$ and $\qv{M}_t = t$.
+the second, what is needed is a nondecreasing process $\qv{M}$ that is
+the systematic growth of $M^2$, in the sense that $M^2 - \qv{M}$ is a
+fair game, a martingale: then the conditional variance of an increment
+of $M$ is the expected increase of $\qv{M}$,
+${\E[(M_t - M_s)^2 \mid \F_s]} = {\E[\qv{M}_t - \qv{M}_s \mid \F_s]}$
+for $0 \le s \le t$ (Proposition~\ref{prop:mart-props}(iv)), as it was
+$\Delta t_i$ for $W$. For Brownian motion the growth of $W^2$ is time
+itself, $\qv{W}_t = t$, since $W_t^2 - t$ is a martingale
+(Proposition~\ref{prop:bm-elementary}(iii)).
+Section~\ref{sec:sq-int-props} shows that every continuous
+square-integrable martingale $M$ (Definition~\ref{def:sq-int}) has such
+a process $\qv{M}$, its \emph{quadratic variation}, and
+Section~\ref{sec:ito-integral} builds the integral $\int X\,\dd M$ with
+$\dd t$ replaced by $\dd\qv{M}_t$ and the norm
+$\E\int_0^t X_s^2\,\dd\qv{M}_s$ in place of $\E\int_0^t X_s^2\,\dd s$.
+Only the properties of $\qv{M}$ stated in the introduction of
+Section~\ref{sec:sq-int-props} (Theorem~\ref{thm:qv-summary}) and the
+metric of Section~\ref{sec:m2-metric}, in which $\mathcal{M}_2^c$ is
+complete (Proposition~\ref{prop:m2-complete}), are used there, so a
+reader may skip Section~\ref{sec:sq-int-props} except for its
+introduction and Section~\ref{sec:m2-metric} and read
+Section~\ref{sec:ito-integral} with $M = W$ and $\qv{M}_t = t$.
 
 On the other hand, if the paths of the integrator have finite variation,
 Section~\ref{sec:pathwise} already gives an integral, path by path. So
